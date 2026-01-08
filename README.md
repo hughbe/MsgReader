@@ -1,6 +1,6 @@
 # MsgReader
 
-Swift definitions for structures, enumerations and functions defined in [MS-OXMSG](https://docs.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxmsg/)
+Swift definitions for structures, enumerations and functions defined in [MS-OXMSG](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxmsg/).
 
 ## Example Usage
 
