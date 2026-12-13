@@ -18,11 +18,11 @@ import WindowsDataTypes
 ///
 /// [MS-OXMSG] 2.2.3.1 Property ID to Property Name Mapping
 /// The streams specified in the following sections MUST be present inside the named property mapping storage.
-public struct NamedPropertyMapping {
+public struct NamedPropertyMapping: Sendable {
     internal static let storageName = "__nameid_version1.0"
 
     /// One entry of the entry stream ([MS-OXMSG] 2.2.3.1.2).
-    public struct Entry: Hashable {
+    public struct Entry: Hashable, Sendable {
         /// The position of the entry in the entry stream, counting from 0.
         public let index: Int
 

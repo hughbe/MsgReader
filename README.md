@@ -107,7 +107,9 @@ Each issue has a `path` to the object (such as `__attach_version1.0_#00000000/__
 - Strings no longer end with their terminating NUL: `"Brian Zhou\0"` is now `"Brian Zhou"`. Code that trimmed the NUL can stop.
 - 8-bit strings are decoded with the message's code page instead of ASCII, so non-ASCII text that came back as nil now has a value.
 - `attachDataBinary` is nil for an embedded message attachment: its data is the embedded message, from `embeddedMessage`. It used to be empty data.
-- MsgReader uses [SwiftMAPI](https://github.com/hughbe/SwiftMAPI) 2.2.1, which fixes many values and accessor types against the specifications. Its integer properties are signed (`messageSize` is `Int32?`, `recipientType` is backed by `Int32`): see SwiftMAPI's README for the full list.
+- MsgReader uses [SwiftMAPI](https://github.com/hughbe/SwiftMAPI) 2.3.0, which fixes many values and accessor types against the specifications. Its integer properties are signed (`messageSize` is `Int32?`, `recipientType` is backed by `Int32`): see SwiftMAPI's README for the full list.
+- SwiftMAPI 2.3.0 types values it used to store as `Any`: a restriction's `packet` is a `Restriction.Packet`, a rule action's `actionData` is an `ActionBlock.ActionData?` and a recurrence's `patternTypeSpecific` is a `RecurrencePattern.PatternTypeSpecific?`. Match their cases (`if case .and(let and) = restriction.packet`), or cast their `payload` as before.
+- `MsgFile`, `EmbeddedMessage`, `Attachment`, `Recipient` and the other public types are `Sendable`, so a parsed message can be passed between tasks. This needs SwiftMAPI 2.3.0 and WindowsDataTypes 1.2.0.
 - `bodyHtml` and `html` return the HTML body when the file stores it as a string (PtypString8 or PtypString) rather than binary. They returned nil.
 - Multi-valued `PtypFloating64` values are read as 8-byte doubles; they were read as 4-byte floats.
 - Recipients and attachments are in the order of their row ID and attachment number. In 1.x their order was not fixed.

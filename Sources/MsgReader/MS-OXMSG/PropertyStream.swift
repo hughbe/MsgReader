@@ -20,8 +20,8 @@ import WindowsDataTypes
 /// whereas the values of variable length properties and multiple-valued properties are stored in separate streams.
 ///
 /// Reading the stream reads only its entries: each value is read from its own stream when asked for.
-internal final class PropertyStream {
-    internal enum Kind {
+internal final class PropertyStream: Sendable {
+    internal enum Kind: Sendable {
         case topLevelMessage
         case embeddedMessage
         case recipientOrAttachment
@@ -44,10 +44,12 @@ internal final class PropertyStream {
     internal let namedProperties: NamedPropertyMapping?
 
     /// The encoding of this object's PtypString8 values: its own code page if it names one, and otherwise the code page of the
-    /// message it belongs to. Set by the object that owns this stream.
-    internal var string8Encoding = CodePage.defaultEncoding
+    /// message it belongs to.
+    internal let string8Encoding: String.Encoding
 
-    internal init(storage: CompoundFileStorage, kind: Kind, namedProperties: NamedPropertyMapping?) throws {
+    /// `inheritedEncoding` is the PtypString8 encoding of the message this object belongs to, used when the object names no
+    /// code page of its own.
+    internal init(storage: CompoundFileStorage, kind: Kind, namedProperties: NamedPropertyMapping?, inheritedEncoding: String.Encoding) throws {
         guard let propertiesEntry = storage[PropertyStream.name] else {
             throw MsgReadError.missingStream(name: PropertyStream.name)
         }
@@ -96,12 +98,13 @@ internal final class PropertyStream {
 
         self.entries = entries
         self.positions = positions
+        self.string8Encoding = PropertyStream.ownString8Encoding(entries: entries, positions: positions) ?? inheritedEncoding
     }
 
-    /// The encoding named by this object's own code page properties, if any.
+    /// The encoding named by an object's own code page properties, if any.
     /// [MS-OXCMSG] 2.2.1.4 PidTagMessageCodepage is the code page of the object's non-Unicode string properties. PidTagInternetCodepage
     /// ([MS-OXCMSG] 2.2.1.56.7) is the code page of the message body, used here only when PidTagMessageCodepage is absent.
-    internal var ownString8Encoding: String.Encoding? {
+    private static func ownString8Encoding(entries: [PropertyEntry], positions: [UInt16: Int]) -> String.Encoding? {
         for id in [PropertyId.tagMessageCodepage.rawValue, PropertyId.tagInternetCodepage.rawValue] {
             if let position = positions[id], entries[position].type == .integer32,
                let encoding = CodePage.encoding(UInt32(truncatingIfNeeded: entries[position].value)) {

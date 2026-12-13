@@ -14,7 +14,7 @@ import MAPI
 ///
 /// MAPI's typed accessors (such as `subject`, `displayName` or `attachDataBinary`) read one property each. `properties` lists every
 /// property, including ones MAPI has no accessor for, with its tag, flags and raw bytes.
-public protocol MessageObject: MessageStorage {
+public protocol MessageObject: MessageStorage, Sendable {
     /// The storage holding the object in the compound file.
     var storage: CompoundFileStorage { get }
 

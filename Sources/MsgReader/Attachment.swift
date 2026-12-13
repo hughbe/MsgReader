@@ -27,7 +27,7 @@ import MAPI
 /// then there is a custom attachment storage under the Attachment object storage.
 ///  For any named properties on the Attachment object, the corresponding mapping information MUST be present in the named property
 /// mapping storage.
-public struct Attachment: MessageObjectInternal, CustomStringConvertible {
+public struct Attachment: MessageObjectInternal, CustomStringConvertible, Sendable {
     internal static let storagePrefix = "__attach_version1.0_"
     internal static let objectStorageName = "__substg1.0_3701000D"
 
@@ -35,8 +35,8 @@ public struct Attachment: MessageObjectInternal, CustomStringConvertible {
 
     /// Reads the attachment's property stream. `encoding` is the PtypString8 encoding of the message it belongs to.
     internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
-        self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties)
-        self.propertyStream.string8Encoding = propertyStream.ownString8Encoding ?? encoding
+        self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties,
+                                                 inheritedEncoding: encoding)
     }
     
     

@@ -15,7 +15,7 @@ import MAPI
 /// can be determined by first measuring the size of the property stream, then subtracting the size of the header from it, and then dividing
 /// the result by the size of one entry.
 /// The structure of each entry, representing one property, depends on whether the property is a fixed length property or not.
-internal struct PropertyEntry {
+internal struct PropertyEntry: Sendable {
     /// Property Tag (4 bytes): The property tag of the property: its type in the low 16 bits and its ID in the high 16 bits.
     let tag: UInt32
 

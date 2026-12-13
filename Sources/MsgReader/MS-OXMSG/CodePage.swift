@@ -11,7 +11,7 @@ import CoreFoundation
 #endif
 
 /// Decodes the text of string properties.
-internal enum CodePage {
+internal enum CodePage: Sendable {
     /// The encoding used when a message names no code page, or one Foundation cannot decode.
     static let defaultEncoding = String.Encoding.windowsCP1252
 

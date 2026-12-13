@@ -11,7 +11,7 @@ import Foundation
 /// [MS-OXMSG] 2.4.1 Header
 /// The header of the property stream of a message: [MS-OXMSG] 2.4.1.1 for the top level of the .msg file, and 2.4.1.2 for an
 /// embedded message. Recipient and attachment property streams have an 8-byte header of reserved bytes only (2.4.1.3).
-public struct MessageHeader: Hashable {
+public struct MessageHeader: Hashable, Sendable {
     /// Next Recipient ID (4 bytes): The ID to use for naming the next Recipient object storage if one is created inside the .msg.
     /// The naming convention to be used is specified in section 2.2.1. If no Recipient object storages are contained in the .msg file,
     /// this field MUST be set to 0.

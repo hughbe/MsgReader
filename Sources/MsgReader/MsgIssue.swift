@@ -8,14 +8,14 @@
 import Foundation
 
 /// Something in a .msg file that does not match [MS-OXMSG], found by `MsgFile.validate()`.
-public struct MsgIssue: CustomStringConvertible {
+public struct MsgIssue: CustomStringConvertible, Sendable {
     /// The object the issue is in: the path of its storage from the message's storage, with "/" between names, such as
     /// "__attach_version1.0_#00000000/__substg1.0_3701000D" for an embedded message. Empty for the message itself.
     public let path: String
 
     public let kind: Kind
 
-    public enum Kind {
+    public enum Kind: Sendable {
         /// A recipient, attachment or embedded message storage whose property stream cannot be read. `recipients`, `attachments`
         /// and `embeddedMessage` leave it out.
         case unreadableObject(name: String, error: Error)

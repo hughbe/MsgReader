@@ -42,8 +42,8 @@
         "repositoryURL": "https://github.com/hughbe/SwiftMAPI",
         "state": {
           "branch": null,
-          "revision": "d48dc8d539b16dc0c07cfb3afe8531d4c10b71fb",
-          "version": "2.2.1"
+          "revision": "c9cc3fc4f9de96ac20eedb9e3b40430948918441",
+          "version": "2.3.0"
         }
       },
       {
@@ -51,8 +51,8 @@
         "repositoryURL": "https://github.com/hughbe/WindowsDataTypes",
         "state": {
           "branch": null,
-          "revision": "495a7269e3638e6d50f4879d8f682815a48e3f27",
-          "version": "1.1.0"
+          "revision": "11c764a2f98a39161bac0ab09499481a0aa74631",
+          "version": "1.2.0"
         }
       }
     ]

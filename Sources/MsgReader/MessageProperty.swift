@@ -14,7 +14,7 @@ import WindowsDataTypes
 /// ([MS-OXMSG] 2.4.2).
 ///
 /// Creating one reads nothing: `value()` and `rawData()` read the property's value when called.
-public struct MessageProperty: CustomStringConvertible {
+public struct MessageProperty: CustomStringConvertible, Sendable {
     /// The property tag: the property ID in the high 16 bits and the property type in the low 16 bits.
     public let tag: UInt32
 
@@ -91,7 +91,7 @@ public struct MessageProperty: CustomStringConvertible {
     }
 
     /// [MS-OXMSG] 2.4.2.1 Flags: context for the property. Any bitwise combination of the flags is valid.
-    public struct Flags: OptionSet, Hashable {
+    public struct Flags: OptionSet, Hashable, Sendable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
@@ -116,7 +116,7 @@ public struct MessageProperty: CustomStringConvertible {
     /// A property value, by property type ([MS-OXCDATA] 2.11.1). PtypString8 and PtypString values are both `string`: the
     /// property's `type` says which it was stored as. Integers are signed, as MS-OXCDATA defines them; `rawData()` gives
     /// their bytes.
-    public enum Value {
+    public enum Value: Sendable {
         case integer16(Int16)
         case integer32(Int32)
         case floating32(Float)

@@ -19,7 +19,7 @@ import MAPI
 ///
 /// A file that is damaged but readable opens: recipients and attachments that cannot be read are left out, and a value that cannot
 /// be read makes its accessor return nil. `validate()` reports what is wrong.
-public struct MsgFile: MessageObjectInternal, CustomStringConvertible {
+public struct MsgFile: MessageObjectInternal, CustomStringConvertible, Sendable {
     internal let propertyStream: PropertyStream
 
     /// [MS-OXMSG] 2.4.1.1 The header of the message's property stream.
@@ -53,8 +53,8 @@ public struct MsgFile: MessageObjectInternal, CustomStringConvertible {
     /// Reads a message stored in the layout of a .msg file, in any storage of a compound file.
     public init(storage: CompoundFileStorage) throws {
         let namedPropertyMapping = storage[NamedPropertyMapping.storageName].flatMap { try? NamedPropertyMapping(storage: $0) }
-        let propertyStream = try PropertyStream(storage: storage, kind: .topLevelMessage, namedProperties: namedPropertyMapping)
-        propertyStream.string8Encoding = propertyStream.ownString8Encoding ?? CodePage.defaultEncoding
+        let propertyStream = try PropertyStream(storage: storage, kind: .topLevelMessage, namedProperties: namedPropertyMapping,
+                                                inheritedEncoding: CodePage.defaultEncoding)
 
         self.propertyStream = propertyStream
         self.header = propertyStream.header!

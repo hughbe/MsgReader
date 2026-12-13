@@ -10,8 +10,8 @@ import Foundation
 import MAPI
 
 /// Checks a message and everything in it for `MsgFile.validate()`.
-internal struct MsgValidator {
-    private enum ObjectKind {
+internal struct MsgValidator: Sendable {
+    private enum ObjectKind: Sendable {
         case message(topLevel: Bool)
         case recipient
         case attachment
@@ -63,8 +63,8 @@ internal struct MsgValidator {
             if child.name.hasPrefix(Recipient.storagePrefix) {
                 recipientStorages += 1
                 do {
-                    let recipient = try PropertyStream(storage: child, kind: .recipientOrAttachment, namedProperties: stream.namedProperties)
-                    recipient.string8Encoding = recipient.ownString8Encoding ?? stream.string8Encoding
+                    let recipient = try PropertyStream(storage: child, kind: .recipientOrAttachment, namedProperties: stream.namedProperties,
+                                                       inheritedEncoding: stream.string8Encoding)
                     let references = validateProperties(recipient, path: childPath)
                     validateChildren(of: recipient, path: childPath, kind: .recipient, references: references)
                 } catch {
@@ -73,8 +73,8 @@ internal struct MsgValidator {
             } else if child.name.hasPrefix(Attachment.storagePrefix) {
                 attachmentStorages += 1
                 do {
-                    let attachment = try PropertyStream(storage: child, kind: .recipientOrAttachment, namedProperties: stream.namedProperties)
-                    attachment.string8Encoding = attachment.ownString8Encoding ?? stream.string8Encoding
+                    let attachment = try PropertyStream(storage: child, kind: .recipientOrAttachment, namedProperties: stream.namedProperties,
+                                                        inheritedEncoding: stream.string8Encoding)
                     let references = validateProperties(attachment, path: childPath)
                     validateChildren(of: attachment, path: childPath, kind: .attachment, references: references)
                     validateEmbeddedMessage(of: attachment, path: childPath)
@@ -104,8 +104,8 @@ internal struct MsgValidator {
 
         let embeddedPath = MsgValidator.join(path, Attachment.objectStorageName)
         do {
-            let message = try PropertyStream(storage: embedded, kind: .embeddedMessage, namedProperties: attachment.namedProperties)
-            message.string8Encoding = message.ownString8Encoding ?? attachment.string8Encoding
+            let message = try PropertyStream(storage: embedded, kind: .embeddedMessage, namedProperties: attachment.namedProperties,
+                                             inheritedEncoding: attachment.string8Encoding)
             validate(message: message, path: embeddedPath, topLevel: false, namedPropertyMapping: attachment.namedProperties)
         } catch {
             add(path, .unreadableObject(name: Attachment.objectStorageName, error: error))
@@ -113,7 +113,7 @@ internal struct MsgValidator {
     }
 
     /// The names of the streams and storages an object's properties refer to.
-    private struct References {
+    private struct References: Sendable {
         var names = Set<String>()
         /// For each variable-length multiple-valued property's length stream, the number of value streams it has.
         var valueCounts = [String: Int]()
