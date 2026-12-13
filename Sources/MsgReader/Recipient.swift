@@ -21,17 +21,18 @@ import MAPI
 ///  A .msg file can have a maximum of 2048 Recipient object storages.
 ///  There is exactly one property stream, and it contains entries for all properties of the Recipient object.
 ///  There is exactly one stream for each variable length property of the Recipient object, as specified in section 2.1.3.
-public struct Recipient: MessageStorageInternal, CustomStringConvertible {
-    internal var properties: PropertyStream<AttachmentOrRecipientPropertiesHeader>
-    internal var namedProperties: NamedPropertyMapping?
+public struct Recipient: MessageObjectInternal, CustomStringConvertible {
+    internal static let storagePrefix = "__recip_version1.0_"
 
-    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?) throws {
-        self.properties = try PropertyStream(parent: storage)
-        self.namedProperties = namedProperties
+    internal let propertyStream: PropertyStream
+
+    /// Reads the recipient's property stream. `encoding` is the PtypString8 encoding of the message it belongs to.
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+        self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties)
+        self.propertyStream.string8Encoding = propertyStream.ownString8Encoding ?? encoding
     }
     
     public var description: String {
-        let x = Dictionary(uniqueKeysWithValues: properties.values.map { ($0.key, try? properties.getValue(id: $0.key)) })
-        return propertiesString(properties: x, namedProperties: namedProperties?.properties)
+        return propertiesDescription
     }
 }

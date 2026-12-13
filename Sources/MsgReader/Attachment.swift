@@ -27,30 +27,18 @@ import MAPI
 /// then there is a custom attachment storage under the Attachment object storage.
 ///  For any named properties on the Attachment object, the corresponding mapping information MUST be present in the named property
 /// mapping storage.
-public struct Attachment: MessageStorageInternal, CustomStringConvertible {
-    private let storage: CompoundFileStorage
-    internal var properties: PropertyStream<AttachmentOrRecipientPropertiesHeader>
-    internal var namedProperties: NamedPropertyMapping?
-    
-    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?) throws {
-        self.storage = storage
-        self.properties = try PropertyStream(parent: storage)
-        self.namedProperties = namedProperties
+public struct Attachment: MessageObjectInternal, CustomStringConvertible {
+    internal static let storagePrefix = "__attach_version1.0_"
+    internal static let objectStorageName = "__substg1.0_3701000D"
+
+    internal let propertyStream: PropertyStream
+
+    /// Reads the attachment's property stream. `encoding` is the PtypString8 encoding of the message it belongs to.
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+        self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties)
+        self.propertyStream.string8Encoding = propertyStream.ownString8Encoding ?? encoding
     }
     
-    /// [MS-OXMSG] 2.1.1 Properties of a .msg File
-    /// [MS-OXMSG] 2.1.1.1 PidTagStoreSupportMask
-    /// Type: PtypInteger32 ([MS-OXCDATA] section 2.11.1)
-    /// The PidTagStoreSupportMask property ([MS-OXPROPS] section 2.1024) indicates whether string properties within the .msg file
-    /// are Unicode-encoded or not. This property defines multiple flags, but only the STORE_UNICODE_OK flag is valid. All other bits
-    /// MUST be ignored. The settings for this property are summarized in the following table.
-    public var storeSupportMask: StoreSupportMask? {
-        guard let rawValue: UInt32 = getProperty(id: .tagStoreSupportMask) else {
-            return nil
-        }
-        
-        return StoreSupportMask(rawValue: rawValue)
-    }
     
     /// [MS-OXMSG] 2.2.2.1 Embedded Message Object Storage
     /// The .msg File Format defines separate storage semantics for Embedded Message objects. First, as for any other Attachment object,
@@ -72,16 +60,25 @@ public struct Attachment: MessageStorageInternal, CustomStringConvertible {
     /// Attachment objects have irrespective of whether they represent Embedded Message objects or regular Attachment objects. Such
     /// properties are stored in the Attachment object storage. An example of a property on an Embedded Message object is
     /// PidTagSubject ([MSOXPROPS] section 2.1027), and it is contained in the Embedded Message object storage.
+    ///
+    /// Each access reads the embedded message's property streams again: keep the result to read it more than once. Returns nil if
+    /// the attachment is not an embedded message or its storage cannot be read; `readEmbeddedMessage()` throws the reason instead.
     public var embeddedMessage: EmbeddedMessage? {
+        return try? readEmbeddedMessage()
+    }
+
+    /// The embedded message, or nil if the attachment is not one (its PidTagAttachMethod is not afEmbeddedMessage). Throws if
+    /// its storage is missing or its property stream cannot be read.
+    public func readEmbeddedMessage() throws -> EmbeddedMessage? {
         guard let attachMethod = attachMethod, attachMethod == .embeddedMessage else {
             return nil
         }
-        
-        guard var embeddedStorage = storage["__substg1.0_3701000D"] else {
-            return nil
+        guard let embeddedStorage = storage[Attachment.objectStorageName], embeddedStorage.isStorage else {
+            throw MsgReadError.missingStream(name: Attachment.objectStorageName)
         }
-        
-        return try? EmbeddedMessage(storage: &embeddedStorage, namedProperties: namedProperties)
+
+        return try EmbeddedMessage(storage: embeddedStorage, namedProperties: propertyStream.namedProperties,
+                                   encoding: propertyStream.string8Encoding)
     }
 
     /// [MS-OXMSG] 2.2.2.2 Custom Attachment Storage
@@ -97,7 +94,7 @@ public struct Attachment: MessageStorageInternal, CustomStringConvertible {
             return nil
         }
         
-        return storage["__substg1.0_3701000D"]
+        return storage[Attachment.objectStorageName]
     }
     
     public var name: String? {
@@ -105,7 +102,6 @@ public struct Attachment: MessageStorageInternal, CustomStringConvertible {
     }
     
     public var description: String {
-        let x = Dictionary(uniqueKeysWithValues: properties.values.map { ($0.key, try? properties.getValue(id: $0.key)) })
-        return propertiesString(properties: x, namedProperties: namedProperties?.properties)
+        return propertiesDescription
     }
 }

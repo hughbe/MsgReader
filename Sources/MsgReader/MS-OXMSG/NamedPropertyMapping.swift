@@ -12,14 +12,59 @@ import Foundation
 import MAPI
 import WindowsDataTypes
 
+/// [MS-OXMSG] 2.2.3 Named Property Mapping Storage
+/// The mapping from the property IDs of named properties (0x8000 and above) to their names, read from the storage named
+/// "__nameid_version1.0" at the top level of the .msg file. It applies to the message and all of its objects, embedded messages included.
+///
 /// [MS-OXMSG] 2.2.3.1 Property ID to Property Name Mapping
 /// The streams specified in the following sections MUST be present inside the named property mapping storage.
-internal struct NamedPropertyMapping: CustomDebugStringConvertible {
-    public let dictionary: [NamedProperty: UInt16]
-    public let properties: [UInt16: NamedProperty]
-    
+public struct NamedPropertyMapping {
+    internal static let storageName = "__nameid_version1.0"
+
+    /// One entry of the entry stream ([MS-OXMSG] 2.2.3.1.2).
+    public struct Entry: Hashable {
+        /// The position of the entry in the entry stream, counting from 0.
+        public let index: Int
+
+        /// Property Index (2 bytes): Sequentially increasing, zero-based index. This MUST be 0 for the first named property, 1 for the
+        /// second, and so on.
+        public let propertyIndex: UInt16
+
+        /// GUID Index (15 bits): 1 for PS_MAPI, 2 for PS_PUBLIC_STRINGS, and 3 or more for the GUID at that index minus 3 in the GUID stream.
+        public let guidIndex: UInt16
+
+        /// Name Identifier/String Offset (4 bytes): the LID of a numerical named property, or the offset of a string named property's
+        /// name in the string stream.
+        public let nameIdentifierOrStringOffset: UInt32
+
+        /// The property's name.
+        public let property: NamedProperty
+
+        /// The property ID the entry names: 0x8000 plus its property index.
+        public var id: UInt16 { 0x8000 + propertyIndex }
+    }
+
+    /// The entries that could be read, in the order of the entry stream.
+    public let entries: [Entry]
+
+    /// The positions in the entry stream of entries that could not be read: a GUID index or string offset outside its stream, an
+    /// undefined GUID index of 0, or a property index too large for a property ID. They are not in `entries`.
+    public let unreadableEntries: [Int]
+
+    private let names: [UInt16: NamedProperty]
+    private let ids: [NamedProperty: UInt16]
+    /// For a name more than one entry gives, the IDs after the first, in entry stream order. Empty in a file that follows the spec.
+    private let laterIDs: [NamedProperty: [UInt16]]
+
+    /// Reads the mapping from the named property mapping storage. Throws if one of its three streams is missing or cannot be read.
     public init(storage: CompoundFileStorage) throws {
-        var storage = storage
+        func stream(_ name: String) throws -> DataStream {
+            guard let entry = storage[name] else {
+                throw MsgReadError.missingStream(name: name)
+            }
+
+            return try entry.readDataStream()
+        }
 
         /// [MS-OXMSG] 2.2.3.1.1 GUID Stream
         /// The GUID stream MUST be named "__substg1.0_00020102". It MUST store the property set GUID part of the property name
@@ -28,21 +73,16 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// The GUIDs are stored in the stream consecutively like an array. If there are multiple named properties
         /// that have the same property set GUID, then the GUID is stored only once and all the named
         /// properties will refer to it by its index.
-        guard let guidStream = storage["__substg1.0_00020102"] else {
-            throw MsgReadError.missingStream(name: "__substg1.0_00020102")
-        }
-        
-        var guidDataStream = guidStream.dataStream
+        var guidDataStream = try stream("__substg1.0_00020102")
         func getGuid(index: Int) throws -> GUID {
-            let position = index * MemoryLayout<GUID>.size
-            if position >= guidDataStream.count {
+            guard index >= 0 && index < guidDataStream.count / 16 else {
                 throw MsgReadError.corrupted
             }
 
-            guidDataStream.position = position
+            guidDataStream.position = index * 16
             return try GUID(dataStream: &guidDataStream)
         }
-        
+
         /// [MS-OXMSG] 2.2.3.1.3 String Stream
         /// The string stream MUST be named "__substg1.0_00040102". It MUST consist of one entry for each
         /// string named property, and all entries MUST be arranged consecutively, like in an array.
@@ -51,29 +91,28 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// entry for the property can be read. The strings MUST NOT be null-terminated. Implementers can add a
         /// terminating null character to the string after they read it from the stream, if one is required by the
         /// implementer's programming language.
-        guard let stringStream = storage["__substg1.0_00040102"] else {
-            throw MsgReadError.missingStream(name: "__substg1.0_00040102")
-        }
+        var stringDataStream = try stream("__substg1.0_00040102")
+        func getString(offset: UInt32) throws -> String {
+            guard Int(clamping: offset) <= stringDataStream.count - 4 else {
+                throw MsgReadError.corrupted
+            }
 
-        var stringDataStream = stringStream.dataStream
-        func getString(offset: Int) throws -> String {
-            stringDataStream.position = offset
-            
+            stringDataStream.position = Int(offset)
+
             /// Name Length (4 bytes): The length of the following Name field in bytes.
-            let nameLengthInBytes = try stringDataStream.read(endianess: .littleEndian) as UInt32
-            
+            let nameLength: UInt32 = try stringDataStream.read(endianess: .littleEndian)
+            guard Int(clamping: nameLength) <= stringDataStream.remainingCount else {
+                throw MsgReadError.corrupted
+            }
+
             /// Name (variable): A Unicode string that is the name of the property. A new entry MUST always start
             /// on a 4 byte boundary; therefore, if the size of the Name field is not an exact multiple of 4, and
             /// another Name field entry occurs after it, null characters MUST be appended to the stream after it
             /// until the 4-byte boundary is reached. The Name Length field for the next entry will then start at
             /// the beginning of the next 4-byte boundary.
-            guard let name = try stringDataStream.readString(count: Int(nameLengthInBytes), encoding: .utf16LittleEndian) else {
-                return ""
-            }
-            
-            return name
+            return CodePage.decodeString(Data(try stringDataStream.readBytes(count: Int(nameLength))))
         }
-        
+
         /// [MS-OXMSG] 2.2.3.1.2 Entry Stream
         /// The entry stream MUST be named "__substg1.0_00030102" and consist of 8-byte entries, one for
         /// each named property being stored. The properties are assigned unique numeric IDs (distinct from
@@ -83,30 +122,38 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// by subtracting 0x8000 from it. For example, if the ID is 0x8005, the index for the corresponding 8-
         /// byte entry would be 0x8005 – 0x8000 = 5. The index can then be multiplied by 8 to get the actual
         /// byte offset into the stream from where to start reading the corresponding storage.
-        /// Each of the 8-byte entries has the following format:
-        guard let entryStream = storage["__substg1.0_00030102"] else {
-            throw MsgReadError.missingStream(name: "__substg1.0_00030102")
-        }
-
-        var entryDataStream = entryStream.dataStream
-        let entriesCount = entryDataStream.count / 8
-        var dictionary = [NamedProperty: UInt16]()
-        var properties = [UInt16: NamedProperty]()
-        dictionary.reserveCapacity(entriesCount)
-        properties.reserveCapacity(entriesCount)
-        for _ in 0..<entriesCount {
+        var entryDataStream = try stream("__substg1.0_00030102")
+        let count = entryDataStream.count / 8
+        var entries = [Entry]()
+        var unreadableEntries = [Int]()
+        var names = [UInt16: NamedProperty]()
+        var ids = [NamedProperty: UInt16]()
+        var laterIDs = [NamedProperty: [UInt16]]()
+        entries.reserveCapacity(count)
+        names.reserveCapacity(count)
+        ids.reserveCapacity(count)
+        for index in 0..<count {
             /// Name Identifier/String Offset (4 bytes): If this property is a numerical named property (as
             /// specified by the Property Kind subfield of the Index and Kind Information field), this value is
             /// the LID part of the PropertyName structure, as specified in [MS-OXCDATA] section 2.6.1. If this
             /// property is a string named property, this value is the offset in bytes into the strings stream
             /// where the value of the Name field of the PropertyName structure is located.
-            let nameIdentifierOrStringOffset = try entryDataStream.read(endianess: .littleEndian) as UInt32
-            
-            /// Index and Kind Information (4 bytes): This value MUST have the structure specified in section 2.2.3.1.2.1.
-            let indexAndKindInformation = try NamedPropertyIndexAndKindInformation(dataStream: &entryDataStream)
+            let nameIdentifierOrStringOffset: UInt32 = try entryDataStream.read(endianess: .littleEndian)
+
+            /// [MS-OXMSG] 2.2.3.1.2.1 Index and Kind Information
+            /// GUID Index (15 bits): Index into the GUID stream.
+            /// Property Kind (1 bit): Bit indicating the type of the property; zero (0) if numerical named property
+            /// and 1 if string named property.
+            let indexAndKind: UInt16 = try entryDataStream.read(endianess: .littleEndian)
+            let guidIndex = indexAndKind >> 1
+            let isStringNamed = indexAndKind & 1 == 1
+
+            /// Property Index (2 bytes): Sequentially increasing, zero-based index. This MUST be 0 for the first
+            /// named property, 1 for the second, and so on.
+            let propertyIndex: UInt16 = try entryDataStream.read(endianess: .littleEndian)
 
             let guid: GUID
-            switch indexAndKindInformation.guidIndex {
+            switch guidIndex {
             case 1:
                 /// Always use the PS_MAPI property set, as specified in [MS-OXPROPS] section 1.3.2. No GUID is stored in the GUID stream.
                 guid = CommonlyUsedPropertySet.mapi.guid
@@ -116,72 +163,97 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
             default:
                 /// Use Value minus 3 as the index of the GUID into the GUID stream. For example, if the GUID index is 5,
                 /// the third GUID (5 minus 3, resulting in a zero-based index of 2) is used as the GUID for the name
-                /// property being derived.
-                let index = indexAndKindInformation.guidIndex >= 3 ? indexAndKindInformation.guidIndex - 3 : indexAndKindInformation.guidIndex
-                guid = try getGuid(index: Int(index))
+                /// property being derived. A GUID index of 0 has no meaning.
+                guard let found = try? getGuid(index: Int(guidIndex) - 3) else {
+                    unreadableEntries.append(index)
+                    continue
+                }
+
+                guid = found
             }
 
             let property: NamedProperty
-            switch indexAndKindInformation.propertyKind {
-            case .stringNamed:
-                let name = try getString(offset: Int(nameIdentifierOrStringOffset))
+            if isStringNamed {
+                guard let name = try? getString(offset: nameIdentifierOrStringOffset) else {
+                    unreadableEntries.append(index)
+                    continue
+                }
+
                 property = NamedProperty(guid: guid, name: name)
-            case .numericalNamed:
+            } else {
                 property = NamedProperty(guid: guid, lid: nameIdentifierOrStringOffset)
             }
-            
-            dictionary[property] = indexAndKindInformation.propertyIndex
-            properties[indexAndKindInformation.propertyIndex] = property
-        }
-        
-        self.dictionary = dictionary
-        self.properties = properties
-    }
-    
-    public var debugDescription: String {
-        var s = ""
 
-        for kvp in dictionary {
-            s += "___\n"
-            s += "Id: \(kvp.value.hexString)\n"
-            s += "Guid: \(kvp.key.guid)\n"
-            switch kvp.key.kind {
-            case .numericalNamed:
-                s += "LID: \(kvp.key.lid!.hexString)\n"
-            case .stringNamed:
-                s += "Name: \(kvp.key.name!)\n"
+            guard propertyIndex < 0x8000 else {
+                unreadableEntries.append(index)
+                continue
+            }
+
+            let entry = Entry(index: index, propertyIndex: propertyIndex, guidIndex: guidIndex,
+                              nameIdentifierOrStringOffset: nameIdentifierOrStringOffset, property: property)
+            entries.append(entry)
+            if names[entry.id] == nil {
+                names[entry.id] = property
+            }
+            if ids[property] == nil {
+                ids[property] = entry.id
+            } else {
+                laterIDs[property, default: []].append(entry.id)
             }
         }
-        
-        return s
+
+        self.entries = entries
+        self.unreadableEntries = unreadableEntries
+        self.names = names
+        self.ids = ids
+        self.laterIDs = laterIDs
     }
-    
-    /// [MS-OXMSG] 2.2.3.1.2.1 Index and Kind Information
-    /// The following structure specifies the stream indexes and whether the property is a numerical named property or a string named property.
-    internal struct NamedPropertyIndexAndKindInformation {
-        public var guidIndex: UInt16
-        public var propertyKind: NamedProperty.Kind
-        public var propertyIndex: UInt16
 
-        public init(dataStream: inout DataStream) throws {
-            // GUID Index (15 bits): Index into the GUID stream. The possible values are shown in the following table.
-            // Value | GUID to use
-            // ------|------------
-            // 1     | Always use the PS_MAPI property set, as specified in [MS-OXPROPS] section 1.3.2. No GUID is stored in the GUID stream.
-            // 2     | Always use the PS_PUBLIC_STRINGS property set, as specified in [MS-OXPROPS] section 1.3.2. No GUID is stored in the GUID stream.
-            // >= 3  | Use Value minus 3 as the index of the GUID into the GUID stream. For example, if the GUID index is 5, the third GUID (5 minus 3, resulting in a zero-based index of 2) is used as the GUID for the name property being derived.
-            // Property Kind (1 bit): Bit indicating the type of the property; zero (0) if numerical named property
-            // and 1 if string named property.
-            let indexAndPropertyKindInformation = try dataStream.read(endianess: .littleEndian) as UInt16
-            
-            guidIndex = (indexAndPropertyKindInformation >> 1) & 0b111111111111111
+    /// The name of the named property with this property ID (0x8000 or more).
+    public func property(id: UInt16) -> NamedProperty? {
+        return names[id]
+    }
 
-            let propertyType = indexAndPropertyKindInformation & 0b1
-            propertyKind = propertyType == 1 ? .stringNamed : .numericalNamed
-            
-            /// Property Index (2 bytes): Sequentially increasing, zero-based index. This MUST be 0 for the first
-            /// named property, 1 for the second, and so on.
-            propertyIndex = try dataStream.read(endianess: .littleEndian)
+    /// The property ID of a named property in this file. If more than one entry gives the name, the first entry's ID: see `ids(of:)`.
+    public func id(of property: NamedProperty) -> UInt16? {
+        return ids[property]
+    }
+
+    /// Every property ID the mapping gives a named property, in entry stream order. [MS-OXMSG] 2.2.3.1.2 allows one, but some
+    /// writers give a name more than one ID, and use different ones in different objects.
+    public func ids(of property: NamedProperty) -> [UInt16] {
+        guard let first = ids[property] else {
+            return []
         }
+
+        return [first] + (laterIDs[property] ?? [])
+    }
+
+    /// Calls `body` with each ID of a named property, in entry stream order, until it returns a value.
+    internal func firstID<T>(of property: NamedProperty, where body: (UInt16) -> T?) -> T? {
+        guard let first = ids[property] else {
+            return nil
+        }
+        if let result = body(first) {
+            return result
+        }
+        for id in laterIDs[property] ?? [] {
+            if let result = body(id) {
+                return result
+            }
+        }
+
+        return nil
+    }
+
+    /// Names keyed by property index (the ID minus 0x8000), as MAPI's `propertiesString` takes them.
+    internal var namesByPropertyIndex: [UInt16: NamedProperty] {
+        var result = [UInt16: NamedProperty]()
+        result.reserveCapacity(names.count)
+        for (id, property) in names {
+            result[id - 0x8000] = property
+        }
+
+        return result
     }
 }
