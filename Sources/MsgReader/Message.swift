@@ -40,6 +40,30 @@ public extension Message {
             ?? candidates.first { $0.1.lowercased() == wanted.lowercased() }?.0
     }
 
+    /// [RFC 2557] The attachment that a URL in the HTML body refers to, such as an image's "src": for a "cid:" URL, the one
+    /// `attachment(contentId:)` finds; otherwise the one whose PidTagAttachContentLocation is the same URL.
+    ///
+    /// Both URLs are resolved before comparing ([RFC 3986] 5.2): `url` against `baseURL`, which should be the HTML's <base> if it
+    /// has one, and each attachment's location against its PidTagAttachContentBase. Both default to the message's
+    /// PidTagBodyContentLocation, or else "thismessage:/" ([RFC 2557] 5), so "1.jpg" matches an attachment whose location is
+    /// "1.jpg". An exact match is preferred, then one ignoring case.
+    func attachment(url: String, baseURL: String? = nil) -> Attachment? {
+        let trimmed = url.trimmingCharacters(in: .whitespaces)
+        if trimmed.lowercased().hasPrefix("cid:") {
+            return attachment(contentId: trimmed)
+        }
+
+        let messageBase = bodyContentLocation
+        let wanted = MimeURL.resolve(trimmed, base: baseURL ?? messageBase)
+        let candidates = attachments.compactMap { attachment in
+            attachment.attachContentLocation.map {
+                (attachment, MimeURL.resolve($0, base: attachment.attachContentBase ?? messageBase))
+            }
+        }
+        return candidates.first { $0.1 == wanted }?.0
+            ?? candidates.first { $0.1.lowercased() == wanted.lowercased() }?.0
+    }
+
     /// [MS-OXOSMIME] How the message is signed or encrypted, or nil if it is neither.
     ///
     /// Outlook keeps an S/MIME or PGP/MIME message as a message of class "IPM.Note.SMIME" or one derived from it, with the
@@ -67,12 +91,12 @@ public extension Message {
                     continue
                 }
 
-                switch CmsContentType(data) {
-                case .signedData:
-                    return .opaqueSigned(data)
-                case .envelopedData, .authEnvelopedData:
+                switch CmsContentInfo(data: data)?.kind {
+                case .signedData?:
+                    return MimeOpaqueSigned(cms: data).map { .opaqueSigned($0) } ?? .unknown(data)
+                case .envelopedData?, .authEnvelopedData?:
                     return .encrypted(data)
-                case .other:
+                default:
                     return .unknown(data)
                 }
             }
@@ -89,15 +113,15 @@ public enum MessageSecurity: Sendable {
     /// signed content. The signature is not verified.
     case clearSigned(MimeEntity)
 
-    /// [RFC 8551] Opaque-signed S/MIME: the content is inside the CMS SignedData ([RFC 5652] 5) in `Data`, which MsgReader does not
-    /// read.
-    case opaqueSigned(Data)
+    /// [RFC 8551] 3.5.2 Opaque-signed S/MIME: the signed MIME entity is inside CMS SignedData ([RFC 5652] 5). `content` is the
+    /// MIME entity, and `signedData` gives the certificates and signers. The signature is not verified.
+    case opaqueSigned(MimeOpaqueSigned)
 
     /// [RFC 8551] Encrypted S/MIME: CMS EnvelopedData ([RFC 5652] 6) or AuthEnvelopedData ([RFC 5083]), which only the
     /// recipient's private key can decrypt.
     case encrypted(Data)
 
-    /// An S/MIME attachment whose CMS content type is not one of the above, or that is not CMS data at all.
+    /// An S/MIME attachment whose CMS content type is not one of the above, that cannot be read, or that is not CMS data at all.
     case unknown(Data)
 }
 
@@ -116,51 +140,5 @@ internal enum ContentId {
         }
 
         return value.trimmingCharacters(in: .whitespaces)
-    }
-}
-
-/// [RFC 5652] 3 The content type at the start of CMS data: a ContentInfo SEQUENCE whose first element is an OBJECT IDENTIFIER.
-internal enum CmsContentType {
-    case signedData
-    case envelopedData
-    case authEnvelopedData
-    case other
-
-    init(_ data: Data) {
-        let bytes = [UInt8](data.prefix(32))
-        // SEQUENCE, with a definite (short or long form) or indefinite length.
-        guard bytes.count > 2, bytes[0] == 0x30 else {
-            self = .other
-            return
-        }
-
-        var index = 2
-        if bytes[1] & 0x80 != 0 && bytes[1] != 0x80 {
-            index += Int(bytes[1] & 0x7F)
-        }
-        guard index + 2 <= bytes.count, bytes[index] == 0x06 else {
-            self = .other
-            return
-        }
-
-        let length = Int(bytes[index + 1])
-        guard index + 2 + length <= bytes.count else {
-            self = .other
-            return
-        }
-
-        switch Array(bytes[(index + 2)..<(index + 2 + length)]) {
-        case [0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x02]:
-            // 1.2.840.113549.1.7.2
-            self = .signedData
-        case [0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x03]:
-            // 1.2.840.113549.1.7.3
-            self = .envelopedData
-        case [0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x10, 0x01, 0x17]:
-            // 1.2.840.113549.1.9.16.1.23
-            self = .authEnvelopedData
-        default:
-            self = .other
-        }
     }
 }

@@ -65,11 +65,18 @@ if let image = msg.attachment(contentId: "cid:image001.png@01D2951D.C5191030") {
 }
 ```
 
+HTML can also refer to an image by a URL that is the attachment's PidTagAttachContentLocation, such as `<img src="1.jpg">`. `attachment(url:)` finds either kind, resolving relative URLs as [RFC 2557] does, so it can be given any `src` from the HTML:
+
+```swift
+let image = msg.attachment(url: "1.jpg")            // By Content-Location
+let other = msg.attachment(url: "cid:image001.png@01D2951D.C5191030")   // By Content-ID
+```
+
 Messages written by Word also refer to files such as `cid:filelist.xml@...` that Outlook does not keep, so not every reference has an attachment.
 
 ### Signed and encrypted messages
 
-Outlook keeps an S/MIME or PGP/MIME message as the original MIME content in an attachment ([MS-OXOSMIME]). `security` reads it, using [MimeReader](https://github.com/hughbe/MimeReader) for clear-signed messages:
+Outlook keeps an S/MIME or PGP/MIME message as the original MIME content in an attachment ([MS-OXOSMIME]). `security` reads it, using [MimeReader](https://github.com/hughbe/MimeReader) to read the MIME content and the CMS data of signed messages:
 
 ```swift
 switch msg.security {
@@ -80,10 +87,13 @@ case .clearSigned(let mime)?:
         print(attachment.filename ?? "-", attachment.decodedBody.count)
     }
     print(mime.signed?.protocol ?? "")    // application/pkcs7-signature or application/pgp-signature
+case .opaqueSigned(let opaque)?:
+    // The signed MIME message is inside CMS SignedData.
+    print(opaque.content?.htmlBody ?? "", opaque.signedData.certificates.count)
 case .encrypted(let cms)?:
     print("Encrypted: \(cms.count) bytes of CMS data that only the recipient can decrypt")
-case .opaqueSigned(let cms)?, .unknown(let cms)?:
-    print("\(cms.count) bytes of CMS data")
+case .unknown(let cms)?:
+    print("\(cms.count) bytes of S/MIME data that cannot be read")
 case nil:
     break
 }
@@ -182,7 +192,7 @@ Each issue has a `path` to the object (such as `__attach_version1.0_#00000000/__
 - `bodyHtml` and `html` return the HTML body when the file stores it as a string (PtypString8 or PtypString) rather than binary. They returned nil.
 - Multi-valued `PtypFloating64` values are read as 8-byte doubles; they were read as 4-byte floats.
 - New: `htmlBody` (the HTML body, from PidTagBodyHtml or extracted from the RTF body), `rtfBody` and `rtfEncapsulation`, from SwiftMAPI 2.4; and `openDataStream()` / `openStream()` to read large values in pieces.
-- New: `attachment(contentId:)` finds an HTML body's inline images, and `security` reads signed and encrypted messages. Both are on the new `Message` protocol, which `MsgFile` and `EmbeddedMessage` conform to.
+- New: `attachment(contentId:)` and `attachment(url:)` find an HTML body's inline images, and `security` reads signed and encrypted messages. Both are on the new `Message` protocol, which `MsgFile` and `EmbeddedMessage` conform to.
 - Recipients and attachments are in the order of their row ID and attachment number. In 1.x their order was not fixed.
 - A named property that the mapping lists more than once is found by any of its IDs.
 - `MsgReadError` has new cases, and is `Equatable`.
