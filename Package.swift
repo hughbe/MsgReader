@@ -16,6 +16,7 @@ let package = Package(
         .package(url: "https://github.com/hughbe/CompoundFileReader", from: "2.0.0"),
         .package(url: "https://github.com/hughbe/CompressedRtf", from: "1.2.0"),
         .package(url: "https://github.com/hughbe/DataStream", from: "2.1.2"),
+        .package(url: "https://github.com/hughbe/MimeReader", from: "1.0.0"),
         .package(name: "MAPI", url: "https://github.com/hughbe/SwiftMAPI", from: "2.4.0"),
         .package(url: "https://github.com/hughbe/WindowsDataTypes", from: "1.2.0"),
     ],
@@ -24,10 +25,10 @@ let package = Package(
         // Targets can depend on other targets in this package, and on products in packages which this package depends on.
         .target(
             name: "MsgReader",
-            dependencies: ["CompoundFileReader", "CompressedRtf", "DataStream", "MAPI", "WindowsDataTypes"]),
+            dependencies: ["CompoundFileReader", "CompressedRtf", "DataStream", "MAPI", "MimeReader", "WindowsDataTypes"]),
         .testTarget(
             name: "MsgReaderTests",
-            dependencies: ["MsgReader", "CompoundFileReader", "CompressedRtf", "MAPI", .product(name: "MAPITestSupport", package: "MAPI"), "WindowsDataTypes"],
+            dependencies: ["MsgReader", "CompoundFileReader", "CompressedRtf", "MAPI", "MimeReader", .product(name: "MAPITestSupport", package: "MAPI"), "WindowsDataTypes"],
             resources: [.process("Resources")]),
     ]
 )
