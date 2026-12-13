@@ -6,54 +6,36 @@
 //
 
 import CompoundFileReader
+import Foundation
 import MAPI
 
-public struct EmbeddedMessage: MessageStorageInternal, CustomStringConvertible {
-    internal var properties: PropertyStream<EmbeddedMessagePropertiesHeader>
-    internal var namedProperties: NamedPropertyMapping?
-    
+/// [MS-OXMSG] 2.2.2.1 Embedded Message Object Storage
+/// A message attached to another message, read from the storage named "__substg1.0_3701000D" in its Attachment object storage.
+public struct EmbeddedMessage: MessageObjectInternal, CustomStringConvertible, Sendable {
+    internal let propertyStream: PropertyStream
+
+    /// [MS-OXMSG] 2.4.1.2 The header of the embedded message's property stream.
+    public let header: MessageHeader
+
+    /// The recipients whose storages can be read, in the order of their PidTagRowid properties.
     public let recipients: [Recipient]
+
+    /// The attachments whose storages can be read, in the order of their PidTagAttachNumber properties.
     public let attachments: [Attachment]
 
-    internal init(storage: inout CompoundFileStorage, namedProperties: NamedPropertyMapping?) throws {
-        self.properties = try PropertyStream(parent: storage)
-        self.namedProperties = namedProperties
-        
-        var recipients: [Recipient] = []
-        var attachments: [Attachment] = []
-        for (name, storage) in storage.children {
-            if name.hasPrefix("__recip_version1.0_") {
-                let recipient = try Recipient(storage: storage, namedProperties: namedProperties)
-                recipients.append(recipient)
-            } else if name.hasPrefix("__attach_version1.0_") {
-                let attachment = try Attachment(storage: storage, namedProperties: namedProperties)
-                attachments.append(attachment)
-            }
-        }
-        
-        recipients.sort { ($0.rowid ?? 0) < ($1.rowid ?? 0) }
-        attachments.sort { ($0.attachNumber ?? 0) < ($1.attachNumber ?? 0) }
-        
-        self.recipients = recipients
-        self.attachments = attachments
+    /// Reads the embedded message. `encoding` is the PtypString8 encoding of the attachment it belongs to, used unless the embedded
+    /// message names a code page of its own.
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+        let propertyStream = try PropertyStream(storage: storage, kind: .embeddedMessage, namedProperties: namedProperties,
+                                                inheritedEncoding: encoding)
+        self.propertyStream = propertyStream
+        self.header = propertyStream.header!
+        (self.recipients, self.attachments) = readRecipientsAndAttachments(of: storage, namedProperties: namedProperties,
+                                                                            encoding: propertyStream.string8Encoding)
     }
 
-    /// [MS-OXMSG] 2.1.1 Properties of a .msg File
-    /// [MS-OXMSG] 2.1.1.1 PidTagStoreSupportMask
-    /// Type: PtypInteger32 ([MS-OXCDATA] section 2.11.1)
-    /// The PidTagStoreSupportMask property ([MS-OXPROPS] section 2.1024) indicates whether string properties within the .msg file
-    /// are Unicode-encoded or not. This property defines multiple flags, but only the STORE_UNICODE_OK flag is valid. All other bits
-    /// MUST be ignored. The settings for this property are summarized in the following table. 
-    var storeSupportMask: StoreSupportMask? {
-        guard let rawValue: UInt32 = getProperty(id: .tagStoreSupportMask) else {
-            return nil
-        }
-        
-        return StoreSupportMask(rawValue: rawValue)
-    }
     
     public var description: String {
-        let x = Dictionary(uniqueKeysWithValues: properties.values.map { ($0.key, try? properties.getValue(id: $0.key)) })
-        return propertiesString(properties: x, namedProperties: namedProperties?.properties)
+        return propertiesDescription
     }
 }

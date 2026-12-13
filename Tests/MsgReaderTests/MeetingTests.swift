@@ -11,8 +11,4 @@ final class MeetingTests: XCTestCase {
 
         testDump(message: msg)
     }
-
-    static var allTests = [
-        ("testSimpleMeeting", testSimpleMeeting)
-    ]
 }

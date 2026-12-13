@@ -6,8 +6,8 @@
         "repositoryURL": "https://github.com/hughbe/CompoundFileReader",
         "state": {
           "branch": null,
-          "revision": "abe334f701329099c6d0537a05cd65c101e8727a",
-          "version": "1.0.12"
+          "revision": "e98a0487f94785fc9f643040bbfb59282353e348",
+          "version": "2.0.0"
         }
       },
       {
@@ -15,8 +15,8 @@
         "repositoryURL": "https://github.com/hughbe/CompressedRtf",
         "state": {
           "branch": null,
-          "revision": "dfc58dfb5a2aa1a2ae39215ac3f68a4f1df5ae8f",
-          "version": "1.1.0"
+          "revision": "ad6e3d42e870ce5c679f8ce6a1f64132c32f62c7",
+          "version": "1.2.0"
         }
       },
       {
@@ -42,8 +42,8 @@
         "repositoryURL": "https://github.com/hughbe/SwiftMAPI",
         "state": {
           "branch": null,
-          "revision": "d510dcd4de8269df18c93e147fd8638bc1204668",
-          "version": "1.4.0"
+          "revision": "4b7924278ecfe6dd5faf3bbd9cc6edfb63cff306",
+          "version": "2.4.0"
         }
       },
       {
@@ -51,8 +51,8 @@
         "repositoryURL": "https://github.com/hughbe/WindowsDataTypes",
         "state": {
           "branch": null,
-          "revision": "495a7269e3638e6d50f4879d8f682815a48e3f27",
-          "version": "1.1.0"
+          "revision": "11c764a2f98a39161bac0ab09499481a0aa74631",
+          "version": "1.2.0"
         }
       }
     ]

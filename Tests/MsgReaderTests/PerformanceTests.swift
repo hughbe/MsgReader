@@ -18,7 +18,4 @@ final class PerformanceTests: XCTestCase {
         #endif
     }
     
-    static var allTests = [
-        ("testPerformance", testPerformance)
-    ]
 }
