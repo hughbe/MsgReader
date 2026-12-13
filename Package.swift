@@ -17,7 +17,7 @@ let package = Package(
         .package(url: "https://github.com/hughbe/CompressedRtf", from: "1.2.0"),
         .package(url: "https://github.com/hughbe/DataStream", from: "2.1.2"),
         // Until MimeReader 1.0.0 is released: then `from: "1.0.0"`.
-        .package(url: "https://github.com/hughbe/MimeReader", .branch("initial-implementation")),
+        .package(url: "https://github.com/hughbe/MimeReader", .branch("main")),
         .package(name: "MAPI", url: "https://github.com/hughbe/SwiftMAPI", from: "2.4.0"),
         .package(url: "https://github.com/hughbe/WindowsDataTypes", from: "1.2.0"),
     ],
