@@ -28,7 +28,7 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// The GUIDs are stored in the stream consecutively like an array. If there are multiple named properties
         /// that have the same property set GUID, then the GUID is stored only once and all the named
         /// properties will refer to it by its index.
-        guard let guidStream = storage.children["__substg1.0_00020102"] else {
+        guard let guidStream = storage["__substg1.0_00020102"] else {
             throw MsgReadError.missingStream(name: "__substg1.0_00020102")
         }
         
@@ -51,7 +51,7 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// entry for the property can be read. The strings MUST NOT be null-terminated. Implementers can add a
         /// terminating null character to the string after they read it from the stream, if one is required by the
         /// implementer's programming language.
-        guard let stringStream = storage.children["__substg1.0_00040102"] else {
+        guard let stringStream = storage["__substg1.0_00040102"] else {
             throw MsgReadError.missingStream(name: "__substg1.0_00040102")
         }
 
@@ -84,7 +84,7 @@ internal struct NamedPropertyMapping: CustomDebugStringConvertible {
         /// byte entry would be 0x8005 – 0x8000 = 5. The index can then be multiplied by 8 to get the actual
         /// byte offset into the stream from where to start reading the corresponding storage.
         /// Each of the 8-byte entries has the following format:
-        guard let entryStream = storage.children["__substg1.0_00030102"] else {
+        guard let entryStream = storage["__substg1.0_00030102"] else {
             throw MsgReadError.missingStream(name: "__substg1.0_00030102")
         }
 

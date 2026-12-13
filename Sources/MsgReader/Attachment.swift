@@ -77,8 +77,7 @@ public struct Attachment: MessageStorageInternal, CustomStringConvertible {
             return nil
         }
         
-        var storage = self.storage
-        guard var embeddedStorage = storage.children["__substg1.0_3701000D"] else {
+        guard var embeddedStorage = storage["__substg1.0_3701000D"] else {
             return nil
         }
         
@@ -98,8 +97,7 @@ public struct Attachment: MessageStorageInternal, CustomStringConvertible {
             return nil
         }
         
-        var storage = self.storage
-        return storage.children["__substg1.0_3701000D"]
+        return storage["__substg1.0_3701000D"]
     }
     
     public var name: String? {

@@ -20,13 +20,14 @@ public struct MsgFile: MessageStorageInternal, CustomStringConvertible {
     
     public init(data: Data) throws {
         let file = try CompoundFile(data: data)
-        try self.init(storage: &file.rootStorage)
+        var storage = file.rootStorage
+        try self.init(storage: &storage)
     }
     
     public init(storage: inout CompoundFileStorage) throws {
         self.properties = try PropertyStream(parent: storage)
 
-        if let namedPropertiesEntry = storage.children["__nameid_version1.0"] {
+        if let namedPropertiesEntry = storage["__nameid_version1.0"] {
             self.namedProperties = try? NamedPropertyMapping(storage: namedPropertiesEntry)
         }
         

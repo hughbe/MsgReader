@@ -25,7 +25,7 @@ internal class PropertyStream<T>: CustomDebugStringConvertible where T: Properti
 
     public init(parent: CompoundFileStorage) throws {
         var parent = parent
-        guard let propertiesEntry = parent.children["__properties_version1.0"] else {
+        guard let propertiesEntry = parent["__properties_version1.0"] else {
             throw MsgReadError.missingStream(name: "__properties_version1.0")
         }
     
@@ -104,7 +104,7 @@ internal class PropertyStream<T>: CustomDebugStringConvertible where T: Properti
         
         func getData(id: UInt16, type: PropertyType) throws -> Data {
             let storageName = getStorageName(id: id, type: type)
-            guard let entry = parent.children[storageName] else {
+            guard let entry = parent[storageName] else {
                 throw MsgReadError.missingStream(name: storageName)
             }
             
@@ -206,7 +206,7 @@ internal class PropertyStream<T>: CustomDebugStringConvertible where T: Properti
             for index in 0..<count {
                 let indexHex = String(index, radix: 16, uppercase: true).padLeft(toLength: 8, withPad: "0")
                 let storageName = "\(getStorageName(id: id, type: value.propertyTag.type))-\(indexHex)"
-                guard let entry = parent.children[storageName] else {
+                guard let entry = parent[storageName] else {
                     print("Could not find entry \(storageName)")
                     return nil
                 }
