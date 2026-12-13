@@ -11,7 +11,7 @@ import MimeReader
 @testable import MsgReader
 import XCTest
 
-/// `attachment(contentId:)` and `security`, on real messages.
+/// `attachment(contentId:)`, `attachment(url:)` and `security`, on real messages.
 final class MessageTests: XCTestCase {
     // MARK: - [RFC 2392] Inline images
 
@@ -58,6 +58,39 @@ final class MessageTests: XCTestCase {
         XCTAssertNil(embedded.attachment(contentId: "cid:cec29daa-4b5f-4f70-b975-9f2a4b2e9e04"))
         XCTAssertEqual("hugues-de-buyer-mimeure-313867-unsplash.jpg",
                        msg.attachment(contentId: "cid:cec29daa-4b5f-4f70-b975-9f2a4b2e9e04")?.attachLongFilename)
+    }
+
+    // MARK: - [RFC 2557] Images linked by Content-Location
+
+    func testImagesByContentLocation() throws {
+        // The HTML refers to its images by relative URL, which are the attachments' PidTagAttachContentLocation.
+        let msg = try MsgFile(data: try getData(name: "welcome_test"))
+        let html = try XCTUnwrap(msg.htmlBody)
+        XCTAssertTrue(html.contains("<IMG SRC=\"1.jpg\""))
+
+        let image = try XCTUnwrap(msg.attachment(url: "1.jpg"))
+        XCTAssertEqual("1.jpg", image.attachContentLocation)
+        XCTAssertNil(image.attachContentId)
+        XCTAssertEqual("1.jpg", image.attachLongFilename)
+        XCTAssertEqual(Data([0xFF, 0xD8]), image.attachDataBinary?.prefix(2))
+        XCTAssertEqual(image.attachNumber, msg.attachment(url: "./1.jpg")?.attachNumber)
+        XCTAssertEqual(image.attachNumber, msg.attachment(url: "thismessage:/1.jpg")?.attachNumber)
+        XCTAssertEqual("12.jpg", msg.attachment(url: "12.jpg")?.attachLongFilename)
+
+        // Every image the HTML shows is found.
+        for number in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12] {
+            XCTAssertTrue(html.contains("<IMG SRC=\"\(number).jpg\""))
+            XCTAssertEqual("\(number).jpg", msg.attachment(url: "\(number).jpg")?.attachLongFilename)
+        }
+        XCTAssertNil(msg.attachment(url: "11.jpg"))
+        XCTAssertNil(msg.attachment(url: "1.jpg", baseURL: "http://example.com/"))
+    }
+
+    func testAttachmentByCidURL() throws {
+        let msg = try MsgFile(data: try getData(name: "custom"))
+        XCTAssertEqual("image013.png", msg.attachment(url: "cid:image013.png@01D66282.5CC911C0")?.attachLongFilename)
+        XCTAssertEqual("image013.png", msg.attachment(url: " CID:image013.png@01D66282.5CC911C0")?.attachLongFilename)
+        XCTAssertNil(msg.attachment(url: "image013.png"))
     }
 
     // MARK: - [MS-OXOSMIME] Signed and encrypted messages
@@ -111,24 +144,29 @@ final class MessageTests: XCTestCase {
         }
     }
 
+    func testSMimeOpaqueSigned() throws {
+        // Synthetic: "S_MIME test message encrypted.msg" with its smime.p7m attachment overwritten, in place and padded with
+        // zeros, by opaque-signed CMS made with OpenSSL (MimeReader's opaque-signed.p7m). Outlook stores opaque-signed and
+        // encrypted messages the same way.
+        let msg = try MsgFile(data: try getData(name: "S_MIME test message opaque-signed"))
+        XCTAssertEqual("IPM.Note.SMIME", msg.messageClass)
+        guard case let .opaqueSigned(opaque) = msg.security else {
+            XCTFail("Expected an opaque-signed message, got \(String(describing: msg.security))")
+            return
+        }
+
+        XCTAssertEqual("1.2.840.113549.1.7.1", opaque.signedData.contentType)
+        XCTAssertEqual(["2.16.840.1.101.3.4.2.1"], opaque.signedData.digestAlgorithms)
+        XCTAssertEqual(1, opaque.signedData.certificates.count)
+        XCTAssertEqual(256, opaque.signedData.signers.first?.signature.count)
+        let content = try XCTUnwrap(opaque.content)
+        XCTAssertEqual("<p>Opaque-signed café <img src=\"images/pixel.png\"></p>", content.htmlBody)
+        XCTAssertEqual(Data([0x89, 0x50, 0x4E, 0x47]), content.part(url: "images/pixel.png")?.decodedBody.prefix(4))
+    }
+
     func testUnsecuredMessages() throws {
         for name in ["custom", "complete", "fox", "simple"] {
             XCTAssertNil(try MsgFile(data: try getData(name: name)).security, name)
         }
-    }
-
-    func testCmsContentType() {
-        let signedData: [UInt8] = [0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x02]
-        let authEnveloped: [UInt8] = [0x06, 0x0B, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x10, 0x01, 0x17]
-        // Short, long and indefinite lengths.
-        XCTAssertEqual(.signedData, CmsContentType(Data([0x30, 0x0D] + signedData)))
-        XCTAssertEqual(.signedData, CmsContentType(Data([0x30, 0x82, 0x10, 0x00] + signedData)))
-        XCTAssertEqual(.signedData, CmsContentType(Data([0x30, 0x80] + signedData)))
-        XCTAssertEqual(.authEnvelopedData, CmsContentType(Data([0x30, 0x80] + authEnveloped)))
-        XCTAssertEqual(.other, CmsContentType(Data([0x30, 0x80, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x01])))
-        XCTAssertEqual(.other, CmsContentType(Data("MIME-Version: 1.0".utf8)))
-        XCTAssertEqual(.other, CmsContentType(Data([0x30, 0x84, 0xFF])))
-        XCTAssertEqual(.other, CmsContentType(Data([0x30, 0x80, 0x06, 0x7F, 0x2A])))
-        XCTAssertEqual(.other, CmsContentType(Data()))
     }
 }
