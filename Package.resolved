@@ -32,9 +32,9 @@
         "package": "MimeReader",
         "repositoryURL": "https://github.com/hughbe/MimeReader",
         "state": {
-          "branch": "main",
+          "branch": null,
           "revision": "ae47ac37ad2278c1644bd58e36a9806f99f32fb3",
-          "version": null
+          "version": "1.0.0"
         }
       },
       {
