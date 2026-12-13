@@ -67,6 +67,17 @@ public struct Attachment: MessageObjectInternal, CustomStringConvertible, Sendab
         return try? readEmbeddedMessage()
     }
 
+    /// Opens the attachment's data (PidTagAttachDataBinary) to read it in pieces, rather than loading it whole as
+    /// `attachDataBinary` does. Returns nil if the attachment has no binary data, as for an embedded message. Throws if the
+    /// data's stream is missing or damaged.
+    public func openDataStream() throws -> CompoundFileStream? {
+        guard let property = property(id: PropertyId.tagAttachDataBinary.rawValue), property.type == .binary else {
+            return nil
+        }
+
+        return try property.openStream()
+    }
+
     /// The embedded message, or nil if the attachment is not one (its PidTagAttachMethod is not afEmbeddedMessage). Throws if
     /// its storage is missing or its property stream cannot be read.
     public func readEmbeddedMessage() throws -> EmbeddedMessage? {

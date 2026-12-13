@@ -77,6 +77,15 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
         return try stream.rawData(of: self)
     }
 
+    /// Opens the stream holding the value, to read it in pieces rather than loading it whole: for example to hash or copy a
+    /// large attachment. Returns nil for a fixed-length property, whose value is in its entry (see `rawData()`). For a
+    /// variable-length multiple-valued property this is the length stream.
+    ///
+    /// Throws if the stream is missing, is a storage (as for PtypObject), or its sector chain is damaged.
+    public func openStream() throws -> CompoundFileStream? {
+        return try stream.openStream(of: self)
+    }
+
     public var description: String {
         let name: String
         if let namedProperty = namedProperty {

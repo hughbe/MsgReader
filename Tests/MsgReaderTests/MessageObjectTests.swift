@@ -54,6 +54,10 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertThrowsError(try property.rawData()) { error in
             XCTAssertEqual(.notAStream(name: "__substg1.0_3701000D"), error as? MsgReadError)
         }
+        XCTAssertThrowsError(try property.openStream()) { error in
+            XCTAssertEqual(.notAStream(name: "__substg1.0_3701000D"), error as? MsgReadError)
+        }
+        XCTAssertNil(try attachment.openDataStream())
 
         let embedded = try XCTUnwrap(try attachment.readEmbeddedMessage())
         XCTAssertEqual(storage.name, embedded.storage.name)
@@ -91,6 +95,33 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertFalse(text.hasSuffix("\0"))
         let raw = try subject.rawData()
         XCTAssertGreaterThanOrEqual(raw.count, text.utf16.count)
+    }
+
+    func testOpenStreamReadsValuesInPieces() throws {
+        let msg = try MsgFile(data: try getData(name: "EmailWithAttachments"))
+        var checked = 0
+        for attachment in msg.attachments {
+            guard let data = attachment.attachDataBinary else {
+                XCTAssertNil(try attachment.openDataStream())
+                continue
+            }
+
+            let stream = try XCTUnwrap(try attachment.openDataStream())
+            XCTAssertEqual(data.count, stream.count)
+            XCTAssertEqual(data, stream.readData())
+            for offset in stride(from: 0, to: data.count, by: max(1, data.count / 7)) {
+                let count = min(100, data.count - offset)
+                XCTAssertEqual(data[data.startIndex + offset ..< data.startIndex + offset + count],
+                               try stream.readData(offset: offset, count: count))
+            }
+            checked += 1
+        }
+        XCTAssertGreaterThan(checked, 0)
+
+        // A fixed-length value is in its entry: it has no stream.
+        XCTAssertNil(try msg.property(id: 0x0E08)?.openStream())
+        XCTAssertEqual(msg.subject.map { Data($0.utf16.flatMap { [UInt8($0 & 0xFF), UInt8($0 >> 8)] }) },
+                       try msg.property(id: 0x0037)?.openStream()?.readData())
     }
 
     func testNamedPropertyGivenSeveralIDs() throws {

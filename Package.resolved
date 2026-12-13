@@ -15,8 +15,8 @@
         "repositoryURL": "https://github.com/hughbe/CompressedRtf",
         "state": {
           "branch": null,
-          "revision": "dfc58dfb5a2aa1a2ae39215ac3f68a4f1df5ae8f",
-          "version": "1.1.0"
+          "revision": "ad6e3d42e870ce5c679f8ce6a1f64132c32f62c7",
+          "version": "1.2.0"
         }
       },
       {
@@ -42,8 +42,8 @@
         "repositoryURL": "https://github.com/hughbe/SwiftMAPI",
         "state": {
           "branch": null,
-          "revision": "c9cc3fc4f9de96ac20eedb9e3b40430948918441",
-          "version": "2.3.0"
+          "revision": "4b7924278ecfe6dd5faf3bbd9cc6edfb63cff306",
+          "version": "2.4.0"
         }
       },
       {

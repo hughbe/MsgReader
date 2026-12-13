@@ -41,6 +41,39 @@ for attachment in msg.attachments {
 
 `MsgFile(contentsOf:)` memory-maps the file. If something else may change or truncate the file while you read it, pass `memoryMapped: false`, which reads the whole file into memory first. `MsgFile(data:)` reads from bytes you already have, and `MsgFile(compoundFile:)` or `MsgFile(storage:)` from a [CompoundFileReader](https://github.com/hughbe/CompoundFileReader) file or storage, such as a message stored inside another compound file.
 
+### Bodies
+
+A message can store its body as plain text (`body`), HTML (`bodyHtml`, as bytes) and compressed RTF (`rtfCompressed`). Outlook usually stores an HTML message only as RTF that encapsulates the HTML ([MS-OXRTFEX]), so `bodyHtml` is often nil. `htmlBody` reads the HTML either way. It, `rtfBody` and `rtfEncapsulation` come from [SwiftMAPI](https://github.com/hughbe/SwiftMAPI) and work on embedded messages too:
+
+```swift
+if let html = msg.htmlBody {
+    // PidTagBodyHtml decoded with the message's code page, or else the HTML extracted from the RTF body.
+    print(html)
+} else if let rtf = msg.rtfBody {
+    // The decompressed RTF, for an RTF message. `rtfEncapsulation` says if it encapsulates HTML or plain text.
+    print(rtf.count, "bytes of RTF", msg.rtfEncapsulation.map { "\($0)" } ?? "")
+}
+```
+
+### Large attachments
+
+`attachDataBinary` loads an attachment's data whole. To hash, copy or carve a large attachment, open its stream and read it in pieces:
+
+```swift
+for attachment in msg.attachments {
+    guard let stream = try attachment.openDataStream() else { continue }
+    var offset = 0
+    while offset < stream.count {
+        let chunk = try stream.readData(offset: offset, count: min(1 << 20, stream.count - offset))
+        offset += chunk.count
+    }
+}
+```
+
+`property.openStream()` does the same for any property stored in a stream.
+
+### Named properties
+
 Named properties are read by name, wherever the file put them:
 
 ```swift
@@ -112,6 +145,7 @@ Each issue has a `path` to the object (such as `__attach_version1.0_#00000000/__
 - `MsgFile`, `EmbeddedMessage`, `Attachment`, `Recipient` and the other public types are `Sendable`, so a parsed message can be passed between tasks. This needs SwiftMAPI 2.3.0 and WindowsDataTypes 1.2.0.
 - `bodyHtml` and `html` return the HTML body when the file stores it as a string (PtypString8 or PtypString) rather than binary. They returned nil.
 - Multi-valued `PtypFloating64` values are read as 8-byte doubles; they were read as 4-byte floats.
+- New: `htmlBody` (the HTML body, from PidTagBodyHtml or extracted from the RTF body), `rtfBody` and `rtfEncapsulation`, from SwiftMAPI 2.4; and `openDataStream()` / `openStream()` to read large values in pieces.
 - Recipients and attachments are in the order of their row ID and attachment number. In 1.x their order was not fixed.
 - A named property that the mapping lists more than once is found by any of its IDs.
 - `MsgReadError` has new cases, and is `Equatable`.

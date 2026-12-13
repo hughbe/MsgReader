@@ -192,6 +192,22 @@ internal final class PropertyStream: Sendable {
         return try entry.readData()
     }
 
+    internal func openStream(of property: MessageProperty) throws -> CompoundFileStream? {
+        guard !property.isFixedLength else {
+            return nil
+        }
+
+        let name = PropertyStream.streamName(tag: property.tag)
+        guard let entry = storage[name] else {
+            throw MsgReadError.missingStream(name: name)
+        }
+        guard entry.isStream else {
+            throw MsgReadError.notAStream(name: name)
+        }
+
+        return try entry.openStream()
+    }
+
     internal func rawData(of property: MessageProperty) throws -> Data {
         if property.isFixedLength {
             let size = PropertyStream.fixedSize(property.type)

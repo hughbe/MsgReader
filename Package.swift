@@ -14,9 +14,9 @@ let package = Package(
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         .package(url: "https://github.com/hughbe/CompoundFileReader", from: "2.0.0"),
-        .package(url: "https://github.com/hughbe/CompressedRtf", from: "1.1.0"),
+        .package(url: "https://github.com/hughbe/CompressedRtf", from: "1.2.0"),
         .package(url: "https://github.com/hughbe/DataStream", from: "2.1.2"),
-        .package(name: "MAPI", url: "https://github.com/hughbe/SwiftMAPI", from: "2.3.0"),
+        .package(name: "MAPI", url: "https://github.com/hughbe/SwiftMAPI", from: "2.4.0"),
         .package(url: "https://github.com/hughbe/WindowsDataTypes", from: "1.2.0"),
     ],
     targets: [
