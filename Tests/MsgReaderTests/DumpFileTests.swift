@@ -121,7 +121,7 @@ final class DumpFileTests: XCTestCase {
             "fox",
             "gutschein",
             "ltur ",
-            "Newsletter für UCI KINOWELT Annenhof (Graz)",
+            "Newsletter für UCI KINOWELT Annenhof (Graz)",
             "Re   Foxgui-users  FOX DEVELOPMENT 1 7 25 released!",
             "rtf",
             "Unbenannt",

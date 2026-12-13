@@ -9,9 +9,24 @@ import Foundation
 import MAPI
 @testable import MsgReader
 
+public struct MissingTestResource: Error, CustomStringConvertible {
+    public let name: String
+    public var description: String { "Missing test resource \"\(name).msg\"" }
+}
+
 public func getData(name: String) throws -> Data {
-    let url = Bundle.module.url(forResource: name, withExtension: "msg")!
-    return try Data(contentsOf: url)
+    if let url = Bundle.module.url(forResource: name, withExtension: "msg") {
+        return try Data(contentsOf: url)
+    }
+
+    // Bundle's lookup misses some non-ASCII names (e.g. "Newsletter für ...") even though the file
+    // is there, so fall back to the flattened resources directory that `.process` produces.
+    if let url = Bundle.module.resourceURL?.appendingPathComponent(name + ".msg"),
+       FileManager.default.fileExists(atPath: url.path) {
+        return try Data(contentsOf: url)
+    }
+
+    throw MissingTestResource(name: name)
 }
 
 public func testDump(message: MsgFile) {
