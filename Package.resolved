@@ -29,6 +29,15 @@
         }
       },
       {
+        "package": "MimeReader",
+        "repositoryURL": "https://github.com/hughbe/MimeReader",
+        "state": {
+          "branch": "initial-implementation",
+          "revision": "f49c7a1ff2992767a243279ce264b44e9a108a72",
+          "version": null
+        }
+      },
+      {
         "package": "BitField",
         "repositoryURL": "https://github.com/hughbe/SwiftBitField",
         "state": {
