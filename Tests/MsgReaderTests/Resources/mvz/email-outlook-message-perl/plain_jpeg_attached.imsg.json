@@ -1,0 +1,104 @@
+{
+ "properties": {
+  "001A001E": "IPM.Note",
+  "0037001E": "test",
+  "00390040": 128351140830000000,
+  "003B0102": "534d54503a4d4154494a532e56414e2e5a55494a4c454e40585334414c4c2e4e4c00",
+  "003D001E": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000004d6174696a732076616e205a75696a6c656e00534d5450006d6174696a73407878787878782e6e6c00",
+  "0040001E": "Matijs van Zuijlen",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d006100740069006a0073002000760061006e0020005a00750069006a006c0065006e00000053004d005400500000004d006100740069006a0073002e00760061006e002e005a00750069006a006c0065006e00400078007300340061006c006c002e006e006c000000",
+  "0042001E": "Matijs van Zuijlen",
+  "00510102": "534d54503a4d4154494a53405858585858582e4e4c",
+  "0064001E": "SMTP",
+  "0065001E": "Matijs.van.Zuijlen@xs4all.nl",
+  "0070001E": "test",
+  "00710102": "01c7feae5f4d046a62b025884d2dad5cd8d8d20f2d32",
+  "0075001E": "SMTP",
+  "0076001E": "matijs@xxxxxx.nl",
+  "007D001E": "Received: from XXXXXXXXX.XXX.XX.NL ([111.111.111.111]) by XXXXXXXXX.XXX.XX.NL with Microsoft SMTPSVC(6.0.3790.1830);\r\n\t Mon, 24 Sep 2007 15:25:28 +0200\r\nReceived: from xxxxxxxxx.xx.nl ([11.111.11.11]) by XXXXXXXXX.XXX.XX.NL with Microsoft SMTPSVC(6.0.3790.1830);\r\n\t Mon, 24 Sep 2007 15:25:28 +0200\r\nReceived: from smtp-vbr14.xs4all.nl ([194.109.24.34])\r\n\tby xxxxxxxxx.xx.nl with esmtp (Exim 4.68 (FreeBSD))\r\n\t(envelope-from <matijs@matijs.net>)\r\n\tid 1IZnw9-000CV8-75\r\n\tfor matijs@xxxxxx.nl; Mon, 24 Sep 2007 15:25:28 +0200\r\nReceived: from apricot.matijs.net (mvz.xs4all.nl [80.126.4.68])\r\n\tby smtp-vbr14.xs4all.nl (8.13.8/8.13.8) with ESMTP id l8ODPKnc051489\r\n\tfor <matijs@xxxxxx.nl>; Mon, 24 Sep 2007 15:25:20 +0200 (CEST)\r\n\t(envelope-from matijs@matijs.net)\r\nReceived: from matijs by apricot.matijs.net with local (Exim 4.67)\r\n\t(envelope-from <matijs@matijs.net>)\r\n\tid 1IZnyl-000622-Ij\r\n\tfor matijs@xxxxxx.nl; Mon, 24 Sep 2007 15:28:03 +0200\r\nDate: Mon, 24 Sep 2007 15:28:03 +0200\r\nFrom: Matijs van Zuijlen <Matijs.van.Zuijlen@xs4all.nl>\r\nTo: matijs@xxxxxx.nl\r\nSubject: test\r\nMessage-ID: <20070924132803.GB10141@matijs.net>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"BwCQnh7xodEAoBMC\"\r\nContent-Disposition: inline\r\nUser-Agent: Mutt/1.5.16 (2007-06-11)\r\nX-Virus-Scanned: by XS4ALL Virus Scanner\r\nReturn-Path: matijs@matijs.net\r\nX-OriginalArrivalTime: 24 Sep 2007 13:25:29.0021 (UTC) FILETIME=[5FE8DED0:01C7FEAE]\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d006100740069006a0073002000760061006e0020005a00750069006a006c0065006e00000053004d005400500000004d006100740069006a0073002e00760061006e002e005a00750069006a006c0065006e00400078007300340061006c006c002e006e006c000000",
+  "0C1A001E": "Matijs van Zuijlen",
+  "0C1D0102": "534d54503a4d4154494a532e56414e2e5a55494a4c454e40585334414c4c2e4e4c00",
+  "0C1E001E": "SMTP",
+  "0C1F001E": "Matijs.van.Zuijlen@xs4all.nl",
+  "0E02001E": "",
+  "0E03001E": "",
+  "0E04001E": "matijs@xxxxxx.nl",
+  "0E060040": 128351139280000000,
+  "0E070003": 18,
+  "0E1B000B": true,
+  "0E1D001E": "test",
+  "0E1F000B": true,
+  "0E28001E": "00000004\u0001matijs@xxxxxx.nl\u0001pop.xxxxxxxxxxxxxx.nl",
+  "0E29001E": "00000004\u0001matijs@xxxxxx.nl\u0001pop.xxxxxxxxxxxxxx.nl",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001E": "test\r\n",
+  "10090102": "860000000b0100004c5a4675b5d9d41603000a0072637067313235e23203437465780541010301f7ff0a8002a403e4071302800ff3005004563f085507b211250e51030102006368e10ac073657432060006c31125f633044613b730122c113308ef09f7b63b181f0e303511220c60630050b30b090164333616500ba6200eb02c73740aa20a807d1da0",
+  "1035001E": "<20070924132803.GB10141@matijs.net>",
+  "1046001E": "matijs@matijs.net",
+  "30070040": 128351139460620000,
+  "30080040": 128351139460620000,
+  "300B0102": "abf490837a2ec345aee635c04291b7ef",
+  "3FDE0003": 20127,
+  "8000001E": "pop.xxxxxxxxxxxxxx.nl",
+  "8001001E": "00000004\u0001matijs@xxxxxx.nl",
+  "80020102": "50004f0050003a002f002f0070006f0070002e00780078007800780078007800780078007800780078007800780078002e006e006c002f0041004100670041004c0079004d0041004100410077004c0049006c00460030004b00780049007200780036003000370030004b00650048007500640032005a000000",
+  "8003001E": "24 Sep 2007 13:25:29.0021 (UTC) FILETIME=[5FE8DED0:01C7FEAE]",
+  "80040102": "746573740d0a",
+  "8005001E": "by XS4ALL Virus Scanner"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "0000c01e",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001806d006100740069006a00730040007800780078007800780078002e006e006c00000053004d005400500000006d006100740069006a00730040007800780078007800780078002e006e006c000000",
+   "30000003": 0,
+   "3001001E": "matijs@xxxxxx.nl",
+   "3002001E": "SMTP",
+   "3003001E": "matijs@xxxxxx.nl",
+   "300B0102": "534d54503a4d4154494a53405858585858582e4e4c00"
+  }
+ ],
+ "attachments": [
+  {
+   "row": {
+    "0E210003": 0,
+    "0FF90102": "00000000",
+    "37050003": 1,
+    "370B0003": -1
+   },
+   "properties": {
+    "0E210003": 0,
+    "0FF40003": 2,
+    "0FF70003": 0,
+    "0FF90102": "00000000",
+    "0FFE0003": 7,
+    "37010102": {
+     "bytes": 7681,
+     "sha256": "7aa673250e2d3071dc278106f9a2478e4cf96179a44d59e11c94e255c302c9d1"
+    },
+    "3704001E": "test.jpg",
+    "37050003": 1,
+    "3707001E": "test.jpg",
+    "370A0102": "2a864886f714030a04",
+    "370B0003": -1,
+    "370E001E": "image/jpeg",
+    "37100003": 0
+   }
+  }
+ ]
+}

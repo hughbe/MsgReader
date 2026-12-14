@@ -1,0 +1,177 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001F": "IPM.Note",
+  "0037001F": "Test for TIF files",
+  "00390040": 130292367840000000,
+  "003B0102": "534d54503a4252495a484f5540474d41494c2e434f4d00",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f54020000008042007200690061006e0020005a0068006f007500000053004d0054005000000062007200690061006e007a0068006f00750040006d0065002e0063006f006d000000",
+  "0040001F": "Brian Zhou",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f54020000018042007200690061006e0020005a0068006f007500000053004d005400500000006200720069007a0068006f007500400067006d00610069006c002e0063006f006d000000",
+  "0042001F": "Brian Zhou",
+  "00430102": "00000000812b1fa4bea310199d6e00dd010f54020000008042007200690061006e0020005a0068006f007500000053004d0054005000000062007200690061006e007a0068006f00750040006d0065002e0063006f006d000000",
+  "0044001F": "Brian Zhou",
+  "00510102": "534d54503a425249414e5a484f55404d452e434f4d00",
+  "00520102": "534d54503a425249414e5a484f55404d452e434f4d00",
+  "0064001F": "SMTP",
+  "0065001F": "brizhou@gmail.com",
+  "0070001F": "Test for TIF files",
+  "00710102": "01021a170704432903788667ec3dae49a04d7733109d",
+  "0075001F": "SMTP",
+  "0076001F": "brianzhou@me.com",
+  "0077001F": "SMTP",
+  "0078001F": "brianzhou@me.com",
+  "007D001F": "Return-path: <brizhou@gmail.com>\r\nReceived: from st11p00mm-smtpin007.mac.com ([17.172.84.240])\r\n by ms06561.mac.com (Oracle Communications Messaging Server 7u4-27.08\r\n (7.0.4.27.7) 64bit (built Aug 22 2013))\r\n with ESMTP id <0MWG00AT7A45BYB0@ms06561.mac.com> for brianzhou@me.com; Mon,\r\n 18 Nov 2013 08:26:29 +0000 (GMT)\r\nOriginal-recipient: rfc822;brianzhou@me.com\r\nReceived: from mail-vc0-f182.google.com ([209.85.220.182])\r\n by st11p00mm-smtpin007.mac.com\r\n (Oracle Communications Messaging Server 7u4-27.08(7.0.4.27.7) 64bit (built Aug\r\n 22 2013)) with ESMTP id <0MWG0027CA41UG60@st11p00mm-smtpin007.mac.com> for\r\n brianzhou@me.com (ORCPT brianzhou@me.com); Mon,\r\n 18 Nov 2013 08:26:29 +0000 (GMT)\r\nReceived-SPF: pass (st11p00mm-smtpin006.mac.com: domain of brizhou@gmail.com\r\n designates 209.85.220.182 as permitted sender)\r\n receiver=st11p00mm-smtpin006.mac.com; client-ip=209.85.220.182;\r\n helo=mail-vc0-f182.google.com; envelope-from=brizhou@gmail.com;\r\n x-software=spfmilter 0.97 http://www.acme.com/software/spfmilter/ with\r\n libspf-unknown;\r\nReceived: by mail-vc0-f182.google.com with SMTP id ie18so3484487vcb.13 for\r\n <brianzhou@me.com>; Mon, 18 Nov 2013 00:26:25 -0800 (PST)\r\nDKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=gmail.com;\r\n s=20120113; h=mime-version:date:message-id:subject:from:to:cc:content-type;\r\n bh=vUut5xXS/cz0Yi7fpGVaXsN1FRxTpRD8Qet9dDDYdl4=;\r\n b=zZMQYc5Lls2zX+icgPm6KVlpO0UpWG/qEFHCpK0aaitL78Snd8SWKLskz+KxA4HpjI\r\n QuofS0iTuSAYaZXE+rkDwTfEHGZjQo1qkPwl+ZfdM6WeqQ7cX2rRemII81dKTdr6ux77\r\n 1DKRra0Jnnwuxr535YPlachtoANRO8WU+oXrKXr8I31TmoWptG53l69vWBMfr/VlReTx\r\n D0PHAJnb7MZnWhlM+/6XVdLPO0XAjHTlEMwsKA+LPOZXRHAWu3P8o2RCXxjvjwB+vll1\r\n fh+3rHKmp/C4nwoxlcWycvYGlqHkyMQEDaS0UEgz/0JEzTgai19wqhrzCbds/CRx9gae IPag==\r\nMIME-version: 1.0\r\nX-Received: by 10.221.47.193 with SMTP id ut1mr14470624vcb.8.1384763184960;\r\n Mon, 18 Nov 2013 00:26:24 -0800 (PST)\r\nReceived: by 10.58.207.196 with HTTP; Mon, 18 Nov 2013 00:26:24 -0800 (PST)\r\nDate: Mon, 18 Nov 2013 10:26:24 +0200\r\nMessage-id: <CADtJ4eNjQSkGcBtVteCiTF+YFG89+AcHxK3QZ=-Mt48xygkvdQ@mail.gmail.com>\r\nSubject: Test for TIF files\r\nFrom: Brian Zhou <brizhou@gmail.com>\r\nTo: brianzhou@me.com\r\nCc: Brian Zhou <brizhou@gmail.com>\r\nContent-type: multipart/mixed; boundary=001a113392ecbd7a5404eb6f4d6a\r\nAuthentication-results: st11p00mm-smtpin007.mac.com; dkim=pass\r\n\treason=\"2048-bit key\" header.d=gmail.com header.i=@gmail.com\r\n\theader.b=zZMQYc5L; dkim-adsp=pass\r\nx-icloud-spam-score: 33322\r\n f=gmail.com;e=gmail.com;pp=ham;spf=pass;dkim=pass;wl=absent;pwl=absent\r\nX-Proofpoint-Virus-Version: vendor=fsecure\r\n engine=2.50.10432:5.10.8794,1.0.14,0.0.0000\r\n definitions=2013-11-18_02:2013-11-18,2013-11-17,1970-01-01 signatures=0\r\nX-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0\r\n suspectscore=0 phishscore=0 bulkscore=0 adultscore=0 classifier=scan_limit\r\n adjust=0 reason=mlx scancount=1 engine=7.0.1-1308280000\r\n definitions=main-1311180004\r\n\r\n",
+  "0082001F": "rfc822;brianzhou@me.com",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f54020000018042007200690061006e0020005a0068006f007500000053004d005400500000006200720069007a0068006f007500400067006d00610069006c002e0063006f006d000000",
+  "0C1A001F": "Brian Zhou",
+  "0C1D0102": "534d54503a4252495a484f5540474d41494c2e434f4d00",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "brizhou@gmail.com",
+  "0E02001F": "",
+  "0E03001F": "Brian Zhou",
+  "0E04001F": "brianzhou@me.com",
+  "0E060040": 130292367890000000,
+  "0E070003": 196625,
+  "0E1B000B": true,
+  "0E1D001F": "Test for TIF files",
+  "0E1F000B": true,
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "This is a test email to experiment with the MS Outlook MSG Extractor\r\n\r\n\r\n-- \r\n\r\n\r\nKind regards\r\n\r\n\r\n\r\n\r\nBrian Zhou\r\n\r\n",
+  "10090102": "bc020000b90800004c5a467546ad8a7103000a00726370673132358232034368746d6c310331f862696404000330010301f70a80ff02a403e40713028010830050045608559f07b211b50e510301020063680ac07073657432060006c311b5337b044614473012bc11c308ef09f73bdb18af0e303511b20c606300500b09990164333616e00ba5342010820c2a5c0eb2019067393620123c0f5076200f50723d22611e1072223e7d1dd30021209f00001f210ab1202214605c710321671f9516e01da936341f7a214754c6680f610f6161207407900540266500c00311746f24d07870970671078002302003f07468248044686505d24f757418406fc26b05d1472045781f3000d0a52540721d8b31311e616205c0b8636c650ac01f0007406c1f5afb20200b80650a81214f1e2101c01f77ff0aa21f770a711d8f1e911f6b2b67283d7f14d029412a3a0ab12b3f222f233a2dfe2d30ee29232a3f333f2c5f2d6f2e7fff1ebf1fcf20de30ff320f331f342f302fe53bd7381d603c730ab003a024b02e7929903d1002122d00907a65c03a313370783b06e00b20ad04902d18210b607014a03a48264f3d6c424f39b43b9b36383c807003464618233a7267622830722c4dc1293b00c04d800b803afe3047803d613b9b1d600aa34b7c45cf9146d266616d0310793a0ac06507312c26806c7614b00de0617c2c73007147000672493f4a444ba90b80642018b0670b11733b9cfd40d12f51623d793ad8212758bf3a6fdf421841cf3b9b01c057a1704eed4380ff4c7f4d8f4e9554bf594a444f50bf51cfff52df53ef641f364f375f386b56bf57cfff633f6faf5aff5c0f6d0f5e2f5f3f604fff615f694f637f743f4f8f655f666f677f33688f7aff2042072103a05a68ff08606dbf6ecf7a3f859f71ff730f741fbf752f3bb91d504c6184b56abc307e41fe2f2f6c86f93b9b1cd17d1f8e5f8f6f2f91cf92df93ef90ea7d9880",
+  "1035001F": "<CADtJ4eNjQSkGcBtVteCiTF+YFG89+AcHxK3QZ=-Mt48xygkvdQ@mail.gmail.com>",
+  "1046001F": "brizhou@gmail.com",
+  "30070040": 130292371481940000,
+  "30080040": 130292371481940000,
+  "300B0102": "2909cdaa44ca3b47ac80acc41dc0e3ca",
+  "3016000B": true,
+  "340D0003": 265849,
+  "3FDE0003": 28591,
+  "8000001F": "brianzhou@me.com",
+  "8001001F": "00000001\u0001brianzhou",
+  "80020003": 1,
+  "8003001F": "multipart/mixed; boundary=\"001a113392ecbd7a5404eb6f4d6a\"; charset=\"Windows-1252\""
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000009ec",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f54020000018062007200690061006e007a0068006f00750040006d0065002e0063006f006d00000053004d0054005000000062007200690061006e007a0068006f00750040006d0065002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "brianzhou@me.com",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "brianzhou@me.com",
+   "300B0102": "534d54503a425249414e5a484f55404d452e434f4d00"
+  },
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 2,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000009ef",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f54020000018042007200690061006e0020005a0068006f007500000053004d005400500000006200720069007a0068006f007500400067006d00610069006c002e0063006f006d000000",
+   "30000003": 1,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "Brian Zhou",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "brizhou@gmail.com",
+   "300B0102": "534d54503a4252495a484f5540474d41494c2e434f4d00"
+  }
+ ],
+ "attachments": [
+  {
+   "row": {
+    "0E210003": 0,
+    "0FF90102": "00000000",
+    "37050003": 1,
+    "370B0003": -1
+   },
+   "properties": {
+    "0E210003": 0,
+    "0FF40003": 2,
+    "0FF70003": 0,
+    "0FF90102": "00000000",
+    "0FFE0003": 7,
+    "340D0003": 265849,
+    "37010102": {
+     "bytes": 969674,
+     "sha256": "6f36cb718943751db9dc4c9df624c4390d8a13674127b7e919f419061e856dfa"
+    },
+    "3704001F": "importOl.tif",
+    "37050003": 1,
+    "3707001F": "import OleFileIO.tif",
+    "370A0102": "2a864886f714030a04",
+    "370B0003": -1,
+    "370E001F": "image/tiff",
+    "37100003": 0
+   }
+  },
+  {
+   "row": {
+    "0E210003": 1,
+    "0FF90102": "01000000",
+    "37050003": 1,
+    "370B0003": -1
+   },
+   "properties": {
+    "0E210003": 1,
+    "0FF40003": 2,
+    "0FF70003": 0,
+    "0FF90102": "01000000",
+    "0FFE0003": 7,
+    "340D0003": 265849,
+    "37010102": {
+     "bytes": 1033142,
+     "sha256": "3b43fdeca80da38c80e918e8f21cbd6fc925dac994f3922c7893fc6c1326fb92"
+    },
+    "3704001F": "raisedva.tif",
+    "37050003": 1,
+    "3707001F": "raised value error.tif",
+    "370A0102": "2a864886f714030a04",
+    "370B0003": -1,
+    "370E001F": "image/tiff",
+    "37100003": 1
+   }
+  }
+ ]
+}

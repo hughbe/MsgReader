@@ -1,0 +1,89 @@
+{
+ "properties": {
+  "001A001F": "IPM.Note",
+  "0037001F": "Diesel 50%OFF - Calvin Klein - Banana Republic - Moda Hoje",
+  "00390040": 129354557410000000,
+  "003B0102": "534d54503a454e56494f404d4f4441484f4a452e494e462e425200",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000004d617274696e204f6265727a616c656b00534d5450006b696e676c656f40676d782e617400",
+  "0040001F": "Martin Oberzalek",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d006f0064006100200048006f006a006500000053004d0054005000000065006e00760069006f0040006d006f006400610068006f006a0065002e0069006e0066002e00620072000000",
+  "0042001F": "Moda Hoje",
+  "00510102": "534d54503a4b494e474c454f40474d582e4154",
+  "0064001F": "SMTP",
+  "0065001F": "envio@modahoje.inf.br",
+  "0070001F": "Diesel 50%OFF - Calvin Klein - Banana Republic - Moda Hoje",
+  "00710102": "01cb8f48dc8057a3e22e9611452dbcbb79a8e0e0b778",
+  "0075001F": "SMTP",
+  "0076001F": "kingleo@gmx.at",
+  "007D001F": "Return-Path: <envio@modahoje.inf.br>\r\nDelivered-To: GMX delivery to kingleo@gmx.at\r\nReceived: (qmail invoked by alias); 28 Nov 2010 22:09:01 -0000\r\nReceived: from mail.modahoje.inf.br (EHLO mail.modahoje.inf.br) [200.142.76.22]\r\n  by mx0.gmx.net (mx099) with SMTP; 28 Nov 2010 23:09:01 +0100\r\nReceived: from modahoje-56728a (201-26-136-5.dial-up.telesp.net.br [201.26.136.5])\r\n\tby mail.modahoje.inf.br (Postfix) with ESMTPA id 9A89A9410F2\r\n\tfor <kingleo@gmx.at>; Sun, 28 Nov 2010 20:07:41 -0200 (BRST)\r\nMessage-ID: <e12ae4f51e838ba871e69e3200132fa5@modahoje.inf.br>\r\nFrom: \"Moda Hoje\" <envio@modahoje.inf.br>\r\nTo: <kingleo@gmx.at>\r\nSubject: =?windows-1252?Q?Diesel_50%OFF_-_Calvin_Klein_-_Banana_Republic_-_Moda_Hoje?=\r\nDate: Sun, 28 Nov 2010 20:09:01 -0200\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n\tboundary=\"----=SPLITOR00A_001_462096281D\"\r\nX-GMX-Antivirus: 0 (no virus found)\r\nX-GMX-Antispam: 0 (Mail was not recognized as spam);\r\n Detail=5D7Q89H36p4WX0t+AtsdW+SaqFIugNJBVaG41FoinF9SiaxuF10+wyaG2HOnTOpAzjmCw\r\n NNyfKVxFlERLG+4P6iFAB7pVNX8yzy0kKJRm7ZRdQsTEuQXOaHqdfyz6wfEZ+B4nK+7/V5aP4wt0\r\n JhXudGRrfPrNz36V1;\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d006f0064006100200048006f006a006500000053004d0054005000000065006e00760069006f0040006d006f006400610068006f006a0065002e0069006e0066002e00620072000000",
+  "0C1A001F": "Moda Hoje",
+  "0C1D0102": "534d54503a454e56494f404d4f4441484f4a452e494e462e425200",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "envio@modahoje.inf.br",
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "kingleo@gmx.at",
+  "0E060040": 129354557410000000,
+  "0E070003": 2,
+  "0E1D001F": "Diesel 50%OFF - Calvin Klein - Banana Republic - Moda Hoje",
+  "0E1F000B": true,
+  "0E28001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0E29001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "Se não estiver conseguindo visualizar clique aqui\r\n<http://mail.modahoje.inf.br/img/mkt/005/email5.htm> .\r\n\r\n <http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nModa Hoje - Entrega em até 2 dias úteis em São Paulo - Consulte sua\r\nregião <http://loja.modahoje.com.br>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nDiesel Óculos 50% OFF <http://loja.modahoje.com.br/marcas/diesel.html>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nDiesel Óculos 50% OFF <http://loja.modahoje.com.br/marcas/diesel.html>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nCalvin Klein Underwear - Nova Coleção\r\n<http://loja.modahoje.com.br/marcas/calvin-klein-underwear.html>\r\nBanana Republic Óculos - Lançamento\r\n<http://loja.modahoje.com.br/marcas/banana-republic.html>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nGanhe cupons de crédito em todas as suas compras - Compra Ganha\r\n<http://loja.modahoje.com.br>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\n <http://mail.modahoje.inf.br/img/mkt/005/images/0005_r6_c1.gif>\r\n<http://mail.modahoje.inf.br/img/mkt/005/images/0005_r6_c2.gif>\r\n<http://mail.modahoje.inf.br/img/mkt/005/images/0005_r6_c3.gif>\r\n<http://mail.modahoje.inf.br/img/mkt/005/images/0005_r6_c7.gif>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nYou Tube - Moda HOJE <http://www.youtube.com/user/ModaHoje>\r\nFacebook Moda HOJE <http://pt-br.facebook.com/moda.hoje> \t Twitter\r\nModa HOJE <http://twitter.com/modahoje>\r\n<http://mail.modahoje.inf.br/images/spacer.gif> \t\r\nCaso não queira mais receber, clique aqui\r\n<mailto:remover@modahoje.com.br?subject=Remover> .\r\n\r\n \r\n\r\n",
+  "10090102": {
+   "bytes": 4496,
+   "sha256": "98373fc0407e06ba814070fe80693a58bf76cd4227f6aee92205d2dafa65be5b"
+  },
+  "1035001F": "<e12ae4f51e838ba871e69e3200132fa5@modahoje.inf.br>",
+  "1046001F": "envio@modahoje.inf.br",
+  "30070040": 129356262505420000,
+  "30080040": 129356262505420000,
+  "300B0102": "05d70998320bd646be67a5378d1fc30e",
+  "340D0003": 265849,
+  "3FDE0003": 1252,
+  "80000003": 16384,
+  "8001001F": "pop.gmx.at",
+  "8002001F": "00000002\u0001kingleo@gmx.at",
+  "80030102": "50004f0050003a002f002f0070006f0070002e0067006d0078002e00610074002f0030004d004c00710070007100240032006400310050004d0059004a0052003000770034005a002400320064003000300030007000610037000000",
+  "8004001F": "0 (Mail was not recognized as spam); Detail=5D7Q89H36p4WX0t+AtsdW+SaqFIugNJBVaG41FoinF9SiaxuF10+wyaG2HOnTOpAzjmCw NNyfKVxFlERLG+4P6iFAB7pVNX8yzy0kKJRm7ZRdQsTEuQXOaHqdfyz6wfEZ+B4nK+7/V5aP4wt0 JhXudGRrfPrNz36V1;",
+  "8005001F": "0 (no virus found)"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000000c1",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001806b0069006e0067006c0065006f00400067006d0078002e0061007400000053004d005400500000006b0069006e0067006c0065006f00400067006d0078002e00610074000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "kingleo@gmx.at",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "kingleo@gmx.at",
+   "300B0102": "534d54503a4b494e474c454f40474d582e415400"
+  }
+ ],
+ "attachments": []
+}

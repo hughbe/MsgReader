@@ -1,0 +1,28 @@
+{
+ "properties": {
+  "001A001F": "IPM.Contact",
+  "0037001F": "Christoffer van de Meeberg",
+  "0E070003": 8,
+  "0E080003": 836,
+  "0E1D001F": "Christoffer van de Meeberg",
+  "3001001F": "Christoffer van de Meeberg",
+  "340D0003": 265849,
+  "3A16001F": "Krauses Sofa Factory",
+  "3A1A001F": "046-630-4614046-630-4614",
+  "8000001F": "SMTP",
+  "8001001F": "ChristoffervandeMeeberg@teleworm.us",
+  "8002001F": "Christoffer van de Meeberg (ChristoffervandeMeeberg@teleworm.us) (ChristoffervandeMeeberg@teleworm.us)",
+  "8003001F": "ChristoffervandeMeeberg@teleworm.us",
+  "80041003": [
+   32896,
+   32912,
+   32928
+  ],
+  "80051003": [
+   0
+  ],
+  "80060003": 1
+ },
+ "recipients": [],
+ "attachments": []
+}

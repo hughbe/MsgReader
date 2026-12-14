@@ -1,0 +1,33 @@
+{
+ "properties": {
+  "001A001F": "IPM.Contact",
+  "0037001F": "Matthew R. Wilcox",
+  "0E070003": 8,
+  "0E080003": 662,
+  "0E1D001F": "Matthew R. Wilcox",
+  "3001001F": "Matthew R. Wilcox",
+  "340D0003": 265849,
+  "3A06001F": "Matthew",
+  "3A08001F": "0650 675 73 300650 675 73 30",
+  "3A09001F": "(661)387-5382(661)387-5382",
+  "3A11001F": "Wilcox",
+  "3A16001F": "Briazz",
+  "3A17001F": "Psychiatric aide",
+  "3A44001F": "R.",
+  "3A4D0002": 2,
+  "80001003": [
+   32896,
+   32912,
+   32928
+  ],
+  "80011003": [
+   0
+  ],
+  "80020003": 1,
+  "8003001F": "Wilcox, Matthew R.",
+  "80040003": -3,
+  "8005001F": "Horner Strasse 12 4421 SAASS"
+ },
+ "recipients": [],
+ "attachments": []
+}

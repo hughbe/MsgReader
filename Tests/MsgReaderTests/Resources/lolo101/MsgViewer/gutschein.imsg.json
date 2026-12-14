@@ -1,0 +1,90 @@
+{
+ "properties": {
+  "001A001F": "IPM.Note",
+  "0037001F": "Ihr Einkaufsgutschein läuft bald ab!",
+  "00390040": 129353922120000000,
+  "003B0102": "534d54503a494e464f4042494f2d4e41545552454c2e444500",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000004d617274696e204f6265727a616c656b00534d5450006b696e676c656f40676d782e617400",
+  "0040001F": "Martin Oberzalek",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f54020000018069006e0066006f004000620069006f002d006e00610074007500720065006c002e0064006500000053004d0054005000000069006e0066006f004000620069006f002d006e00610074007500720065006c002e00640065000000",
+  "0042001F": "info@bio-naturel.de",
+  "00510102": "534d54503a4b494e474c454f40474d582e4154",
+  "0064001F": "SMTP",
+  "0065001F": "info@bio-naturel.de",
+  "0070001F": "Ihr Einkaufsgutschein läuft bald ab!",
+  "00710102": "01cb8eb4f2446571581d9fac48599169a9523c689654",
+  "0075001F": "SMTP",
+  "0076001F": "kingleo@gmx.at",
+  "007D001F": "Return-Path: <wp1068705@vwp1662.webpack.hosteurope.de>\r\nDelivered-To: GMX delivery to kingleo@gmx.at\r\nReceived: (qmail invoked by alias); 28 Nov 2010 04:30:12 -0000\r\nReceived: from vwp1662.webpack.hosteurope.de (EHLO vwp1662.webpack.hosteurope.de) [87.230.106.162]\r\n  by mx0.gmx.net (mx079) with SMTP; 28 Nov 2010 05:30:12 +0100\r\nReceived: from wp1068705 by vwp1662.webpack.hosteurope.de running ExIM with local\r\n\tid 1PMYtw-0003dF-E0; Sun, 28 Nov 2010 05:30:12 +0100\r\nDate: Sun, 28 Nov 2010 05:30:12 +0100\r\nMessage-Id: <E1PMYtw-0003dF-E0@vwp1662.webpack.hosteurope.de>\r\nTo: kingleo@gmx.at\r\nContent-type: text/html\r\nFrom: info@bio-naturel.de\r\nSubject: Ihr Einkaufsgutschein läuft bald ab!\r\nX-bounce-key: webpack.hosteurope.de;wp1068705@vwp1662.webpack.hosteurope.de;1290918612;2ab45a20;\r\nX-GMX-Antivirus: 0 (no virus found)\r\nX-GMX-Antispam: 0 (Mail was not recognized as spam);\r\n Detail=5D7Q89H36p5xOp9NadjzZ9v/qf5n8idfdesrk4IT8haWiLiH4D9blfMz8st5YW9Wd2NTY\r\n 6sbB82lk4P4eCohXWJA4XxYua9TEnlW5yQlCaDnlmvGNmu2bdSY3K2PE/NDx4IchyOuDyfDAFw46\r\n tWaKVG5OKapQkfYV1;\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f54020000018069006e0066006f004000620069006f002d006e00610074007500720065006c002e0064006500000053004d0054005000000069006e0066006f004000620069006f002d006e00610074007500720065006c002e00640065000000",
+  "0C1A001F": "info@bio-naturel.de",
+  "0C1D0102": "534d54503a494e464f4042494f2d4e41545552454c2e444500",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "info@bio-naturel.de",
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "kingleo@gmx.at",
+  "0E060040": 129353922120000000,
+  "0E070003": 2,
+  "0E1D001F": "Ihr Einkaufsgutschein läuft bald ab!",
+  "0E1F000B": true,
+  "0E28001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0E29001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "\t\r\nHaben Sie Probleme mit der Darstellung dieser Mail, dann klicken Sie\r\nbitte hier\r\n<http://www.bio-naturel.de/newsletter/aftersales.html?pid=12413> .\r\n<http://bio-naturel.de/shop/images/oben.gif> \t\r\n\t Bio Naturel<http://bio-naturel.de/shop/images/logo_mailing.jpg>\r\n<http://www.bio-naturel.de/acononCMS/upload/figur.jpg> \t\r\n\r\n*\tZum Shop <http://www.bio-naturel.de> \r\n*\tAktionen\r\n<http://www.bio-naturel.de/cgi-bin/shop/front/shop_main.cgi?func=showact\r\nion> \r\n*\tGesichtspflege <http://www.bio-naturel.de/gesichtspflege/> \r\n*\tMake Up <http://www.bio-naturel.de/make-up/> \r\n*\tKörperpflege <http://www.bio-naturel.de/koerperpflege/> \r\n*\tHaarpflege <http://www.bio-naturel.de/haarpflege/> \r\n*\tDüftes <http://www.bio-naturel.de/duefte/> \r\n\r\n\t\r\n\t\r\n\tSehr geehrter Herr Oberzalek,\t \r\n\t\r\n\r\nihr Gutschein in Höhe von 5 EUR läuft in 3 Tagen ab. Sichern Sie sich\r\nIhren 5 Euro Gutschein ab einem Bestellwert von 35 Euro.\r\n\r\n\r\nEs grüßt Sie herzlich\r\nIhr bio-naturel.de <http://www.bio-naturel.de>  Team \t\r\n\t\r\n <http://bio-naturel.de/acononCMS/upload/-kein_Bild-.gif> \t\r\n\t\r\n\t\r\n\t\r\n\t\r\n\tGutschein\t \r\n\t\r\n\t\r\n\t\r\n\t5 EURO sparen!\r\n<http://www.bio-naturel.de/cgi-bin/shop/front/shop_main.cgi?func=start&g\r\nutschein=FMLU9P4AWA7KS3&pid=12413> \t \tWir schenken Ihnen einen\r\n5 EURO Einkaufsgutschein:\r\nKaufen Sie für 35 EURO ein dann erhalten Sie\r\nautomatisch 5 EURO Rabatt auf unser gesamtes Sortiment. \t\r\n\t\r\n\tFMLU9P4AWA7KS3\t \tJetzt einlösen\r\n<http://www.bio-naturel.de/cgi-bin/shop/front/shop_main.cgi?func=start&g\r\nutschein=FMLU9P4AWA7KS3&pid=12413> \t \r\n\t\r\n\t\t\t\r\n\t\r\n\t\r\n\t\r\n\tFolgende Produkte könnten Sie interessieren\t \r\n\t\r\n\t\r\n\t\r\n\t\r\n\tAries Mottcontrol gegen Kleidermotten\r\n<http://www.bio-naturel.de/aries/aries-mottcontrol-gegen-kleidermotten/>\r\nAries Mottcontrol gegen\r\nKleidermotten<http://www.bio-naturel.de/shop/images/artikel/thumbs/51835\r\n.jpg> \r\n\r\n\r\n\t\r\n\t\t\r\n79,00 EUR\t \r\ninkl. 19% MwSt. zzgl. Versand\r\n<http://www.bio-naturel.de/cgi-bin/shop/front/shop_main.cgi?func=htmlser\r\nv&wkid=[OS_SESSIONID]&tmpl=shop_text_pop.html&in=std_lieferung>\r\n<http://www.bio-naturel.de/acononCMS/upload/pfeil_weiss.gif> \tJetzt\r\nentdecken\r\n<http://www.bio-naturel.de/aries/aries-mottcontrol-gegen-kleidermotten/>\r\n<http://www.bio-naturel.de/shop/images/leer.gif>\r\n<http://www.bio-naturel.de/shop/images/leer.gif>\r\n<http://www.bio-naturel.de/shop/images/leer.gif> \t\r\n\t\r\n\t\r\n\tIhre Bewertung ist uns wichtig\t \r\n\t\r\n\t\r\n\t\r\n\t\r\ntrustedshops<http://www.bio-naturel.de/shop/images/vsl_trustedshops.jpg>\r\nBitte bewerten Sie uns: Wir möchten stetig unsere Servicequalitäten\r\nverbessern. Helfen Sie uns! Unser Ziel ist es zufriedene Kunden durch\r\noptimalen Service und innovative Ideen bestens zu betreuen. Geben Sie\r\njetzt über Trusted Shops Ihre Bewertung für uns ab.\r\n\r\nJetzt bewerten\r\n<https://www.trustedshops.com/bewertung/bewerten_X51968DBC141829AD23092D\r\n3F05CD0F92.html> \t \r\n\t\r\n\t\r\n <http://www.bio-naturel.de/acononCMS/upload/unten.gif> \t\r\n\t\r\n\tBioNaturel Cosmetic & Wellness\r\nInhaber: Jürgen Hempfe\r\nFlorian-Geyer-Weg 12b | D-08060 Zwickau \t\tTelefon: +49 -\r\n01805 - 010288*\r\nTelefax: +49 - 01805 - 010289*\r\nE-Mail: info@bio-naturel.de <mailto:info@bio-naturel.de>  \t\t\r\n\r\n*0,14 €/Min. aus dem dt. Festnetz, max. 0,42 €/Min. aus dem Mobilfunk\t\r\n\t\r\nWenn Sie keine Sonderangebote mehr erhalten möchten, können Sie sich\r\nüber diesen Link abmelden:\r\n<http://www.bio-naturel.de/cgi-bin/shop/front/shop_main.cgi?plugin=after\r\nsale_blacklist&email=kingleo@gmx.at&hash=b563c5aa8d24ff63d415d834086fbdf\r\na> \t\r\n \t\r\n",
+  "10090102": {
+   "bytes": 17926,
+   "sha256": "2226567b47490acc0babcb015b3fbe1f16744a17fa55c646d02617ec66be981c"
+  },
+  "1035001F": "<E1PMYtw-0003dF-E0@vwp1662.webpack.hosteurope.de>",
+  "1046001F": "wp1068705@vwp1662.webpack.hosteurope.de",
+  "30070040": 129354044024520000,
+  "30080040": 129354044024520000,
+  "300B0102": "5a528df27cfcef468d0faebba796532b",
+  "340D0003": 265849,
+  "3FDE0003": 28591,
+  "80000003": 16384,
+  "8001001F": "pop.gmx.at",
+  "8002001F": "00000002\u0001kingleo@gmx.at",
+  "80030102": "50004f0050003a002f002f0070006f0070002e0067006d0078002e00610074002f0030004d00310071003200770024003200640031004f0059003100570042003400360057004a0024003200640030003000750032006a0058000000",
+  "8004001F": "0 (Mail was not recognized as spam); Detail=5D7Q89H36p5xOp9NadjzZ9v/qf5n8idfdesrk4IT8haWiLiH4D9blfMz8st5YW9Wd2NTY 6sbB82lk4P4eCohXWJA4XxYua9TEnlW5yQlCaDnlmvGNmu2bdSY3K2PE/NDx4IchyOuDyfDAFw46 tWaKVG5OKapQkfYV1;",
+  "8005001F": "0 (no virus found)",
+  "8006001F": "webpack.hosteurope.de;wp1068705@vwp1662.webpack.hosteurope.de;1290918612;2ab45a20;"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "0000006d",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001806b0069006e0067006c0065006f00400067006d0078002e0061007400000053004d005400500000006b0069006e0067006c0065006f00400067006d0078002e00610074000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "kingleo@gmx.at",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "kingleo@gmx.at",
+   "300B0102": "534d54503a4b494e474c454f40474d582e415400"
+  }
+ ],
+ "attachments": []
+}
