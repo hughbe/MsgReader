@@ -180,6 +180,17 @@ It reports:
 
 Each issue has a `path` to the object (such as `__attach_version1.0_#00000000/__substg1.0_3701000D`) and a `kind` to switch over.
 
+## Testing
+
+`swift test` reads every file in `Tests/MsgReaderTests/Resources`. Those in `outlook97` were saved by Outlook 97's own MAPI, as Save As does, from the sample PSTs that [PstReader](https://github.com/hughbe/PstReader)'s `Tools/Outlook97` makes. Each comes with what Outlook 97's IMsg reported about it: `Outlook97ImsgTests` checks that MsgReader lists the same properties, with the same values, for each message, recipient, attachment and embedded message. PstReader checks its PSTs against Outlook 97's MSPST32 the same way, so a message reads the same from a .msg file as from a .pst. A PtypObject property, which MAPI opens rather than reads, has no value in either: an embedded message is read with `embeddedMessage`.
+
+To make them again, from a PstReader checkout next to this one:
+
+```bash
+cd ../PstReader/Tools/Outlook97
+MSGREADER=../../../MsgReader ../../../WindowsHarness/.venv/bin/python -I generate.py
+```
+
 ## Migrating from 1.x
 
 - `MsgFile(storage: &storage)` is now `MsgFile(storage: storage)`; there are also `MsgFile(compoundFile:)` and `MsgFile(contentsOf:memoryMapped:)`.
