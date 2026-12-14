@@ -74,6 +74,8 @@ let other = msg.attachment(url: "cid:image001.png@01D2951D.C5191030")   // By Co
 
 Messages written by Word also refer to files such as `cid:filelist.xml@...` that Outlook does not keep, so not every reference has an attachment.
 
+These lookups, and `security` below, come from [SwiftMAPI](https://github.com/hughbe/SwiftMAPI)'s `MessageWithAttachments`, so [PstReader](https://github.com/hughbe/PstReader) finds the same attachment in the same message read from a .pst file.
+
 ### Signed and encrypted messages
 
 Outlook keeps an S/MIME or PGP/MIME message as the original MIME content in an attachment ([MS-OXOSMIME]). `security` reads it, using [MimeReader](https://github.com/hughbe/MimeReader) to read the MIME content and the CMS data of signed messages:
@@ -203,7 +205,7 @@ MSGREADER=../../../MsgReader ../../../WindowsHarness/.venv/bin/python -I generat
 - `bodyHtml` and `html` return the HTML body when the file stores it as a string (PtypString8 or PtypString) rather than binary. They returned nil.
 - Multi-valued `PtypFloating64` values are read as 8-byte doubles; they were read as 4-byte floats.
 - New: `htmlBody` (the HTML body, from PidTagBodyHtml or extracted from the RTF body), `rtfBody` and `rtfEncapsulation`, from SwiftMAPI 2.4; and `openDataStream()` / `openStream()` to read large values in pieces.
-- New: `attachment(contentId:)` and `attachment(url:)` find an HTML body's inline images, and `security` reads signed and encrypted messages. Both are on the new `Message` protocol, which `MsgFile` and `EmbeddedMessage` conform to.
+- New: `attachment(contentId:)` and `attachment(url:)` find an HTML body's inline images, and `security` reads signed and encrypted messages. `MsgFile` and `EmbeddedMessage` have them through the new `Message` protocol, from SwiftMAPI 2.5's `MessageWithAttachments`, which PstReader's messages have too. `MessageSecurity` is SwiftMAPI's type.
 - Recipients and attachments are in the order of their row ID and attachment number. In 1.x their order was not fixed.
 - A named property that the mapping lists more than once is found by any of its IDs.
 - `MsgReadError` has new cases, and is `Equatable`.
