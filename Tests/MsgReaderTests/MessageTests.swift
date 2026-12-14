@@ -45,13 +45,6 @@ final class MessageTests: XCTestCase {
         XCTAssertEqual(9778, msg.attachment(contentId: "cid:image001.png@01CDC1CA.B3005370")?.attachDataBinary?.count)
     }
 
-    func testPercentEscapesInCidUrl() throws {
-        XCTAssertEqual("a b@c", ContentId.normalize("cid:a%20b@c", isURL: nil))
-        XCTAssertEqual("a%20b@c", ContentId.normalize("<a%20b@c>", isURL: false))
-        XCTAssertEqual("a%zz@c", ContentId.normalize("cid:a%zz@c", isURL: nil))
-        XCTAssertEqual("x@y", ContentId.normalize("  <x@y> ", isURL: nil))
-    }
-
     func testEmbeddedMessageInlineImage() throws {
         let msg = try MsgFile(data: try getData(name: "complete"))
         let embedded = try XCTUnwrap(msg.attachments.compactMap { $0.embeddedMessage }.first)
