@@ -1,0 +1,27 @@
+{
+ "properties": {
+  "001A001F": "IPM.Contact",
+  "0037001F": "Wichert Kroos",
+  "0E070003": 8,
+  "0E080003": 582,
+  "0E1D001F": "Wichert Kroos",
+  "3001001F": "Wichert Kroos",
+  "340D0003": 265849,
+  "3A16001F": "Grade A Investment",
+  "8000001F": "SMTP",
+  "8001001F": "WichertKroos@teleworm.us",
+  "8002001F": "Wichert Kroos (WichertKroos@teleworm.us) (WichertKroos@teleworm.us)",
+  "8003001F": "WichertKroos@teleworm.us",
+  "80041003": [
+   32896,
+   32912,
+   32928
+  ],
+  "80051003": [
+   0
+  ],
+  "80060003": 1
+ },
+ "recipients": [],
+ "attachments": []
+}

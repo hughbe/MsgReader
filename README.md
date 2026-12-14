@@ -193,6 +193,12 @@ cd ../PstReader/Tools/Outlook97
 MSGREADER=../../../MsgReader ../../../WindowsHarness/.venv/bin/python -I generate.py
 ```
 
+Every other .msg file in `Resources`, made by later versions of Outlook and by other programs, has what Outlook 97's IMsg reports about it beside it too (`<name>.imsg.json`), and `Outlook97ImsgTests` checks those the same way. Outlook 97's IMsg can't open two of them, `ctabin/jotlmsg/with-attachments-2.msg` and `many-attachments.msg`, so they have none: their attachments have neither PidTagRecordKey nor PidTagRenderingPosition, and `OpenIMsgOnIStg` gives `MAPI_W_ERRORS_RETURNED` and no message when an attachment is missing either. MsgReader reads them. `Tools/imsg.py` makes them again, with PstReader and WindowsHarness checked out next to this repository:
+
+```bash
+../WindowsHarness/.venv/bin/python -I Tools/imsg.py
+```
+
 ## Migrating from 1.x
 
 - `MsgFile(storage: &storage)` is now `MsgFile(storage: storage)`; there are also `MsgFile(compoundFile:)` and `MsgFile(contentsOf:memoryMapped:)`.

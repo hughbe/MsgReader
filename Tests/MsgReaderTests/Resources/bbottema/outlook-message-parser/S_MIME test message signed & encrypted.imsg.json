@@ -1,0 +1,122 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001F": "IPM.Note.SMIME",
+  "0037001F": "S/MIME test message signed & encrypted",
+  "00390040": 132008572980000000,
+  "003B0102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f540200000080620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d00000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0040001F": "benny@bennybottema.com",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0042001F": "Benny Bottema",
+  "00430102": "00000000812b1fa4bea310199d6e00dd010f540200000080620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d00000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0044001F": "benny@bennybottema.com",
+  "00510102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d00",
+  "00520102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d00",
+  "0064001F": "SMTP",
+  "0065001F": "benny@bennybottema.com",
+  "0070001F": "S/MIME test message signed & encrypted",
+  "00710102": "0101cec9e02684214ded6a82348c07dd182fb04a03e7",
+  "0075001F": "SMTP",
+  "0076001F": "benny@bennybottema.com",
+  "0077001F": "SMTP",
+  "0078001F": "benny@bennybottema.com",
+  "007D001F": "Return-Path: <benny@bennybottema.com>\r\nReceived: from [192.168.1.102] (dhcp-077-249-147-106.chello.nl. [77.249.147.106])\r\n        by smtp.gmail.com with ESMTPSA id g47sm1178772edc.68.2019.04.27.09.48.17\r\n        for <benny@bennybottema.com>\r\n        (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);\r\n        Sat, 27 Apr 2019 09:48:18 -0700 (PDT)\r\nFrom: Benny Bottema <benny@bennybottema.com>\r\nSubject: S/MIME test message signed & encrypted\r\nTo: Benny Bottema <benny@bennybottema.com>\r\nMessage-ID: <1e7dd3f8-6445-40ae-f5a9-7e336d2ab1f3@bennybottema.com>\r\nDate: Sat, 27 Apr 2019 18:48:18 +0200\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101\r\n Thunderbird/52.8.0\r\nMIME-Version: 1.0\r\nContent-Type: application/pkcs7-mime; name=\"smime.p7m\"; smime-type=enveloped-data\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"smime.p7m\"\r\nContent-Description: S/MIME Encrypted Message\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0C1A001F": "Benny Bottema",
+  "0C1D0102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "benny@bennybottema.com",
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "Benny Bottema",
+  "0E060040": 132008572980000000,
+  "0E070003": 196625,
+  "0E1B000B": true,
+  "0E1D001F": "S/MIME test message signed & encrypted",
+  "0E1F000B": true,
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1035001F": "<1e7dd3f8-6445-40ae-f5a9-7e336d2ab1f3@bennybottema.com>",
+  "30070040": 132008573905780000,
+  "30080040": 132008573905780000,
+  "300B0102": "5f0e0000",
+  "3016000B": true,
+  "340D0003": 265849,
+  "3FDE0003": 28591,
+  "3FFA001F": "benny@bennybottema.com",
+  "65E20102": "e92feb759650448683b87de522aa494800",
+  "65E30102": "11e92feb759650448683b87de522aa494800",
+  "680D001F": "benny@bennybottema.com",
+  "680E001F": "00000004\u0001benny@bennyb",
+  "8000001F": "benny@bennybottema.com",
+  "8001001F": "00000004\u0001benny@bennyb",
+  "80020003": 1,
+  "8003001F": "base64",
+  "8004001F": "application/pkcs7-mime; smime-type=enveloped-data; charset=\"Windows-1252\"; name=\"smime.p7m\"",
+  "8005001F": "#"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "0000ce26",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "Benny Bottema",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "benny@bennybottema.com",
+   "300B0102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d"
+  }
+ ],
+ "attachments": [
+  {
+   "row": {
+    "0E210003": 0,
+    "0FF90102": "00000000",
+    "37050003": 1,
+    "370B0003": -1
+   },
+   "properties": {
+    "0E210003": 0,
+    "0FF40003": 2,
+    "0FF70003": 0,
+    "0FF90102": "00000000",
+    "0FFE0003": 7,
+    "340D0003": 265849,
+    "37010102": {
+     "bytes": 56301,
+     "sha256": "6941fb9c4818ba9f54462c98894e61685bf13371847928d0f8673b7e65a5c2db"
+    },
+    "3704001F": "smime.p7m",
+    "37050003": 1,
+    "3707001F": "smime.p7m",
+    "370A0102": "2a864886f714030a04",
+    "370B0003": -1,
+    "370E001F": "application/pkcs7-mime",
+    "37100003": 0
+   }
+  }
+ ]
+}

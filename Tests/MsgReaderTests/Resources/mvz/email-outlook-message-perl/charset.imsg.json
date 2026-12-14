@@ -1,0 +1,61 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001E": "IPM.Note",
+  "00260003": 1,
+  "0037001E": "PST Export - Embedded Email Test",
+  "00390040": 132150741100000000,
+  "003B0102": "45583a2f4f3d45584348414e47454c4142532f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d37304239364631314141313834443537424533393945333630363432343331462d4a51424c4f47475300",
+  "003D001E": "",
+  "0040001E": "Joseph Q Bloggs",
+  "0042001E": "Joseph Q Bloggs",
+  "0044001E": "Joseph Q Bloggs",
+  "00510102": "45583a2f4f3d45584348414e47454c4142532f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d37304239364631314141313834443537424533393945333630363432343331462d4a51424c4f47475300",
+  "00520102": "45583a2f4f3d45584348414e47454c4142532f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d37304239364631314141313834443537424533393945333630363432343331462d4a51424c4f47475300",
+  "0064001E": "EX",
+  "0065001E": "/O=EXCHANGELABS/OU=EXCHANGE ADMINISTRATIVE GROUP (FYDIBOHF23SPDLT)/CN=RECIPIENTS/CN=70B96F11AA184D57BE399E360642431F-JQBLOGGS",
+  "0070001E": "PST Export - Embedded Email Test",
+  "00710102": "01d57e661ddac0e71257cd994f4790507ec514f47623",
+  "0075001E": "EX",
+  "0076001E": "/O=EXCHANGELABS/OU=EXCHANGE ADMINISTRATIVE GROUP (FYDIBOHF23SPDLT)/CN=RECIPIENTS/CN=70B96F11AA184D57BE399E360642431F-JQBLOGGS",
+  "0077001E": "EX",
+  "0078001E": "/O=EXCHANGELABS/OU=EXCHANGE ADMINISTRATIVE GROUP (FYDIBOHF23SPDLT)/CN=RECIPIENTS/CN=70B96F11AA184D57BE399E360642431F-JQBLOGGS",
+  "007D001E": "Received: from ME2PR01MB5026.ausprd01.prod.outlook.com (2603:10c6:200:2e::21)\n by ME2PR01MB4419.ausprd01.prod.outlook.com with HTTPS via\n MEXPR01CA0136.AUSPRD01.PROD.OUTLOOK.COM; Wed, 9 Oct 2019 05:55:11 +0000\nAuthentication-Results: dummy.com.au; dkim=none (message not signed)\n header.d=none;dummy.com.au; dmarc=none action=none header.from=dummy.com.au;\nReceived: from ME2PR01MB4419.ausprd01.prod.outlook.com (20.178.182.138) by\n ME2PR01MB5026.ausprd01.prod.outlook.com (20.178.183.75) with Microsoft SMTP\n Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id\n 15.20.2327.24; Wed, 9 Oct 2019 05:55:11 +0000\nReceived: from ME2PR01MB4419.ausprd01.prod.outlook.com\n ([fe80::bcd1:5151:ba18:b808]) by ME2PR01MB4419.ausprd01.prod.outlook.com\n ([fe80::bcd1:5151:ba18:b808%5]) with mapi id 15.20.2347.016; Wed, 9 Oct 2019\n 05:55:11 +0000\nFrom: Joseph Q Bloggs <joebloggs@example.org>\nTo: Joseph Q Bloggs <joebloggs@example.org>\nSubject: PST Export - Embedded Email Test\nThread-Topic: PST Export - Embedded Email Test\nThread-Index: AdV+Zh3awOcSV82ZT0eQUH7FFPR2Iw==\nDate: Wed, 9 Oct 2019 05:55:10 +0000\nMessage-ID:\n <ME2PR01MB44198426BA1B46A2296E6727E5950@ME2PR01MB4419.ausprd01.prod.outlook.com>\nAccept-Language: en-AU, en-US\nContent-Language: en-US\nX-MS-Has-Attach: yes\nX-MS-Exchange-Organization-SCL: -1\nX-MS-TNEF-Correlator:\n <ME2PR01MB44198426BA1B46A2296E6727E5950@ME2PR01MB4419.ausprd01.prod.outlook.com>\nX-MS-Exchange-Organization-MessageDirectionality: Originating\nX-MS-Exchange-Organization-AuthSource: ME2PR01MB4419.ausprd01.prod.outlook.com\nX-MS-Exchange-Organization-AuthAs: Internal\nX-MS-Exchange-Organization-AuthMechanism: 04\nX-Originating-IP: [192.168.1.23]\nX-MS-Exchange-Organization-Network-Message-Id:\n 2fb1127e-6e2e-4539-9e6e-08d74c7d3f27\nX-MS-PublicTrafficType: Email\nReturn-Path: joebloggs@example.org\nX-MS-Exchange-Organization-ExpirationStartTime: 09 Oct 2019 05:55:11.1020\n (UTC)\nX-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit\nX-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000\nX-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit\nX-MS-Office365-Filtering-Correlation-Id: 2fb1127e-6e2e-4539-9e6e-08d74c7d3f27\nX-MS-TrafficTypeDiagnostic: ME2PR01MB5026:\nX-MS-Oob-TLC-OOBClassifiers: OLM:7691;\nX-Forefront-Antispam-Report:\n SFV:SKI;SFS:;DIR:INB;SFP:;SCL:-1;SRVR:ME2PR01MB5026;H:ME2PR01MB4419.ausprd01.prod.outlook.com;FPR:;SPF:None;LANG:en;\nX-Microsoft-Antispam: BCL:0;\nX-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Oct 2019 05:55:10.8999\n (UTC)\nX-MS-Exchange-CrossTenant-FromEntityHeader: Hosted\nX-MS-Exchange-CrossTenant-Id: 17d1df18-d551-4029-bfaa-010e8451f36e\nX-MS-Exchange-CrossTenant-Network-Message-Id: 2fb1127e-6e2e-4539-9e6e-08d74c7d3f27\nX-MS-Exchange-CrossTenant-MailboxType: HOSTED\nX-MS-Exchange-CrossTenant-UserPrincipalName: WMJ4LJOvPAgNe677qeeEQ+kdmy9fKz3oAEnv4MAKel3fWQ281X3lVp07TECn6m6F1HOtYsxuAEu81AEW+HBqwg==\nX-MS-Exchange-Transport-CrossTenantHeadersStamped: ME2PR01MB5026\nX-MS-Exchange-Transport-EndToEndLatency: 00:00:00.6076919\nX-MS-Exchange-Processed-By-BccFoldering: 15.20.2347.014\nX-Microsoft-Antispam-Mailbox-Delivery:\n\tucf:0;jmr:0;ex:0;auth:0;dest:I;ENG:(750127)(520011016)(706158)(944506383)(944626516);\nX-Microsoft-Antispam-Message-Info:\n\tc6VNuHvfY5R6Jc7hrDxqx+5azL0xX1Ng5CUuMgcDIeEyygc3nqoxg+F1mg8P+0LYpAWGsuYZcSpAIJdNzjH6mVGB7GURCydM0hntYcHkxR5pKKhsxd0IAHKqCtw+s59tBfaIYHqCVSKxTLF3dnXFBWmkJ3IKWJ6oVb2OTYhk4Ch6UvwgkGLQ+9YJwdk/72TZqG8299yd3VBp1u3b2lisCRqCVyDggd0j1rT7Ckbwtf6Ji62AdzSmg9eoUY8yhcJ1wzuAI/1UtTNr+JhWrEpb13kyFKGt7VO1WmHgwKKMdEMmX2YLp958z+SlqBHy9G/+5c5FWKcMqbxCRXAO74hMS/b5R7BdEthRwR+ITt8hpfuPTdrkM4BMN+MX9a7gmcr4Kbr+CDBEftj2GGSZJUr4ym+Ssg2h6pBCo9Dq+xZiygzMJweg/tXgobp00CR4srPx\n",
+  "0C1A001E": "Joseph Q Bloggs",
+  "0C1D0102": "45583a2f4f3d45584348414e47454c4142532f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d37304239364631314141313834443537424533393945333630363432343331462d4a51424c4f47475300",
+  "0C1E001E": "EX",
+  "0C1F001E": "/O=EXCHANGELABS/OU=EXCHANGE ADMINISTRATIVE GROUP (FYDIBOHF23SPDLT)/CN=RECIPIENTS/CN=70B96F11AA184D57BE399E360642431F-JQBLOGGS",
+  "0E04001E": "Joseph Q Bloggs",
+  "0E070003": 49,
+  "1000001E": "This email contains an email… Email-ception!!!\n\n",
+  "1013001E": "<html xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\" xmlns:m=\"http://schemas.microsoft.com/office/2004/12/omml\" xmlns=\"http://www.w3.org/TR/REC-html40\"><head><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=us-ascii\"><meta name=Generator content=\"Microsoft Word 15 (filtered medium)\"><style><!--\n/* Font Definitions */\n@font-face\n\t{font-family:\"Cambria Math\";\n\tpanose-1:2 4 5 3 5 4 6 3 2 4;}\n@font-face\n\t{font-family:Calibri;\n\tpanose-1:2 15 5 2 2 2 4 3 2 4;}\n/* Style Definitions */\np.MsoNormal, li.MsoNormal, div.MsoNormal\n\t{margin:0cm;\n\tmargin-bottom:.0001pt;\n\tfont-size:11.0pt;\n\tfont-family:\"Calibri\",sans-serif;\n\tmso-fareast-language:EN-US;}\na:link, span.MsoHyperlink\n\t{mso-style-priority:99;\n\tcolor:#0563C1;\n\ttext-decoration:underline;}\na:visited, span.MsoHyperlinkFollowed\n\t{mso-style-priority:99;\n\tcolor:#954F72;\n\ttext-decoration:underline;}\nspan.EmailStyle17\n\t{mso-style-type:personal-compose;\n\tfont-family:\"Calibri\",sans-serif;\n\tcolor:windowtext;}\n.MsoChpDefault\n\t{mso-style-type:export-only;\n\tfont-family:\"Calibri\",sans-serif;\n\tmso-fareast-language:EN-US;}\n@page WordSection1\n\t{size:612.0pt 792.0pt;\n\tmargin:72.0pt 72.0pt 72.0pt 72.0pt;}\ndiv.WordSection1\n\t{page:WordSection1;}\n--></style><!--[if gte mso 9]><xml>\n<o:shapedefaults v:ext=\"edit\" spidmax=\"1026\" />\n</xml><![endif]--><!--[if gte mso 9]><xml>\n<o:shapelayout v:ext=\"edit\">\n<o:idmap v:ext=\"edit\" data=\"1\" />\n</o:shapelayout></xml><![endif]--></head><body lang=EN-AU link=\"#0563C1\" vlink=\"#954F72\"><div class=WordSection1><p class=MsoNormal>This email contains an email&#8230; Email-ception!!!<o:p></o:p></p></div></body></html>",
+  "1035001E": "<ME2PR01MB44198426BA1B46A2296E6727E5950@ME2PR01MB4419.ausprd01.prod.outlook.com>"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FFF000A": {
+    "error": "8004010F"
+   },
+   "30000003": 0,
+   "3001001E": "Embedded File Email",
+   "3002001E": "EX",
+   "3003001E": "/o=ExchangeLabs/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=70b96f11aa184d57be399e360642431f-jqbloggs",
+   "300B0102": "45583a2f4f3d45584348414e47454c4142532f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d37304239364631314141313834443537424533393945333630363432343331462d4a51424c4f47475300",
+   "5FF6001E": "/o=ExchangeLabs/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=70b96f11aa184d57be399e360642431f-jqbloggs"
+  }
+ ],
+ "attachments": []
+}

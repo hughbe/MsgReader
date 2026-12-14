@@ -1,0 +1,100 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001F": "IPM.Note",
+  "0037001F": "MVP award delivery information",
+  "00390040": 132400163010000000,
+  "003B0102": "534d54503a4d56504741404d4943524f534f46542e434f4d",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000806800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d00000053004d005400500000006800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d000000",
+  "0040001F": "hughbellars@gmail.com",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d0056005000200047006c006f00620061006c002000410064006d0069006e006900730074007200610074006f007200000053004d005400500000006d00760070006700610040006d006900630072006f0073006f00660074002e0063006f006d000000",
+  "0042001F": "MVP Global Administrator",
+  "00430102": "00000000812b1fa4bea310199d6e00dd010f5402000000806800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d00000053004d005400500000006800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d000000",
+  "0044001F": "hughbellars@gmail.com",
+  "00510102": "534d54503a4855474842454c4c41525340474d41494c2e434f4d00",
+  "00520102": "534d54503a4855474842454c4c41525340474d41494c2e434f4d00",
+  "0064001F": "SMTP",
+  "0065001F": "mvpga@microsoft.com",
+  "0070001F": "MVP award delivery information",
+  "00710102": "0102b9cd7781ca468532caf47508c1951c829a9161f8",
+  "0075001F": "SMTP",
+  "0076001F": "hughbellars@gmail.com",
+  "0077001F": "SMTP",
+  "0078001F": "hughbellars@gmail.com",
+  "007D001F": "Delivered-To: hughbellars@gmail.com\r\nReceived: by 2002:ab0:40c3:0:0:0:0:0 with SMTP id i61csp1838664uad;\r\n        Thu, 23 Jul 2020 15:18:24 -0700 (PDT)\r\nX-Google-Smtp-Source: ABdhPJw2QFUxaSiARJ7diHblC62nalRYfY7bCGdQXzQYhGEQdFQli3qV4Esdou+5P2GFvSkYZ4y8\r\nX-Received: by 2002:a62:2b96:: with SMTP id r144mr6019944pfr.272.1595542703834;\r\n        Thu, 23 Jul 2020 15:18:23 -0700 (PDT)\r\nARC-Seal: i=1; a=rsa-sha256; t=1595542703; cv=none;\r\n        d=google.com; s=arc-20160816;\r\n        b=zg4lCpSv+NXJrGkU/4Clp/1eNY9o6ucozevvOAs1BwrAbgjg1DydP+mQXmYjLvk53z\r\n         VLg7Zvo+HXcJFsLoadDIO4ZFNjCOZUXmP8oKQVR4q0ElMY3VlhbESGQwTx3UwwTSq+dt\r\n         zWmFH1H8Y7XkR/Z2WUhAmg9unb+5q0g5vKTawR212MgTo9g0av5KXfK1H6iUOA7ae1Lx\r\n         mtmCBARAJ/ZhhsRlI0PvZe+uqvOGa96BEcYx19TFTS+OQLP0VA4k7jfNgvrIoZmvkags\r\n         DkUszSg8Z4S3Hkd6UiY14W2gSDlEU2zC9zVvXTRhqQylLs5bPyg8zIpyOk7+f/4iU582\r\n         rdjw==\r\nARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;\r\n        h=content-transfer-encoding:content-id:mime-version:to:message-id\r\n         :subject:date:from:dkim-signature;\r\n        bh=HcjaPcNavLqLhv5noFqK/bIvXZhVxFqm9q1XhIQbgIk=;\r\n        b=UVOd5LRIUFFYCD8q8fq8O6XFI7eV5wfPvn0g3/8BoGA207Yq1eBwXUH3wPobQ4yZWv\r\n         qJ/9SJXxm3QWj+/6uwzuVKCWSxDm7dSF1W4YzYRisF1ai85Ay9g1PJKdEKNrffOwesfj\r\n         KGpoXW7TLksDkrAfpapu3jQ9r9QD8BF4m/etS9tXvbb7aWzFYTIZUf62tZ2PqX23L7E5\r\n         watRU0xLnGpNx3GDrLVgloDHL6HAOQIY82HRy/+7dM2DkJLO15t2fMEgT5mzzXWw9+Py\r\n         9mERtSZ5eA0m210ZU4G6eFyX1n97ubQl08ROLmDgTayQiB696EPtbBPo20PkLq9fQ9xp\r\n         E8TQ==\r\nARC-Authentication-Results: i=1; mx.google.com;\r\n       dkim=pass header.i=@microsoft.com header.s=s1024 header.b=\"H4z9V/RB\";\r\n       spf=pass (google.com: domain of mvpga@microsoft.com designates 65.55.52.233 as permitted sender) smtp.mailfrom=mvpga@microsoft.com;\r\n       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=microsoft.com\r\nReturn-Path: <mvpga@microsoft.com>\r\nReceived: from smtpi.msn.com (co1gmehub05.msn.com. [65.55.52.233])\r\n        by mx.google.com with ESMTPS id e10si2452927pln.157.2020.07.23.15.18.23\r\n        for <hughbellars@gmail.com>\r\n        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);\r\n        Thu, 23 Jul 2020 15:18:23 -0700 (PDT)\r\nReceived-SPF: pass (google.com: domain of mvpga@microsoft.com designates 65.55.52.233 as permitted sender) client-ip=65.55.52.233;\r\nAuthentication-Results: mx.google.com;\r\n       dkim=pass header.i=@microsoft.com header.s=s1024 header.b=\"H4z9V/RB\";\r\n       spf=pass (google.com: domain of mvpga@microsoft.com designates 65.55.52.233 as permitted sender) smtp.mailfrom=mvpga@microsoft.com;\r\n       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=microsoft.com\r\nDKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;\r\n\ts=s1024; t=1595542702; h=From:Subject:Date:Message-ID:To:MIME-Version\r\n\t:Content-Type:Content-Transfer-Encoding:Content-ID; bh=HcjaPcNavLqLhv5noF\r\n\tqK/bIvXZhVxFqm9q1XhIQbgIk=; b=H4z9V/RB9Ye7K4rB5K5DIksruRC/2BZ0+S3nQLsW8nW\r\n\ttD8xbzCvAqrF8A6h0/uaoYS7u/+rMG/cdMClWIVEHiMo3KLRg7zEVZpnAKo1XRj/KkfVZEReZ\r\n\tCQSldZ/ksPFg4yYGaMkhPTiu880Ry6lmU8Lgs0PY7/b4xvbRUGhNB50=;\r\nFrom: MVP Global Administrator <mvpga@microsoft.com>\r\nDate: Thu, 23 Jul 2020 22:18:21 +0000\r\nSubject: MVP award delivery information\r\nMessage-ID: <11fafa24-97b4-4ecc-85e6-2d873a3b692e@az.eastus2.production.microsoft.com>\r\nTo: <hughbellars@gmail.com>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=\"utf-8\"\r\nContent-ID: <DU3YG1918BU4.4HMMWMPNFVK32@RD0050F230C5A7>\r\nContent-Transfer-Encoding: quoted-printable\r\nReturn-Path: mvpga@microsoft.com\r\nX-DKIM-Signer: DkimX (v1.31.131)\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f5402000001804d0056005000200047006c006f00620061006c002000410064006d0069006e006900730074007200610074006f007200000053004d005400500000006d00760070006700610040006d006900630072006f0073006f00660074002e0063006f006d000000",
+  "0C1A001F": "MVP Global Administrator",
+  "0C1D0102": "534d54503a4d56504741404d4943524f534f46542e434f4d",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "mvpga@microsoft.com",
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "hughbellars@gmail.com",
+  "0E060040": 132400163040000000,
+  "0E070003": 196609,
+  "0E1D001F": "MVP award delivery information",
+  "0E1F000B": true,
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "Your MVP award has been dispatched. Please verify your delivery address.                                                                                                                                                                                                                                    \r\n <https://aeocdn.azureedge.net/mediahandler/azure-emails-templates/production/shared/images/templates/shared/microsoft-2x.png> \t\r\nMost Valuable Professional\r\n\r\n\r\nYour MVP award has been dispatched. Please verify your delivery address.\r\n\r\n\r\nDear Hugh Bellamy,\r\n\r\nYour MVP award package is on its way and should arrive soon. Please accept this token from Microsoft in recognition of your exceptional contributions as a technology community influencer.\r\n\r\nYou can find information regarding your delivery below. Please verify the delivery address. If you need to change it, contact MVP Support <mailto:mvpga@microsoft.com> . To check the status of your delivery, log in to FedEx International using the tracking number.\r\n\r\nName:\t Hugh Bellamy\t \r\nAddress:\t 26 Netheravon Road\t \r\n \t London\r\nW4 2NA\r\nUnited Kingdom \t\r\nShipper:\t FedEx International\t \r\nTracking number:\t 904809412107\t \r\n\t\r\nImportant delivery information: Microsoft has already paid for delivery, duties and taxes. If the delivery company requests payment or delivers an invoice to you, please refuse the delivery and contact mvpga@microsoft.com <mailto:mvpga@microsoft.com> . We will work directly with FedEx International to resolve the error.\r\n\r\nOn behalf of everyone at Microsoft, thank you for your ongoing contributions to technical communities.\r\n\r\n\t\r\nThanks,\r\n\r\nClaire Smyth <mailto:csmyth@microsoft.com> , your MVP Community Programme Manager\r\n\r\n\t\r\n <https://azure.microsoft.com/email/?destination=https%3A%2F%2Ftwitter.com%2Fmvpaward&p=bT0xMWZhZmEyNC05N2I0LTRlY2MtODVlNi0yZDg3M2EzYjY5MmUmdT1hZW8mbD1mb290ZXIlM0F0d2l0dGVy>  \t\r\n\t\r\nPrivacy Statement <https://azure.microsoft.com/email/?destination=https%3A%2F%2Fgo.microsoft.com%2Ffwlink%2F%3FLinkId%3D521839&p=bT0xMWZhZmEyNC05N2I0LTRlY2MtODVlNi0yZDg3M2EzYjY5MmUmdT1hZW8mbD1wcml2YWN5LXN0YXRlbWVudA%3D%3D>  \r\n\r\nMicrosoft Corporation, One Microsoft Way, ​Redmond, WA 98052​\r\n\r\n <https://aeocdn.azureedge.net/mediahandler/azure-emails-templates/production/shared/images/templates/shared/images/logos/microsoft-logo-2x.png> \t\r\n <https://azure.microsoft.com/emailtrackingpixel/?p=bT0xMWZhZmEyNC05N2I0LTRlY2MtODVlNi0yZDg3M2EzYjY5MmUmdT1hZW8%3D> \r\n",
+  "10090102": {
+   "bytes": 17514,
+   "sha256": "642cff1663647839716176cabd20aed4bc484fdd5e6402b02c954c0ce1c43cd1"
+  },
+  "10160003": 0,
+  "1035001F": "<11fafa24-97b4-4ecc-85e6-2d873a3b692e@az.eastus2.production.microsoft.com>",
+  "30070040": 132401466247960000,
+  "30080040": 132401466247960000,
+  "300B0102": "779e0000",
+  "3016000B": true,
+  "340D0003": 265849,
+  "3712001F": "DU3YG1918BU4.4HMMWMPNFVK32@RD0050F230C5A7",
+  "3FDE0003": 65001,
+  "3FFA001F": "hughbellars@gmail.com",
+  "65E20102": "e92feb759650448683b87de522aa494800",
+  "65E30102": "11e92feb759650448683b87de522aa494800",
+  "680D001F": "hughbellars@gmail.com",
+  "680E001F": "00000002\u0001hughbellars",
+  "8000001F": "hughbellars@gmail.com",
+  "8001001F": "00000002\u0001hughbellars",
+  "80020003": 1,
+  "8003001F": "quoted-printable",
+  "8004001F": "text/html; charset=\"utf-8\"",
+  "80050102": "78846229ccb4c44e917d8a30f7416e96"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000002bd",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001806800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d00000053004d005400500000006800750067006800620065006c006c00610072007300400067006d00610069006c002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "hughbellars@gmail.com",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "hughbellars@gmail.com",
+   "300B0102": "534d54503a4855474842454c4c41525340474d41494c2e434f4d"
+  }
+ ],
+ "attachments": []
+}

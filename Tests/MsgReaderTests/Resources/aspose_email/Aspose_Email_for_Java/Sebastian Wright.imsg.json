@@ -1,0 +1,26 @@
+{
+ "properties": {
+  "001A001F": "IPM.Contact",
+  "0037001F": "Sebastian Wright",
+  "0E070003": 8,
+  "0E080003": 576,
+  "0E1D001F": "Sebastian Wright",
+  "3001001F": "Sebastian Wright",
+  "340D0003": 265849,
+  "8000001F": "SMTP",
+  "8001001F": "SebastianWright@dayrep.com",
+  "8002001F": "Sebastian Wright (SebastianWright@dayrep.com) (SebastianWright@dayrep.com)",
+  "8003001F": "SebastianWright@dayrep.com",
+  "80041003": [
+   32896,
+   32912,
+   32928
+  ],
+  "80051003": [
+   0
+  ],
+  "80060003": 1
+ },
+ "recipients": [],
+ "attachments": []
+}

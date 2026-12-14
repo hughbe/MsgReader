@@ -11,13 +11,18 @@ import WindowsDataTypes
 import XCTest
 @testable import MsgReader
 
-/// Checks that MsgReader reads each .msg file Outlook 97 saved as Outlook 97's own MAPI does: every property IMsg lists,
-/// with the same value, and no others.
+/// Checks that MsgReader reads each .msg file as Outlook 97's own MAPI does: every property IMsg lists, with the same
+/// value, and no others.
 ///
 /// PstReader's Tools/Outlook97/generate.py had Outlook 97's MAPI save each message of its sample PSTs as a .msg file, as
 /// Save As does (OpenIMsgOnIStg, then CopyTo), and asked IMsg for each object's properties (IMAPIProp::GetProps with no
 /// tags): Resources/outlook97/<recipe>.<NID>.msg and <recipe>.<NID>.imsg.json. PstReader checks its PSTs against MSPST32
 /// the same way, so the same message reads the same from either file.
+///
+/// Tools/imsg.py asked IMsg the same about every other .msg file in Resources, made by later Outlooks and other
+/// programs: <name>.imsg.json beside each. IMsg can't open two of them (ctabin/jotlmsg's with-attachments-2.msg and
+/// many-attachments.msg), which have none: OpenIMsgOnIStg gives MAPI_W_ERRORS_RETURNED and no message when an attachment
+/// is missing PidTagRecordKey or PidTagRenderingPosition, and theirs have neither.
 final class Outlook97ImsgTests: XCTestCase {
     private var failures: [String] = []
 
@@ -26,13 +31,14 @@ final class Outlook97ImsgTests: XCTestCase {
         var count = 0
         for case let url as URL in FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)! where url.lastPathComponent.hasSuffix(".imsg.json") {
             let name = String(url.lastPathComponent.dropLast(".imsg.json".count))
-            let view = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any], name)
+            let label = url.deletingLastPathComponent().lastPathComponent + "/" + name
+            let view = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any], label)
             let msg = try MsgFile(data: try Data(contentsOf: url.deletingLastPathComponent().appendingPathComponent(name + ".msg")))
-            try compareMessage(name, view, msg, msg.recipients, msg.attachments)
+            try compareMessage(label, view, msg, msg.recipients, msg.attachments)
             count += 1
         }
 
-        XCTAssertEqual(27, count)
+        XCTAssertEqual(158, count)
         XCTAssert(failures.isEmpty, "\(failures.count) differences from IMsg:\n" + failures.prefix(40).joined(separator: "\n"))
     }
 
@@ -76,6 +82,14 @@ final class Outlook97ImsgTests: XCTestCase {
             seen.insert(id)
             let label = "\(`where`) \(tag)"
             if let error = value as? [String: Any], let code = error["error"] {
+                // A table's default column for a property the row also has under another type: a recipient table asks
+                // for PtypString8, and a row whose strings are PtypString has both, the PtypString8 one as an error.
+                let shadowed = expected.contains { other in
+                    other.key != tag && other.key.hasPrefix(tag.prefix(4)) && (other.value as? [String: Any])?["error"] == nil
+                }
+                if shadowed {
+                    continue
+                }
                 // IMsg lists the property but has no value for it.
                 if actual[id] != nil {
                     failures.append("\(label): IMsg gives error \(code), MsgReader \(actual[id]!)")

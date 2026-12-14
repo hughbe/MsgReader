@@ -1,0 +1,161 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001F": "IPM.Note",
+  "0037001F": "Re: Sent by CV Contact Form",
+  "00390040": 132211386370000000,
+  "003B0102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d",
+  "003D001F": "Re: ",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f54020000008062002e0062006f007400740065006d006100400067006d00610069006c002e0063006f006d00000053004d0054005000000062002e0062006f007400740065006d006100400067006d00610069006c002e0063006f006d000000",
+  "0040001F": "b.bottema@gmail.com",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0042001F": "Benny Bottema",
+  "00430102": "00000000812b1fa4bea310199d6e00dd010f54020000008062002e0062006f007400740065006d006100400067006d00610069006c002e0063006f006d00000053004d0054005000000062002e0062006f007400740065006d006100400067006d00610069006c002e0063006f006d000000",
+  "0044001F": "b.bottema@gmail.com",
+  "00510102": "534d54503a422e424f5454454d4140474d41494c2e434f4d00",
+  "00520102": "534d54503a422e424f5454454d4140474d41494c2e434f4d00",
+  "0064001F": "SMTP",
+  "0065001F": "benny@bennybottema.com",
+  "0070001F": "Sent by CV Contact Form",
+  "00710102": "01027534b8968bf855c2e0c3235da09b6cce71e671f701cf36daed01445a9308017f6f8302019286a4fc015afdb3ff01c6116b44",
+  "0075001F": "SMTP",
+  "0076001F": "b.bottema@gmail.com",
+  "0077001F": "SMTP",
+  "0078001F": "b.bottema@gmail.com",
+  "007D001F": "Delivered-To: b.bottema@gmail.com\r\nReceived: by 2002:a19:c510:0:0:0:0:0 with SMTP id w16csp605383lfe;\r\n        Wed, 18 Dec 2019 02:30:50 -0800 (PST)\r\nX-Received: by 2002:a7b:cbcd:: with SMTP id n13mr2376854wmi.104.1576665049142;\r\n        Wed, 18 Dec 2019 02:30:49 -0800 (PST)\r\nARC-Seal: i=1; a=rsa-sha256; t=1576665049; cv=none;\r\n        d=google.com; s=arc-20160816;\r\n        b=aOkOkNAErjCcRDan27JX8O4JHQXbwLaYB9vqgLf1gnIl4Ihy2xp1FYsVqpF6sG6wzJ\r\n         xh7yiG9JVDyzWm88JsrrtoQUG9hJwcCwhxlMA+rFcKOp+ul8ekQPmnD92HsBBVumwjNy\r\n         6qjydHCssq8UkTXR6OMY2x8rD15mutj7N8s/oXyCq+BzUr6EUvdF1ebXINlA4qEMV3ao\r\n         A8GrEZ5Ok7xcEPfppswyoTgUTgSDApg56w78tl6NgMdaFc/rHf3zi2KDGL8WG9LWR8Xw\r\n         YMRd9mDv/XotjWDWHEdeWMErW9psskp7akqAyOIf6CS7Qmi0MDq03K5asxdDTXPDqZhH\r\n         UUgQ==\r\nARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;\r\n        h=cc:to:subject:message-id:date:from:in-reply-to:references\r\n         :mime-version:dkim-signature;\r\n        bh=Qkdk/KfSXx8hFlE2H7JIOyS6G4EmxGRSWiYeyj2Tpnc=;\r\n        b=C53s0m1Wx+/Peu44vfK3XJUpxw6/xmLxmOhMqzuWrn4QJTlFLogucRpQgIBsZBk0Tv\r\n         eOEMCY6v7fu5efRvz9wDn+WPkSaHHDlS6jqfBNA3GT7zlZ8QKlx/PsZ6NVJmCTPGZT8A\r\n         JWJA0Wh9s5F18x1o1KQLwtV5nUEi76uwTtS91X26BzFrDT9EuFnruTMgi9YXKBbJ/mui\r\n         aY2rgtdeaayD2G+pJQAcKI3O4HafQh2Ol2pFChk9/fMxR4UhQm+MJDYKetDIwUqXOxh/\r\n         vjaJv8J12XmsAOQFi36lTrP//3wd8Ls29rEGl5obWWBNn+BKW9q+RR84prTYwE9VXHBW\r\n         Xm9A==\r\nARC-Authentication-Results: i=1; mx.google.com;\r\n       dkim=pass header.i=@bennybottema-com.20150623.gappssmtp.com header.s=20150623 header.b=dMGZ1inK;\r\n       spf=neutral (google.com: 209.85.220.41 is neither permitted nor denied by best guess record for domain of benny@bennybottema.com) smtp.mailfrom=benny@bennybottema.com\r\nReturn-Path: <benny@bennybottema.com>\r\nReceived: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])\r\n        by mx.google.com with SMTPS id e18sor938553wrx.12.2019.12.18.02.30.49\r\n        for <b.bottema@gmail.com>\r\n        (Google Transport Security);\r\n        Wed, 18 Dec 2019 02:30:49 -0800 (PST)\r\nReceived-SPF: neutral (google.com: 209.85.220.41 is neither permitted nor denied by best guess record for domain of benny@bennybottema.com) client-ip=209.85.220.41;\r\nAuthentication-Results: mx.google.com;\r\n       dkim=pass header.i=@bennybottema-com.20150623.gappssmtp.com header.s=20150623 header.b=dMGZ1inK;\r\n       spf=neutral (google.com: 209.85.220.41 is neither permitted nor denied by best guess record for domain of benny@bennybottema.com) smtp.mailfrom=benny@bennybottema.com\r\nDKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;\r\n        d=bennybottema-com.20150623.gappssmtp.com; s=20150623;\r\n        h=mime-version:references:in-reply-to:from:date:message-id:subject:to\r\n         :cc;\r\n        bh=Qkdk/KfSXx8hFlE2H7JIOyS6G4EmxGRSWiYeyj2Tpnc=;\r\n        b=dMGZ1inKLTmjc/R2em9JeDdIFqsa9rXRo/ls9vk+Zc+2C1O4yPhDqmFRwomxC9062J\r\n         ksNK4krwniooM0p/ARC2Ig9R7QsSVp216iN/sHwH9tXLqrPCCBSTBPO2d0aoOFW+dmFL\r\n         Zz/rJNTzPIYcL6zjC//sfHdDgFoRCJ+WJBfTZaxtGD2NWBllv/fgGkM8Ym/ejuhsA9K1\r\n         IKXL+JsucErN7uBUknLP4iSoDe3jK8Xba12qohhIZ8ZcRxIc9SF2ZwD/m3I2lhbxdt7x\r\n         SIjJNgFyk2bjq5SXjnVQNNCelUm++OW0YywXtaQe4TVIvcxZ5BBsTIJSkR2vh9NIstCF\r\n         mIjw==\r\nX-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;\r\n        d=1e100.net; s=20161025;\r\n        h=x-gm-message-state:mime-version:references:in-reply-to:from:date\r\n         :message-id:subject:to:cc;\r\n        bh=Qkdk/KfSXx8hFlE2H7JIOyS6G4EmxGRSWiYeyj2Tpnc=;\r\n        b=B0o0Gosvn+RVPV6ejcBmxfHQApspI7RD/j9B5RuhcDgyGo/eB4ztCNnVVqL4clSmED\r\n         URce1qv0DvIaA5RIOYdWrrLZG+u50E0Jn3b5wJfvcmAERvm7smYRUEPu+jbvNSkFvJix\r\n         4huKkmGdM37strgUKuvs8IFcKJOB4Wp9zGcQbvf23Baar67jfFukoeRCnmkHUbnKJTCv\r\n         Rc9SAVGmy8Z8T3NIsUAId25vJh0281SfXxWK3yqO++lfCDdXEalPJ3TZ0JkdVC6jtMo2\r\n         vyY7bXzERAw4HgxM+L2yAh1b2FYyeslLUwn2RRj1Tn1pXTcApnM3I+eAj/Zb5inf6ZdB\r\n         cq4w==\r\nX-Gm-Message-State: APjAAAU7PTTSGMC3SztS5AZuab2PA8ve/jRvxXS0GKKRotHgJswizLxj\r\n\t9spP+71+6hRm35r/1eq1Pox11w2VaGlRO0xbXWEsOg==\r\nX-Google-Smtp-Source: APXvYqwN4RSOYBowSrddwzItkk94McIxw9YA+S0vBprZnhK4ZdAfSliPsx+ZTnGhGr7lvH/vxjkOGV91iN/ylz9Kwrg=\r\nX-Received: by 2002:a5d:4d06:: with SMTP id z6mr1910721wrt.339.1576665048702;\r\n Wed, 18 Dec 2019 02:30:48 -0800 (PST)\r\nMIME-Version: 1.0\r\nReferences: <1e8f9666a777f3219502aa861c901708@www.bennybottema.com>\r\n <CACXzq2p8-yp9Xa1MqfUEMxhjrJ7Poc8tSoxTpxqEsgjhWm7BhA@mail.gmail.com>\r\n <CA+Hp247Hd6DAK=9GgG7spoeBpSv5fB_9=diVQU_9s2=gBzDyBw@mail.gmail.com>\r\n <CA+Hp244TAn9AofZnQ+mf6t8gFA0H1tOioVSk8LFZkEQU0HPA-g@mail.gmail.com>\r\n <CACXzq2oFmot6OF4ixjR_Cyd_OwrvfxcFue5tEV6TuBLfiW3eHw@mail.gmail.com> <CA+Hp245mBz5LaoGdCzFY4DTO1XLup-2KrejrzOY4NJORWOZC_Q@mail.gmail.com>\r\nIn-Reply-To: <CA+Hp245mBz5LaoGdCzFY4DTO1XLup-2KrejrzOY4NJORWOZC_Q@mail.gmail.com>\r\nFrom: Benny Bottema <benny@bennybottema.com>\r\nDate: Wed, 18 Dec 2019 11:30:37 +0100\r\nMessage-ID: <CACXzq2pJcqDDAqF+p9cpS-beCd0y2cH2YZhH+8eo0P8+TD3Deg@mail.gmail.com>\r\nSubject: Re: Sent by CV Contact Form\r\nTo: David Johnston <davidjono555@gmail.com>\r\nCc: Benny Bottema <b.bottema@projectnibble.org>, Benny Bottema <b.bottema@gmail.com>\r\nContent-Type: multipart/alternative; boundary=\"0000000000002879060599f7f01b\"\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d00540050000000620065006e006e0079004000620065006e006e00790062006f007400740065006d0061002e0063006f006d000000",
+  "0C1A001F": "Benny Bottema",
+  "0C1D0102": "534d54503a42454e4e594042454e4e59424f5454454d412e434f4d",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "benny@bennybottema.com",
+  "0E02001F": "",
+  "0E03001F": "Benny Bottema; Benny Bottema",
+  "0E04001F": "David Johnston",
+  "0E060040": 132211386500000000,
+  "0E070003": 196609,
+  "0E1D001F": "Sent by CV Contact Form",
+  "0E1F000B": true,
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "This is a dummy CC test mail.\r\n\r\n\r\n\r\nOn Wed, 18 Dec 2019 at 10:34, David Johnston <davidjono555@gmail.com <mailto:davidjono555@gmail.com> > wrote:\r\n\r\n\r\n\tHi Benny\r\n\r\n\tThe examples I have are confidential :( ..\r\n\r\n\tBut I just saved as msg from Outlook .\r\n\r\n\tI am stuck for time, but, if I get a chance I can clone , add tests and do a pull request for you to compare ... \r\n\r\n\tHopefully , you see that in the existing code you are declaring recipients with no values and then trying to access those values..\r\n\r\n\tDavid\r\n\r\n\r\n\r\n\tOn Tue, Dec 17, 2019 at 1:44 PM Benny Bottema <benny@bennybottema.com <mailto:benny@bennybottema.com> > wrote:\r\n\t\r\n\r\n\t\tHi David,\r\n\r\n\t\tCan you supply an example .msg please?\r\n\r\n\t\t- Benny\r\n\r\n\r\n\t\tOn Tue, 17 Dec 2019 at 13:36, David Johnston <davidjono555@gmail.com <mailto:davidjono555@gmail.com> > wrote:\r\n\t\t\r\n\r\n\t\t\tHi Benny\r\n\r\n\r\n\t\t\tWould you be able to fix the converters so that I picked up those cc and bcc values.  I would also like, if possible to get the headers\r\n\r\n\t\t\tThanks\r\n\r\n\t\t\tDavid\r\n\r\n\t\t\tOn Tue, Dec 17, 2019 at 10:46 AM David Johnston <davidjono555@gmail.com <mailto:davidjono555@gmail.com> > wrote:\r\n\t\t\t\r\n\r\n\t\t\t\tHi Benny\r\n\r\n\t\t\t\tThanks for getting back to me. \r\n\r\n\t\t\t\tI cloned the outlook-message-parser project. Nice job!  Like your code. \r\n\r\n\t\t\t\tNOTE: org.simplejavamail.outlookmessageparser.model.OutlookMessageAssert class is missing,.\r\n\r\n\t\t\t\tI tried to parse a msg file that had two CC recipients.\r\n\r\n\t\t\t\tBut msg.getCcRecipients() is empty... \r\n\r\n\t\t\t\tThe code below will never go into the for loop because recipients is always empty ....\r\n\r\n/**\t\r\n\t* Retrieves a list of {@link OutlookRecipient} objects that represent the CC recipients of the message.\t\r\n\t*\t\r\n\t* @return the CC recipients of the message.\t\r\n\t*/\t\r\n\tpublic List<OutlookRecipient> getCcRecipients() {\t\r\n\tfinal List<OutlookRecipient> recipients = new ArrayList<>();\t\r\n\tfinal String recipientKey = getDisplayCc().trim();\t\r\n\tfor (final OutlookRecipient entry : recipients) {\t\r\n\tfinal String name = entry.getName().trim();\t\r\n\tif (recipientKey.contains(name)) {\t\r\n\trecipients.add(entry);\t\r\n\t}\t\r\n\t}\t\r\n\treturn recipients;\t\r\n\t}\t\r\n\t\r\n\r\n\r\n\t\t\t\tYou would need to change that to something like this...\r\n\r\n\t\t\t\tAny chance you could put that in place soon ? :) It would really help me instead of trying to work around it..\r\n\r\n\t\t\t\tThanks\r\n\r\n\t\t\t\tDavid\r\n\r\n\t\t\t\t**\r\n\t\t\t\t* Retrieves a list of {@link OutlookRecipient} objects that represent the CC recipients of the message.\r\n\t\t\t\t*\r\n\t\t\t\t* @return the CC recipients of the message.\r\n\t\t\t\t*/\r\n\t\t\t\tpublic List<OutlookRecipient> getCcRecipients() {\r\n\t\t\t\t   final List<OutlookRecipient> ccRecipients = new ArrayList<>();       ///!!!!!!!!!!!!!!!!\r\n\t\t\t\t   final String recipientKey = getDisplayCc().trim();\r\n\t\t\t\t   for (final OutlookRecipient entry : recipients) {\r\n\t\t\t\t      final String name = entry.getName().trim();\r\n\t\t\t\t      if (recipientKey.contains(name)) {\r\n\t\t\t\t         ccRecipients.add(entry);\r\n\t\t\t\t      }\r\n\t\t\t\t   }\r\n\t\t\t\t   return ccRecipients;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\t/**\r\n\t\t\t\t* Retrieves a list of {@link OutlookRecipient} objects that represent the BCC recipients of the message.\r\n\t\t\t\t*\r\n\t\t\t\t* @return the BCC recipients of the message.\r\n\t\t\t\t*/\r\n\t\t\t\tpublic List<OutlookRecipient> getBccRecipients() {\r\n\t\t\t\t   final List<OutlookRecipient> bccRecipients = new ArrayList<>();\r\n\t\t\t\t   final String recipientKey = getDisplayBcc().trim();\r\n\t\t\t\t   for (final OutlookRecipient entry : recipients) {\r\n\t\t\t\t      final String name = entry.getName().trim();\r\n\t\t\t\t      if (recipientKey.contains(name)) {\r\n\t\t\t\t         bccRecipients.add(entry);\r\n\t\t\t\t      }\r\n\t\t\t\t   }\r\n\t\t\t\t   return bccRecipients;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\r\n\r\n\r\n\t\t\t\tOn Mon, Dec 16, 2019 at 3:39 PM Benny Bottema <benny@bennybottema.com <mailto:benny@bennybottema.com> > wrote:\r\n\t\t\t\t\r\n\r\n\t\t\t\t\tHi David,\r\n\r\n\t\t\t\t\tCan you please try with the latest Outlook parser directly?\r\n\r\n\t\t\t\t\t*\thttps://github.com/bbottema/outlook-message-parser\r\n\t\t\t\t\t*\thttps://search.maven.org/artifact/org.simplejavamail/outlook-message-parser/1.4.1/jar  \r\n\r\n\t\t\t\t\tWarm regards,\r\n\t\t\t\t\t-Benny\r\n\r\n\r\n\t\t\t\t\tOn Mon, 16 Dec 2019 at 14:21, David Johnston <davidjono555@gmail.com <mailto:davidjono555@gmail.com> > wrote:\r\n\t\t\t\t\t\r\n\r\n\t\t\t\t\tHi Benny Thanks for Simple Java Mail.. Can you tell me if the following is correct? When using EmailConverter.outlookMsgToEmail(file) you will not get the headers and all the CC: values in msg file become recipientType.TO .. Am I missing anything? Thanks David \r\n\r\n",
+  "10090102": {
+   "bytes": 10879,
+   "sha256": "b9492ad22a16a39b084ce92db34e332ca60eea2d1832e76c01592b0ba0095ddd"
+  },
+  "1035001F": "<CACXzq2pJcqDDAqF+p9cpS-beCd0y2cH2YZhH+8eo0P8+TD3Deg@mail.gmail.com>",
+  "1039001F": "<1e8f9666a777f3219502aa861c901708@www.bennybottema.com> <CACXzq2p8-yp9Xa1MqfUEMxhjrJ7Poc8tSoxTpxqEsgjhWm7BhA@mail.gmail.com> <CA+Hp247Hd6DAK=9GgG7spoeBpSv5fB_9=diVQU_9s2=gBzDyBw@mail.gmail.com> <CA+Hp244TAn9AofZnQ+mf6t8gFA0H1tOioVSk8LFZkEQU0HPA-g@mail.gmail.com> <CACXzq2oFmot6OF4ixjR_Cyd_OwrvfxcFue5tEV6TuBLfiW3eHw@mail.gmail.com> <CA+Hp245mBz5LaoGdCzFY4DTO1XLup-2KrejrzOY4NJORWOZC_Q@mail.gmail.com>",
+  "1042001F": "<CA+Hp245mBz5LaoGdCzFY4DTO1XLup-2KrejrzOY4NJORWOZC_Q@mail.gmail.com>",
+  "30070040": 132211396916640000,
+  "30080040": 132211396916640000,
+  "300B0102": "b7a60000",
+  "3016000B": true,
+  "340D0003": 265849,
+  "3FDE0003": 65001,
+  "3FFA001F": "b.bottema@gmail.com",
+  "65E20102": "e92feb759650448683b87de522aa494800",
+  "65E30102": "11e92feb759650448683b87de522aa494800",
+  "680D001F": "b.bottema@gmail.com",
+  "680E001F": "00000005\u0001b.bottema@",
+  "8000001F": "b.bottema@gmail.com",
+  "8001001F": "00000005\u0001b.bottema@",
+  "80020003": 1,
+  "8003001F": "multipart/alternative; boundary=\"0000000000002879060599f7f01b\"; charset=\"utf-8\"",
+  "8004001F": "#"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "00000233",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001804400610076006900640020004a006f0068006e00730074006f006e00000053004d00540050000000640061007600690064006a006f006e006f00350035003500400067006d00610069006c002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "David Johnston",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "davidjono555@gmail.com",
+   "300B0102": "534d54503a44415649444a4f4e4f35353540474d41494c2e434f4d"
+  },
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 2,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "00000236",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d0054005000000062002e0062006f007400740065006d0061004000700072006f006a006500630074006e006900620062006c0065002e006f00720067000000",
+   "30000003": 1,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "Benny Bottema",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "b.bottema@projectnibble.org",
+   "300B0102": "534d54503a422e424f5454454d414050524f4a4543544e4942424c452e4f5247"
+  },
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 2,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "00000239",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f540200000180420065006e006e007900200042006f007400740065006d006100000053004d0054005000000062002e0062006f007400740065006d006100400067006d00610069006c002e0063006f006d000000",
+   "30000003": 2,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "Benny Bottema",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "b.bottema@gmail.com",
+   "300B0102": "534d54503a422e424f5454454d4140474d41494c2e434f4d"
+  }
+ ],
+ "attachments": []
+}
