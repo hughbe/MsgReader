@@ -50,9 +50,9 @@
         "package": "MAPI",
         "repositoryURL": "https://github.com/hughbe/SwiftMAPI",
         "state": {
-          "branch": "message-helpers",
-          "revision": "9ec36979ea685f2486e1b50c87d9e0635ccc75a6",
-          "version": null
+          "branch": null,
+          "revision": "295ed01808be3acf59fb974eca6e2e4c717155f0",
+          "version": "2.5.0"
         }
       },
       {
