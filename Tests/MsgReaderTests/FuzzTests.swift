@@ -138,7 +138,7 @@ private func mutate(_ seeds: [Seed], _ i: Int) -> Data {
 
 /// Every property of an object, through each way the public API reads one.
 /// `attachment(contentId:)` and `security`, and the MIME content of a clear-signed message.
-private func exerciseMessage(_ message: Message) {
+private func exerciseMessage(_ message: any Message) {
     for attachment in message.attachments {
         if let id = attachment.attachContentId {
             _ = message.attachment(contentId: "cid:" + id)
@@ -161,7 +161,7 @@ private func exerciseMessage(_ message: Message) {
     }
 }
 
-private func exerciseProperties(_ object: MessageObject) {
+private func exerciseProperties(_ object: any MessageObject) {
     for property in object.properties {
         _ = property.description
         _ = (property.tag, property.flags, property.entryValue, property.namedProperty, property.streamName, property.type)
@@ -176,7 +176,7 @@ private func exerciseProperties(_ object: MessageObject) {
     }
 }
 
-private func exercise(_ message: MessageObject, attachments: [Attachment], recipients: [Recipient], depth: Int) {
+private func exercise(_ message: any MessageObject, attachments: [Attachment], recipients: [Recipient], depth: Int) {
     exerciseProperties(message)
     _ = (message.subject, message.body, message.bodyHtml, message.html, message.messageClass, message.senderName,
          message.senderEmailAddress, message.messageDeliveryTime, message.internetCodepage, message.messageFlags,
