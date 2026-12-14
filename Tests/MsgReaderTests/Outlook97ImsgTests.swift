@@ -21,7 +21,8 @@ import XCTest
 ///
 /// Tools/imsg.py asked IMsg the same about every other .msg file in Resources, made by later Outlooks and other
 /// programs: <name>.imsg.json beside each. IMsg can't open two of them (ctabin/jotlmsg's with-attachments-2.msg and
-/// many-attachments.msg), which have none.
+/// many-attachments.msg), which have none: OpenIMsgOnIStg gives MAPI_W_ERRORS_RETURNED and no message when an attachment
+/// is missing PidTagRecordKey or PidTagRenderingPosition, and theirs have neither.
 final class Outlook97ImsgTests: XCTestCase {
     private var failures: [String] = []
 
