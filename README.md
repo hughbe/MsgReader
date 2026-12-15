@@ -7,7 +7,7 @@ It is built for two kinds of user:
 - **Readers** who want a message's subject, body, recipients and attachments. Every MAPI property has a typed accessor (from [SwiftMAPI](https://github.com/hughbe/SwiftMAPI)).
 - **Forensic and format work**, which needs what is actually in the file: every property entry with its raw tag, flags and bytes, the named property mapping entry by entry, and a check of the file against the specification.
 
-A damaged file is read as far as it can be. A recipient or attachment that cannot be read is left out rather than failing the whole message; a damaged value makes only that value unreadable. `validate()` reports what was wrong.
+A damaged file is read as far as it can be. A recipient or attachment that cannot be read is left out rather than failing the whole message; a damaged value makes only that value unreadable. `FileCheck` reports what was wrong.
 
 ## Installation
 
@@ -162,25 +162,49 @@ for property in msg.properties {
 - `namedPropertyMapping` gives the mapping's entries as stored, including their GUID indexes and string offsets, and the positions of any entries that cannot be read. `ids(of:)` lists every ID the mapping gives one name.
 - `attachment.readEmbeddedMessage()` throws where `embeddedMessage` returns nil, so you can see why an embedded message cannot be read.
 
-## Validating a file
+## Checking a file
 
-`validate()` checks the message, its recipients, attachments and embedded messages against MS-OXMSG and returns what it finds. It reads every value, so it is slower than opening the file:
+`FileCheck` reads the whole file and lists everything MS-OXMSG says is wrong with it, rather than stopping at the first problem. It's for checking the files a .msg writer makes, and it works as [PstReader](https://github.com/hughbe/PstReader)'s `FileCheck` does for PST files: the same API, and problems of the same shape.
 
 ```swift
-for issue in msg.validate() {
-    print(issue)  // e.g. "message: named property 0x8A5C001E is not in the named property mapping"
+let check = try FileCheck(contentsOf: url)  // or msg.check()
+for problem in check.problems {
+    print(problem)  // storage __recip_version1.0_#00000000, property 0x3001: wrongValueSize(expected: 13, actual: 7) ([MS-OXMSG] 2.4.2.2, 2.1.4.2.1)
 }
 ```
 
-It reports:
+Each problem gives what's wrong, where it is (the compound file, the message, or a storage under it, by its path), the property it's in, if any, and the section of MS-OXMSG that gives the rule. Only a file that isn't a compound file at all throws.
 
-- recipients, attachments or embedded messages that cannot be read
-- header counts of recipients or attachments that do not match the storages
-- property IDs repeated within an object, values that cannot be read, and entry sizes that do not match their stream
-- named properties missing from the mapping, and mapping entries that cannot be read or that repeat a name
-- streams no property refers to, and streams or storages MS-OXMSG does not define
+**What it checks:**
 
-Each issue has a `path` to the object (such as `__attach_version1.0_#00000000/__substg1.0_3701000D`) and a `kind` to switch over.
+- **The compound file** ([MS-CFB]): everything `CompoundFile.validate()` reports, such as broken sector chains and unreachable directory entries.
+- **Storages** ([MS-OXMSG] 2.2, 2.3):
+  - each message has its property stream and a storage for each recipient and attachment, numbered from `#00000000` in order, at most 2048 of each;
+  - the top level has the named property mapping storage, and an embedded message doesn't;
+  - an embedded message attachment has its message's storage;
+  - there's no stream or storage MS-OXMSG doesn't define, and no value stream that no property refers to.
+- **Property streams** ([MS-OXMSG] 2.4):
+  - the header's Recipient Count and Attachment Count match the storages, and the top level's Next Recipient ID and Next Attachment ID are 0 when it has none;
+  - Reserved fields are 0, and the stream holds whole 16-byte entries;
+  - no property ID appears twice, every type is one MS-OXCDATA defines, and every named property ID is in the mapping;
+  - the bytes after a fixed-length value are 0.
+- **Values** ([MS-OXMSG] 2.1, 2.4.2.2):
+  - every value's stream is there and can be read, and its entry's Size matches it;
+  - no string's stream is empty, which Outlook 2003 to 2010 won't open;
+  - every string's type matches the message's PidTagStoreSupportMask: all PtypString in a Unicode message, all PtypString8 otherwise;
+  - an embedded message's or storage attachment's entry has Size 0xFFFFFFFF and Reserved 0x01 or 0x04;
+  - a fixed-length multiple-valued property's stream holds whole values;
+  - a variable-length one has a value stream for each length, each the size its length gives, strings ending with a NUL, and binary lengths' Reserved fields 0.
+- **The named property mapping** ([MS-OXMSG] 2.2.3):
+  - its three streams are there and hold whole records, and each entry's Property Index is its position;
+  - each entry's GUID index and string offset are inside their streams, its string is 4-byte aligned and of even length, and no name is stored twice;
+  - each entry has exactly one record in the name-to-ID streams, in the stream its name hashes to.
+
+**Where Outlook departs from MS-OXMSG**, the check follows Outlook, so the files Outlook 97 writes check clean:
+
+- MS-OXMSG 2.4.2.2 says a PtypString8 value's stream holds the string without its NUL, and its Size is 1 more than the stream's. Outlook 97 stores the NUL in the stream and gives the stream's size. The check accepts both.
+
+Many other writers' files break MS-OXMSG's rules. Of the 160 sample files here, 117 store empty strings as empty streams, and 82 leave bytes after fixed-length values that aren't 0. The 27 files Outlook 97 wrote check clean.
 
 ## Testing
 

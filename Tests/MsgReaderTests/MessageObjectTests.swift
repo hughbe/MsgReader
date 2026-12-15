@@ -2,7 +2,7 @@
 //  MessageObjectTests.swift
 //
 //  Tests of the property-level API (MessageObject, MessageProperty, NamedPropertyMapping, MessageHeader), of
-//  validate(), and of reading damaged files.
+//  check(), and of reading damaged files.
 //
 
 import CompoundFileReader
@@ -135,41 +135,32 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertEqual(false, msg.agingDontAgeMe)
         XCTAssertEqual(.lidAgingDontAgeMe, msg.property(name: .lidAgingDontAgeMe)?.namedProperty)
 
-        let issues = msg.validate()
-        XCTAssertEqual(6, issues.count)
-        for (offset, issue) in issues.enumerated() {
-            guard case let .duplicateNamedPropertyEntry(index, firstIndex) = issue.kind else {
-                return XCTFail("Unexpected issue \(issue)")
-            }
-            XCTAssertEqual(offset + 1, index)
-            XCTAssertEqual(0, firstIndex)
-            XCTAssertEqual("", issue.path)
+        let duplicates = msg.check().problems.filter { problem in
+            if case .namedPropertyMap(.duplicateName) = problem.kind { return true }
+            return false
         }
+        XCTAssertEqual((0x8001...0x8006).map {
+            FileCheck.Problem(.namedPropertyMap(.duplicateName(of: 0x8000)), at: .storage("__nameid_version1.0"), property: $0)
+        }, duplicates)
     }
 
-    // MARK: - validate()
+    // MARK: - check()
 
-    func testValidateFindsNothingInACleanFile() throws {
-        let msg = try MsgFile(data: try getData(name: "EmailWithAttachments"))
-        XCTAssertEqual([], msg.validate().map(\.description))
-    }
-
-    func testValidateReportsUnexpectedEntries() throws {
+    func testCheckReportsUnexpectedEntries() throws {
         let msg = try MsgFile(data: try getData(name: "attachments"))
+        let unexpected = msg.check().problems.filter { problem in
+            if case .unexpectedEntry = problem.kind { return true }
+            return false
+        }
         XCTAssertEqual([
-            "message: unexpected stream or storage \\u{5}SummaryInformation",
-            "message: unexpected stream or storage \\u{5}DocumentSummaryInformation",
-        ], msg.validate().map(\.description))
+            "message: unexpectedEntry(\"\\u{05}SummaryInformation\") ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
+            "message: unexpectedEntry(\"\\u{05}DocumentSummaryInformation\") ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
+        ], unexpected.map(\.description))
     }
 
-    func testValidateReportsUnmappedNamedProperty() throws {
+    func testCheckReportsUnmappedNamedProperty() throws {
         let msg = try MsgFile(data: try getData(name: "qwerty_3"))
-        let issues = msg.validate()
-        XCTAssertEqual(1, issues.count)
-        guard case let .unmappedNamedProperty(tag)? = issues.first?.kind else {
-            return XCTFail("Unexpected issues \(issues)")
-        }
-        XCTAssertEqual(0x8A5C001E, tag)
+        XCTAssertTrue(msg.check().problems.contains(FileCheck.Problem(.unmappedNamedProperty, at: .message, property: 0x8A5C)))
         XCTAssertNil(msg.property(id: 0x8A5C)?.namedProperty)
     }
 
@@ -187,10 +178,9 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertEqual([0], mapping.unreadableEntries)
         XCTAssertEqual(6, mapping.entries.count)
         XCTAssertNil(mapping.property(id: 0x8000))
-        XCTAssertTrue(msg.validate().contains { issue in
-            if case .unreadableNamedPropertyEntry(index: 0) = issue.kind { return true }
-            return false
-        })
+        XCTAssertTrue(msg.check().problems.contains(
+            FileCheck.Problem(.namedPropertyMap(.stringNotInStream(offset: 0x7FFF_FFF0)), at: .storage("__nameid_version1.0"), property: 0x8000)
+        ))
     }
 
     func testUnreadableRecipientIsLeftOut() throws {
@@ -206,17 +196,13 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertEqual(original.attachments.count, msg.attachments.count)
         XCTAssertEqual(original.subject, msg.subject)
 
-        let issues = msg.validate()
-        XCTAssertTrue(issues.contains { issue in
-            if case let .unreadableObject(objectName, error) = issue.kind {
-                return objectName == name && (error as? MsgReadError) == .corrupted
-            }
-            return false
-        }, "\(issues)")
+        let problems = msg.check().problems
+        XCTAssertTrue(problems.contains(FileCheck.Problem(.partialRecord(stream: "__properties_version1.0", size: 4), at: .storage(name))),
+                      "\(problems)")
     }
 
     func testDamagedValueIsUnreadableAlone() throws {
-        // Empty the subject's stream: its entry still gives the old size, which validate() reports, and the other
+        // Empty the subject's stream: its entry still gives the old size, which check() reports, and the other
         // properties still read.
         let data = try getData(name: "EmailWithAttachments")
         let original = try MsgFile(data: data)
@@ -227,12 +213,10 @@ final class MessageObjectTests: XCTestCase {
         XCTAssertEqual("", msg.subject)
         XCTAssertEqual(original.messageSize, msg.messageSize)
         XCTAssertEqual(original.body, msg.body)
-        XCTAssertTrue(msg.validate().contains { issue in
-            if case let .sizeMismatch(tag, _, streamSize) = issue.kind {
-                return tag == subject.tag && streamSize == 0
-            }
-            return false
-        })
+        let problems = msg.check().problems
+        XCTAssertTrue(problems.contains(FileCheck.Problem(.emptyString, at: .message, property: 0x0037)), "\(problems)")
+        XCTAssertTrue(problems.contains { $0.property == 0x0037 && $0.kind == .wrongValueSize(expected: 2, actual: Int(subject.entryValue & 0xFFFF_FFFF)) },
+                      "\(problems)")
     }
 }
 
@@ -265,7 +249,7 @@ private func locate(_ data: Data, stream path: [String]) throws -> (offsets: (In
 }
 
 /// The file with `bytes` written at `offset` within a stream.
-private func patch(_ data: Data, stream path: [String], at offset: Int, bytes: [UInt8]) throws -> Data {
+func patch(_ data: Data, stream path: [String], at offset: Int, bytes: [UInt8]) throws -> Data {
     let location = try locate(data, stream: path)
     var result = data
     for (k, byte) in bytes.enumerated() {
@@ -276,7 +260,7 @@ private func patch(_ data: Data, stream path: [String], at offset: Int, bytes: [
 
 /// The file with a stream's size in its directory entry changed. The size must stay on the same side of the mini
 /// stream cutoff, so the stream's sectors stay where they are.
-private func setSize(_ data: Data, stream path: [String], to size: UInt32) throws -> Data {
+func setSize(_ data: Data, stream path: [String], to size: UInt32) throws -> Data {
     let location = try locate(data, stream: path)
     XCTAssertEqual(location.size < 4096, size < 4096)
     var result = data

@@ -18,7 +18,7 @@ import MAPI
 /// called. Embedded messages are read when asked for.
 ///
 /// A file that is damaged but readable opens: recipients and attachments that cannot be read are left out, and a value that cannot
-/// be read makes its accessor return nil. `validate()` reports what is wrong.
+/// be read makes its accessor return nil. `check()` reports what is wrong.
 public struct MsgFile: MessageObjectInternal, CustomStringConvertible, Sendable {
     internal let propertyStream: PropertyStream
 
@@ -61,15 +61,6 @@ public struct MsgFile: MessageObjectInternal, CustomStringConvertible, Sendable 
         self.namedPropertyMapping = namedPropertyMapping
         (self.recipients, self.attachments) = readRecipientsAndAttachments(of: storage, namedProperties: namedPropertyMapping,
                                                                             encoding: propertyStream.string8Encoding)
-    }
-
-    /// Checks the message, its recipients and attachments, and its embedded messages against [MS-OXMSG], and returns what does
-    /// not match, such as a storage that cannot be read, a value whose stream is missing or a different size than its entry
-    /// says, or a stream no property refers to. Reads every property value, so it takes longer than opening the file.
-    public func validate() -> [MsgIssue] {
-        var validator = MsgValidator()
-        validator.validate(message: propertyStream, path: "", topLevel: true, namedPropertyMapping: namedPropertyMapping)
-        return validator.issues
     }
 
     public var description: String {
