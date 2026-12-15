@@ -54,7 +54,7 @@ public struct MsgFile: MessageObjectInternal, CustomStringConvertible, Sendable 
     public init(storage: CompoundFileStorage) throws {
         let namedPropertyMapping = storage[NamedPropertyMapping.storageName].flatMap { try? NamedPropertyMapping(storage: $0) }
         let propertyStream = try PropertyStream(storage: storage, kind: .topLevelMessage, namedProperties: namedPropertyMapping,
-                                                inheritedCodePage: CodePage.defaultCodePage)
+                                                inheritedCodePage: String8.defaultCodePage)
 
         self.propertyStream = propertyStream
         self.header = propertyStream.header!

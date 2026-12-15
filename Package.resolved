@@ -2,6 +2,15 @@
   "object": {
     "pins": [
       {
+        "package": "CodePages",
+        "repositoryURL": "https://github.com/hughbe/CodePages",
+        "state": {
+          "branch": null,
+          "revision": "5b3ac0f277d3a145c565553fee0f0e2e9e6fccfd",
+          "version": "1.0.0"
+        }
+      },
+      {
         "package": "CompoundFileReader",
         "repositoryURL": "https://github.com/hughbe/CompoundFileReader",
         "state": {
@@ -44,15 +53,6 @@
           "branch": null,
           "revision": "58adee709619b00175ad660cf0755fd2cd0d7af1",
           "version": "1.0.1"
-        }
-      },
-      {
-        "package": "MAPI",
-        "repositoryURL": "https://github.com/hughbe/SwiftMAPI",
-        "state": {
-          "branch": null,
-          "revision": "a670a985719c5f92d22843f0ddeb7e9fde4c8386",
-          "version": "2.5.1"
         }
       },
       {
