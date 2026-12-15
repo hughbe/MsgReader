@@ -18,8 +18,23 @@ final class MessageObjectTests: XCTestCase {
         // charset.msg has no PidTagMessageCodepage or PidTagInternetCodepage, and its 8-bit body has 0x85 (an
         // ellipsis in Windows-1252). 1.x decoded it as ASCII and returned nil.
         let msg = try MsgFile(data: try getData(name: "charset"))
-        XCTAssertEqual(.windowsCP1252, msg.string8Encoding)
+        XCTAssertEqual(1252, msg.string8CodePage)
         XCTAssertEqual("This email contains an email\u{2026} Email-ception!!!\n\n", msg.body)
+    }
+
+    /// A PtypString8 value keeps its bytes and the code page it was decoded with, so it can be decoded again with another.
+    func testString8Value() throws {
+        let msg = try MsgFile(data: try getData(name: "charset"))
+        let property = try XCTUnwrap(msg.property(.tagBody))
+        XCTAssertEqual(.string8, property.type)
+        guard case let .string8(body)? = try property.value() else {
+            return XCTFail("Expected PtypString8")
+        }
+        XCTAssertEqual(1252, body.codePage)
+        XCTAssertEqual(msg.body, body.string)
+        XCTAssertEqual(try property.rawData().prefix { $0 != 0 }, body.bytes)
+        XCTAssertEqual("This email contains an email\u{2026} Email-ception!!!\n\n", body.string)
+        XCTAssertEqual("This email contains an email\u{E0} Email-ception!!!\n\n", body.string(codePage: 437))
     }
 
     func testAccessorsReadTheStoredType() throws {

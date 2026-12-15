@@ -54,13 +54,13 @@ public struct MsgFile: MessageObjectInternal, CustomStringConvertible, Sendable 
     public init(storage: CompoundFileStorage) throws {
         let namedPropertyMapping = storage[NamedPropertyMapping.storageName].flatMap { try? NamedPropertyMapping(storage: $0) }
         let propertyStream = try PropertyStream(storage: storage, kind: .topLevelMessage, namedProperties: namedPropertyMapping,
-                                                inheritedEncoding: CodePage.defaultEncoding)
+                                                inheritedCodePage: String8.defaultCodePage)
 
         self.propertyStream = propertyStream
         self.header = propertyStream.header!
         self.namedPropertyMapping = namedPropertyMapping
         (self.recipients, self.attachments) = readRecipientsAndAttachments(of: storage, namedProperties: namedPropertyMapping,
-                                                                            encoding: propertyStream.string8Encoding)
+                                                                            codePage: propertyStream.string8CodePage)
     }
 
     public var description: String {

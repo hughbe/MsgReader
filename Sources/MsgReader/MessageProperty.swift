@@ -122,9 +122,8 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
         public static let writable = Flags(rawValue: 0x00000004)
     }
 
-    /// A property value, by property type ([MS-OXCDATA] 2.11.1). PtypString8 and PtypString values are both `string`: the
-    /// property's `type` says which it was stored as. Integers are signed, as MS-OXCDATA defines them; `rawData()` gives
-    /// their bytes.
+    /// A property value, by property type ([MS-OXCDATA] 2.11.1). Integers are signed, as MS-OXCDATA defines them; `rawData()`
+    /// gives their bytes.
     public enum Value: Sendable {
         case integer16(Int16)
         case integer32(Int32)
@@ -139,6 +138,9 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
         /// PtypObject: the storage (or stream) holding the object, such as an embedded message.
         case object(CompoundFileStorage)
         case integer64(Int64)
+        /// PtypString8: 8-bit text, decoded with the object's code page (`MessageObject.string8CodePage`).
+        case string8(String8)
+        /// PtypString: UTF-16 text.
         case string(String)
         case time(Date)
         case guid(GUID)
@@ -154,6 +156,7 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
         case multipleCurrency([Int64])
         case multipleFloatingTime([Double])
         case multipleInteger64([Int64])
+        case multipleString8([String8])
         case multipleString([String])
         case multipleTime([Date])
         case multipleGuid([GUID])
@@ -172,6 +175,7 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
             case let .boolean(value): return value
             case let .object(storage): return storage.isStream ? try? storage.readData() : nil
             case let .integer64(value): return value
+            case let .string8(value): return value.string
             case let .string(value): return value
             case let .time(value): return value
             case let .guid(value): return value
@@ -186,6 +190,7 @@ public struct MessageProperty: CustomStringConvertible, Sendable {
             case let .multipleCurrency(value): return value.map { Double($0) / 10000 }
             case let .multipleFloatingTime(value): return value.compactMap { Date(floatingTime: $0) }
             case let .multipleInteger64(value): return value
+            case let .multipleString8(value): return value.map(\.string)
             case let .multipleString(value): return value
             case let .multipleTime(value): return value
             case let .multipleGuid(value): return value

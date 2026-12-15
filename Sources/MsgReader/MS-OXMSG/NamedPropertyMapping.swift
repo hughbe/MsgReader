@@ -110,7 +110,7 @@ public struct NamedPropertyMapping: Sendable {
             /// another Name field entry occurs after it, null characters MUST be appended to the stream after it
             /// until the 4-byte boundary is reached. The Name Length field for the next entry will then start at
             /// the beginning of the next 4-byte boundary.
-            return CodePage.decodeString(Data(try stringDataStream.readBytes(count: Int(nameLength))))
+            return String(ptypString: Data(try stringDataStream.readBytes(count: Int(nameLength))))
         }
 
         /// [MS-OXMSG] 2.2.3.1.2 Entry Stream

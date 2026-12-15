@@ -43,13 +43,13 @@ internal final class PropertyStream: Sendable {
 
     internal let namedProperties: NamedPropertyMapping?
 
-    /// The encoding of this object's PtypString8 values: its own code page if it names one, and otherwise the code page of the
+    /// The code page of this object's PtypString8 values: its own code page if it names one, and otherwise the code page of the
     /// message it belongs to.
-    internal let string8Encoding: String.Encoding
+    internal let string8CodePage: UInt32
 
-    /// `inheritedEncoding` is the PtypString8 encoding of the message this object belongs to, used when the object names no
+    /// `inheritedCodePage` is the PtypString8 code page of the message this object belongs to, used when the object names no
     /// code page of its own.
-    internal init(storage: CompoundFileStorage, kind: Kind, namedProperties: NamedPropertyMapping?, inheritedEncoding: String.Encoding) throws {
+    internal init(storage: CompoundFileStorage, kind: Kind, namedProperties: NamedPropertyMapping?, inheritedCodePage: UInt32) throws {
         guard let propertiesEntry = storage[PropertyStream.name] else {
             throw MsgReadError.missingStream(name: PropertyStream.name)
         }
@@ -98,17 +98,19 @@ internal final class PropertyStream: Sendable {
 
         self.entries = entries
         self.positions = positions
-        self.string8Encoding = PropertyStream.ownString8Encoding(entries: entries, positions: positions) ?? inheritedEncoding
+        self.string8CodePage = PropertyStream.ownString8CodePage(entries: entries, positions: positions) ?? inheritedCodePage
     }
 
-    /// The encoding named by an object's own code page properties, if any.
+    /// The code page named by an object's own code page properties, if any and if it can decode PtypString8 values.
     /// [MS-OXCMSG] 2.2.1.4 PidTagMessageCodepage is the code page of the object's non-Unicode string properties. PidTagInternetCodepage
     /// ([MS-OXCMSG] 2.2.1.56.7) is the code page of the message body, used here only when PidTagMessageCodepage is absent.
-    private static func ownString8Encoding(entries: [PropertyEntry], positions: [UInt16: Int]) -> String.Encoding? {
+    private static func ownString8CodePage(entries: [PropertyEntry], positions: [UInt16: Int]) -> UInt32? {
         for id in [PropertyId.tagMessageCodepage.rawValue, PropertyId.tagInternetCodepage.rawValue] {
-            if let position = positions[id], entries[position].type == .integer32,
-               let encoding = CodePage.encoding(UInt32(truncatingIfNeeded: entries[position].value)) {
-                return encoding
+            if let position = positions[id], entries[position].type == .integer32 {
+                let codePage = UInt32(truncatingIfNeeded: entries[position].value)
+                if String8.isSupported(codePage: codePage) {
+                    return codePage
+                }
             }
         }
 
@@ -372,9 +374,9 @@ internal final class PropertyStream: Sendable {
             let time = FILETIME(dwLowDateTime: UInt32(truncatingIfNeeded: value), dwHighDateTime: UInt32(truncatingIfNeeded: value >> 32))
             return .time(time.date)
         case .string8:
-            return .string(CodePage.decodeString8(try stream(), encoding: string8Encoding))
+            return .string8(String8(bytes: try stream(), codePage: string8CodePage))
         case .string:
-            return .string(CodePage.decodeString(try stream()))
+            return .string(String(ptypString: try stream()))
         case .binary:
             return .binary(try stream())
         case .guid:
@@ -417,10 +419,10 @@ internal final class PropertyStream: Sendable {
         case .multipleGuid:
             return .multipleGuid(try readFixedLengthMultiValuedProperty(tag, size: 16) { try GUID(dataStream: &$0) })
         case .multipleString8:
-            let encoding = string8Encoding
-            return .multipleString(try readVariableLengthMultiValuedProperty(tag) { CodePage.decodeString8($0, encoding: encoding) })
+            let codePage = string8CodePage
+            return .multipleString8(try readVariableLengthMultiValuedProperty(tag) { String8(bytes: $0, codePage: codePage) })
         case .multipleString:
-            return .multipleString(try readVariableLengthMultiValuedProperty(tag) { CodePage.decodeString($0) })
+            return .multipleString(try readVariableLengthMultiValuedProperty(tag) { String(ptypString: $0) })
         case .multipleBinary:
             return .multipleBinary(try readVariableLengthMultiValuedProperty(tag) { Data($0) })
         }
@@ -432,21 +434,21 @@ internal final class PropertyStream: Sendable {
     /// as different types (PidTagMessageSize and PidTagMessageSizeExtended share 0x0E08), and only the one for the stored type
     /// returns a value.
     internal func getValue<V>(id: UInt16, as type: V.Type) -> V? {
-        guard let property = property(id: id), let value = try? value(of: property)?.anyValue else {
+        guard let property = property(id: id), let typedValue = try? value(of: property), let value = typedValue.anyValue else {
             return nil
         }
         if let value = value as? V {
             return value
         }
 
-        if V.self == Data.self, let string = value as? String {
+        if V.self == Data.self {
             // A PtypString8's bytes are already in the message's code page, as a PtypBinary's would be. A PtypString has no
             // code page, so it is given as UTF-8.
-            if property.type == .string8, let data = try? property.rawData() {
-                return Data(CodePage.string8Bytes(data)) as? V
+            switch typedValue {
+            case let .string8(string8): return string8.bytes as? V
+            case let .string(string): return Data(string.utf8) as? V
+            default: break
             }
-
-            return Data(string.utf8) as? V
         }
 
         return nil

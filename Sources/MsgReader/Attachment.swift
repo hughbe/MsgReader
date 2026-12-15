@@ -33,10 +33,10 @@ public struct Attachment: MessageObjectInternal, CustomStringConvertible, Sendab
 
     internal let propertyStream: PropertyStream
 
-    /// Reads the attachment's property stream. `encoding` is the PtypString8 encoding of the message it belongs to.
-    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+    /// Reads the attachment's property stream. `codePage` is the PtypString8 code page of the message it belongs to.
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, codePage: UInt32) throws {
         self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties,
-                                                 inheritedEncoding: encoding)
+                                                 inheritedCodePage: codePage)
     }
     
     
@@ -89,7 +89,7 @@ public struct Attachment: MessageObjectInternal, CustomStringConvertible, Sendab
         }
 
         return try EmbeddedMessage(storage: embeddedStorage, namedProperties: propertyStream.namedProperties,
-                                   encoding: propertyStream.string8Encoding)
+                                   codePage: propertyStream.string8CodePage)
     }
 
     /// [MS-OXMSG] 2.2.2.2 Custom Attachment Storage

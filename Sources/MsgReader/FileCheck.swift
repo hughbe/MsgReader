@@ -455,7 +455,7 @@ private final class Checker {
         }
 
         do {
-            return try PropertyStream(storage: storage, kind: kind, namedProperties: mapping, inheritedEncoding: CodePage.defaultEncoding)
+            return try PropertyStream(storage: storage, kind: kind, namedProperties: mapping, inheritedCodePage: String8.defaultCodePage)
         } catch {
             add(.unreadable("\(PropertyStream.name): \(error)"), at: location)
             return nil
