@@ -22,7 +22,7 @@ import MAPI
 ///  There is exactly one property stream, and it contains entries for all properties of the Recipient object.
 ///  There is exactly one stream for each variable length property of the Recipient object, as specified in section 2.1.3.
 public struct Recipient: MessageObjectInternal, CustomStringConvertible, Sendable {
-    internal static let storagePrefix = "__recip_version1.0_"
+    internal static let storagePrefix = MsgFile.EntryNames.recipientPrefix
 
     internal let propertyStream: PropertyStream
 

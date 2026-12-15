@@ -74,11 +74,23 @@ final class FileCheckTests: XCTestCase {
 
     func testDescription() throws {
         let problem = FileCheck.Problem(.wrongValueSize(expected: 13, actual: 7), at: .storage("__recip_version1.0_#00000000"), property: 0x3001)
-        XCTAssertEqual("storage __recip_version1.0_#00000000, property 0x3001: wrongValueSize(expected: 13, actual: 7) ([MS-OXMSG] 2.4.2.2, 2.1.4.2.1)",
+        XCTAssertEqual("storage __recip_version1.0_#00000000, property 0x3001: the value is 7 bytes, but its entry says 13 ([MS-OXMSG] 2.4.2.2, 2.1.4.2.1)",
                        problem.description)
-        XCTAssertEqual("message: unexpectedEntry(\"\\u{05}SummaryInformation\") ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
+        XCTAssertEqual("message: \\u{5}SummaryInformation isn't one [MS-OXMSG] defines here ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
                        FileCheck.Problem(.unexpectedEntry("\u{05}SummaryInformation"), at: .message).description)
+        XCTAssertEqual("the entry's Size is 0x00000007, not 0xFFFFFFFF",
+                       FileCheck.Kind.wrongEntryValue(field: "Size", stored: 7, expected: 0xFFFF_FFFF).description)
+        XCTAssertEqual("isn't in name-to-ID bucket 3, but in bucket 5",
+                       FileCheck.Kind.namedPropertyMap(.notInHashTable(bucket: 3, foundIn: 5)).description)
         XCTAssertNil(FileCheck.Problem(.unreadable("x"), at: .message).section)
+    }
+
+    func testEntryNames() {
+        XCTAssertEqual("__properties_version1.0", MsgFile.EntryNames.propertyStream)
+        XCTAssertEqual("__nameid_version1.0", MsgFile.EntryNames.namedPropertyMapping)
+        XCTAssertEqual("__recip_version1.0_", MsgFile.EntryNames.recipientPrefix)
+        XCTAssertEqual("__attach_version1.0_", MsgFile.EntryNames.attachmentPrefix)
+        XCTAssertEqual("__substg1.0_3701000D", MsgFile.EntryNames.embeddedMessage)
     }
 
     // MARK: - Headers and property streams

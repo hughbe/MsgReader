@@ -168,8 +168,8 @@ final class MessageObjectTests: XCTestCase {
             return false
         }
         XCTAssertEqual([
-            "message: unexpectedEntry(\"\\u{05}SummaryInformation\") ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
-            "message: unexpectedEntry(\"\\u{05}DocumentSummaryInformation\") ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
+            "message: \\u{5}SummaryInformation isn't one [MS-OXMSG] defines here ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
+            "message: \\u{5}DocumentSummaryInformation isn't one [MS-OXMSG] defines here ([MS-OXMSG] 2.2.1, 2.2.2, 2.3)",
         ], unexpected.map(\.description))
     }
 

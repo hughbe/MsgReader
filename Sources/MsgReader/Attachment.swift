@@ -28,8 +28,8 @@ import MAPI
 ///  For any named properties on the Attachment object, the corresponding mapping information MUST be present in the named property
 /// mapping storage.
 public struct Attachment: MessageObjectInternal, CustomStringConvertible, Sendable {
-    internal static let storagePrefix = "__attach_version1.0_"
-    internal static let objectStorageName = "__substg1.0_3701000D"
+    internal static let storagePrefix = MsgFile.EntryNames.attachmentPrefix
+    internal static let objectStorageName = MsgFile.EntryNames.embeddedMessage
 
     internal let propertyStream: PropertyStream
 
