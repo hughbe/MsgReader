@@ -237,8 +237,8 @@ final class FuzzTests: XCTestCase {
             _ = (mapping.entries.count, mapping.unreadableEntries)
         }
         exercise(message, attachments: message.attachments, recipients: message.recipients, depth: 0)
-        for issue in message.validate() {
-            _ = issue.description
+        for problem in message.check().problems {
+            _ = problem.description
         }
     }
 

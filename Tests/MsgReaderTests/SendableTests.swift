@@ -19,8 +19,8 @@ final class SendableTests: XCTestCase {
         requireSendable(MessageHeader.self)
         requireSendable(NamedPropertyMapping.self)
         requireSendable(NamedPropertyMapping.Entry.self)
-        requireSendable(MsgIssue.self)
-        requireSendable(MsgIssue.Kind.self)
+        requireSendable(FileCheck.self)
+        requireSendable(FileCheck.Problem.self)
         requireSendable(MsgReadError.self)
         requireSendable(PropertyStream.self)
     }

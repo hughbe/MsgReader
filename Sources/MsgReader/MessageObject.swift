@@ -83,7 +83,7 @@ extension MessageObjectInternal {
 /// [MS-OXMSG] 2.2.1 Recipient Object Storage and 2.2.2 Attachment Object Storage
 /// The recipients and attachments of a message, from the storages named "__recip_version1.0_#XXXXXXXX" and
 /// "__attach_version1.0_#XXXXXXXX" in its storage. They are in the order of their PidTagRowid and PidTagAttachNumber properties,
-/// then of their storage names. A storage whose property stream cannot be read is left out: `MsgFile.validate()` reports it.
+/// then of their storage names. A storage whose property stream cannot be read is left out: `MsgFile.check()` reports it.
 internal func readRecipientsAndAttachments(of storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?,
                                            encoding: String.Encoding) -> (recipients: [Recipient], attachments: [Attachment]) {
     var recipients = [Recipient]()
