@@ -26,10 +26,10 @@ public struct Recipient: MessageObjectInternal, CustomStringConvertible, Sendabl
 
     internal let propertyStream: PropertyStream
 
-    /// Reads the recipient's property stream. `encoding` is the PtypString8 encoding of the message it belongs to.
-    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+    /// Reads the recipient's property stream. `codePage` is the PtypString8 code page of the message it belongs to.
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, codePage: UInt32) throws {
         self.propertyStream = try PropertyStream(storage: storage, kind: .recipientOrAttachment, namedProperties: namedProperties,
-                                                 inheritedEncoding: encoding)
+                                                 inheritedCodePage: codePage)
     }
     
     public var description: String {

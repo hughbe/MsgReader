@@ -23,15 +23,15 @@ public struct EmbeddedMessage: MessageObjectInternal, CustomStringConvertible, S
     /// The attachments whose storages can be read, in the order of their PidTagAttachNumber properties.
     public let attachments: [Attachment]
 
-    /// Reads the embedded message. `encoding` is the PtypString8 encoding of the attachment it belongs to, used unless the embedded
+    /// Reads the embedded message. `codePage` is the PtypString8 code page of the attachment it belongs to, used unless the embedded
     /// message names a code page of its own.
-    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, encoding: String.Encoding) throws {
+    internal init(storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?, codePage: UInt32) throws {
         let propertyStream = try PropertyStream(storage: storage, kind: .embeddedMessage, namedProperties: namedProperties,
-                                                inheritedEncoding: encoding)
+                                                inheritedCodePage: codePage)
         self.propertyStream = propertyStream
         self.header = propertyStream.header!
         (self.recipients, self.attachments) = readRecipientsAndAttachments(of: storage, namedProperties: namedProperties,
-                                                                            encoding: propertyStream.string8Encoding)
+                                                                            codePage: propertyStream.string8CodePage)
     }
 
     

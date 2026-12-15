@@ -13,6 +13,7 @@ let package = Package(
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
+        .package(path: "../CodePages"),
         .package(url: "https://github.com/hughbe/CompoundFileReader", from: "2.1.0"),
         .package(url: "https://github.com/hughbe/CompressedRtf", from: "1.3.1"),
         .package(url: "https://github.com/hughbe/DataStream", from: "2.1.3"),
@@ -25,7 +26,7 @@ let package = Package(
         // Targets can depend on other targets in this package, and on products in packages which this package depends on.
         .target(
             name: "MsgReader",
-            dependencies: ["CompoundFileReader", "CompressedRtf", "DataStream", "MAPI", "MimeReader", "WindowsDataTypes"]),
+            dependencies: ["CodePages", "CompoundFileReader", "CompressedRtf", "DataStream", "MAPI", "MimeReader", "WindowsDataTypes"]),
         .testTarget(
             name: "MsgReaderTests",
             dependencies: ["MsgReader", "CompoundFileReader", "CompressedRtf", "MAPI", "MimeReader", .product(name: "MAPITestSupport", package: "MAPI"), "WindowsDataTypes"],

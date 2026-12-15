@@ -28,9 +28,10 @@ public protocol MessageObject: MessageStorage, Sendable {
     /// one ID, the property with the first of them that the object has.
     func property(name: NamedProperty) -> MessageProperty?
 
-    /// The encoding of the object's PtypString8 values: the code page in its PidTagMessageCodepage property, or else its
-    /// PidTagInternetCodepage property, or else that of the message it belongs to, or else Windows-1252.
-    var string8Encoding: String.Encoding { get }
+    /// The code page of the object's PtypString8 values: the code page in its PidTagMessageCodepage property, or else its
+    /// PidTagInternetCodepage property, or else that of the message it belongs to, or else Windows-1252 (1252). A code page
+    /// that can't decode PtypString8 values, such as UTF-16 or one CodePages doesn't support, is passed over.
+    var string8CodePage: UInt32 { get }
 }
 
 public extension MessageObject {
@@ -61,8 +62,8 @@ extension MessageObjectInternal {
         return propertyStream.namedProperties?.firstID(of: name) { propertyStream.property(id: $0) }
     }
 
-    public var string8Encoding: String.Encoding {
-        return propertyStream.string8Encoding
+    public var string8CodePage: UInt32 {
+        return propertyStream.string8CodePage
     }
 
     public func getProperty<T>(id: UInt16) -> T? {
@@ -85,16 +86,16 @@ extension MessageObjectInternal {
 /// "__attach_version1.0_#XXXXXXXX" in its storage. They are in the order of their PidTagRowid and PidTagAttachNumber properties,
 /// then of their storage names. A storage whose property stream cannot be read is left out: `MsgFile.check()` reports it.
 internal func readRecipientsAndAttachments(of storage: CompoundFileStorage, namedProperties: NamedPropertyMapping?,
-                                           encoding: String.Encoding) -> (recipients: [Recipient], attachments: [Attachment]) {
+                                           codePage: UInt32) -> (recipients: [Recipient], attachments: [Attachment]) {
     var recipients = [Recipient]()
     var attachments = [Attachment]()
     for child in storage.orderedChildren where child.isStorage {
         if child.name.hasPrefix(Recipient.storagePrefix) {
-            if let recipient = try? Recipient(storage: child, namedProperties: namedProperties, encoding: encoding) {
+            if let recipient = try? Recipient(storage: child, namedProperties: namedProperties, codePage: codePage) {
                 recipients.append(recipient)
             }
         } else if child.name.hasPrefix(Attachment.storagePrefix) {
-            if let attachment = try? Attachment(storage: child, namedProperties: namedProperties, encoding: encoding) {
+            if let attachment = try? Attachment(storage: child, namedProperties: namedProperties, codePage: codePage) {
                 attachments.append(attachment)
             }
         }

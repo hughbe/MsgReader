@@ -18,7 +18,7 @@ final class MessageObjectTests: XCTestCase {
         // charset.msg has no PidTagMessageCodepage or PidTagInternetCodepage, and its 8-bit body has 0x85 (an
         // ellipsis in Windows-1252). 1.x decoded it as ASCII and returned nil.
         let msg = try MsgFile(data: try getData(name: "charset"))
-        XCTAssertEqual(.windowsCP1252, msg.string8Encoding)
+        XCTAssertEqual(1252, msg.string8CodePage)
         XCTAssertEqual("This email contains an email\u{2026} Email-ception!!!\n\n", msg.body)
     }
 
