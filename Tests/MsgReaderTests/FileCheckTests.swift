@@ -33,9 +33,11 @@ final class FileCheckTests: XCTestCase {
     // MARK: - Clean and real files
 
     func testOutlook97FilesCheckClean() throws {
-        let names = (Bundle.module.urls(forResourcesWithExtension: "msg", subdirectory: nil) ?? [])
-            .map { $0.deletingPathExtension().lastPathComponent }
-            .filter { $0.contains(".00200") }
+        // Bundle's urls(forResourcesWithExtension:subdirectory:) returns [NSURL] on Linux, so list the folder instead.
+        let resources = try XCTUnwrap(Bundle.module.resourceURL)
+        let names = try FileManager.default.contentsOfDirectory(atPath: resources.path)
+            .filter { $0.hasSuffix(".msg") && $0.contains(".00200") }
+            .map { String($0.dropLast(".msg".count)) }
         XCTAssertEqual(27, names.count)
         for name in names {
             let msg = try MsgFile(data: try getData(name: name))
