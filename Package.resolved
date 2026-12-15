@@ -5,9 +5,9 @@
         "package": "CompoundFileReader",
         "repositoryURL": "https://github.com/hughbe/CompoundFileReader",
         "state": {
-          "branch": "hashable-warnings",
-          "revision": "a35ccc95bcf7e47f29fa97daa679433164875a29",
-          "version": null
+          "branch": null,
+          "revision": "3b736a410f2c23c12174e09ab6d04b8ca3f4f145",
+          "version": "2.1.0"
         }
       },
       {
