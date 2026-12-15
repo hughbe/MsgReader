@@ -1,0 +1,12 @@
+{
+ "properties": {
+  "001A001F": "IPM.Note",
+  "0037001F": "This is the subject",
+  "0E070003": 8,
+  "0E1B000B": false,
+  "1000001F": "Hello,\n\nThis is a simple message.\n\n.Bye.",
+  "340D0003": 262144
+ },
+ "recipients": [],
+ "attachments": []
+}

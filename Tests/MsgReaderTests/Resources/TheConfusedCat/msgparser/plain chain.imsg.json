@@ -1,0 +1,188 @@
+{
+ "properties": {
+  "0002000B": true,
+  "00170003": 1,
+  "001A001F": "IPM.Note",
+  "0023000B": false,
+  "00260003": 0,
+  "0029000B": false,
+  "002B000B": false,
+  "002E0003": 0,
+  "00360003": 0,
+  "0037001F": "RE: [Redmine - Bug #10180] redmine not truncating emails properly",
+  "00390040": 129955130960450000,
+  "003B0102": "45583a2f4f3d414e434120454e54455250524953452f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d524f424552544400",
+  "003D001F": "RE: ",
+  "00410102": "00000000dca740c8c042101ab4b908002b2fe18201000000000000002f4f3d414e434120454e54455250524953452f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d524f424552544400",
+  "0042001F": "Robert Duncan",
+  "00480040": 129955130965461634,
+  "0070001F": "[Redmine - Bug #10180] redmine not truncating emails properly",
+  "00710102": "01cda2a36f35c1c0e99e736d4be4901d5759dd2d07bf03b711e190",
+  "0C190102": "00000000dca740c8c042101ab4b908002b2fe18201000000000000002f4f3d414e434120454e54455250524953452f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d524f424552544400",
+  "0C1A001F": "Robert Duncan",
+  "0C1D0102": "45583a2f4f3d414e434120454e54455250524953452f4f553d45584348414e47452041444d494e4953545241544956452047524f5550202846594449424f484632335350444c54292f434e3d524543495049454e54532f434e3d524f424552544400",
+  "0C1E001F": "EX",
+  "0C1F001F": "/o=ANCA Enterprise/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=robertd",
+  "0E01000B": false,
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "'applsoft-redmine@anca.com'; 'rob@thegopedal.com'",
+  "0E060040": 129955130400000000,
+  "0E070003": 1,
+  "0E0A0102": "00000000be0bb7ac9208db4e83fe9ddd4b29abe00100495afe65398bee4488c4b6897273d9160001d3b707ca0000",
+  "0E1D001F": "[Redmine - Bug #10180] redmine not truncating emails properly",
+  "0E1F000B": true,
+  "0E28001F": "00000002\u0001ANCA-EXCHANGE/o=ANCA Enterprise/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=robertd\u0001duncan@anca.com",
+  "0E29001F": "00000002\u0001ANCA-EXCHANGE/o=ANCA Enterprise/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=robertd\u0001duncan@anca.com",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "Another test email to obtain raw data for Jean-Philippe.\r\n\r\n \r\n\r\n \r\n\r\nRegards,\r\n\r\nRobert Duncan\r\n\r\nph. 8277\r\n\r\n \r\n\r\nFrom: applsoft-redmine@anca.com [mailto:applsoft-redmine@anca.com] \r\nSent: Friday, 5 October 2012 12:45 PM\r\nTo: robertd@anca.com; Eng Tan\r\nSubject: [Redmine - Bug #10180] redmine not truncating emails properly\r\n\r\n \r\n\r\nIssue #10180 has been updated by Robert Duncan. \r\n\r\nReported to redmine http://www.redmine.org/issues/12025\r\n\r\n________________________________\r\n\r\n\r\nBug #10180: redmine not truncating emails properly\r\n<http://anca-redmine.anca.com.au/applsoft/issues/10180#change-5787> \r\n\r\n\r\n*\tAuthor: Robert Duncan\r\n*\tStatus: New\r\n*\tPriority: Normal\r\n*\tAssignee: Robert Duncan\r\n*\tCategory: \r\n*\tTarget version: \r\n\r\nRedmine should truncate emails after lines such as \"Regards,\". \r\nIt did not do this, and included the entire email as a one-line comment\r\nfor the issue.\r\n\r\n________________________________\r\n\r\nYou have received this notification because you have either subscribed\r\nto it, or are involved in it.\r\nTo change your notification preferences, please click here:\r\nhttp://anca-redmine.anca.com.au/applsoft/my/account\r\n\r\n",
+  "10090102": {
+   "bytes": 4700,
+   "sha256": "fd54bb6a94a7e1a8ee288035f10cf0b446342bbd3e5a54b6619e318ab9594d8d"
+  },
+  "1039001F": "<redmine.issue-10180.20120928175420@anca.com> <redmine.journal-5787.20121005124505@anca.com>",
+  "1042001F": "<redmine.journal-5787.20121005124505@anca.com>",
+  "10800003": -1,
+  "30070040": 129955131935080000,
+  "30080040": 129955131935080000,
+  "300B0102": "a255930d48eddf4f8f0ca3a062d4ee9e",
+  "340D0003": 265849,
+  "3FDE0003": 65001,
+  "3FF10003": 3081,
+  "3FFA001F": "Robert Duncan",
+  "59020003": 1441792,
+  "59090003": 2,
+  "65E20102": "495afe65398bee4488c4b6897273d9160033cae03a35",
+  "65E30102": "16495afe65398bee4488c4b6897273d9160033cae03a35",
+  "8000001F": "duncan@anca.com",
+  "8001001F": "00000002\u0001ANCA-EXCHANGE/o=ANCA Enterprise/ou=Exchange Administrative Group (FYDIBOHF23SPDLT)/cn=Recipients/cn=robertd",
+  "80020003": 0,
+  "8003000B": false,
+  "8004000B": false,
+  "80050003": 126661,
+  "8006001F": "12.0",
+  "8007000B": false,
+  "80080003": 0,
+  "8009000B": false,
+  "800A0003": 0,
+  "800B0005": 0.0,
+  "800C0003": 1,
+  "800D0003": 2147483647,
+  "800E0003": 1,
+  "800F001F": "",
+  "80100003": 0,
+  "80110003": 0,
+  "80120003": 0,
+  "8013000B": false,
+  "8014000B": false,
+  "80150003": 0,
+  "8016001F": "",
+  "8017000B": false,
+  "8018000B": false,
+  "80190003": 0,
+  "801A000B": false,
+  "801B0040": 129955128216240000
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000B": true,
+   "0FF60102": "000a8c14",
+   "0FF9000A": {
+    "error": "8004010F"
+   },
+   "0FFE0003": 6,
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001906100700070006c0073006f00660074002d007200650064006d0069006e006500400061006e00630061002e0063006f006d00000053004d005400500000006100700070006c0073006f00660074002d007200650064006d0069006e006500400061006e00630061002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "'applsoft-redmine@anca.com'",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "applsoft-redmine@anca.com",
+   "300B0102": "534d54503a4150504c534f46542d5245444d494e4540414e43412e434f4d00",
+   "39000003": 0,
+   "3A40000B": false,
+   "3A710003": 0,
+   "5FDE0003": 0,
+   "5FDF0003": 0,
+   "5FEB0003": 0,
+   "5FEF0003": 0,
+   "5FF20003": 0,
+   "5FF50003": 0,
+   "5FF6001F": "applsoft-redmine@anca.com",
+   "5FF70102": "00000000812b1fa4bea310199d6e00dd010f5402000001806100700070006c0073006f00660074002d007200650064006d0069006e006500400061006e00630061002e0063006f006d00000053004d005400500000006100700070006c0073006f00660074002d007200650064006d0069006e006500400061006e00630061002e0063006f006d000000",
+   "5FFD0003": 1,
+   "5FFF0003": 0
+  },
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000B": true,
+   "0FF60102": "000a8c17",
+   "0FF90102": "00000000812b1fa4bea310199d6e00dd010f54020000019072006f006200400074006800650067006f0070006500640061006c002e0063006f006d00000053004d0054005000000072006f006200400074006800650067006f0070006500640061006c002e0063006f006d000000",
+   "0FFE0003": 6,
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f54020000019072006f006200400074006800650067006f0070006500640061006c002e0063006f006d00000053004d0054005000000072006f006200400074006800650067006f0070006500640061006c002e0063006f006d000000",
+   "30000003": 1,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "'rob@thegopedal.com'",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "rob@thegopedal.com",
+   "300B0102": "534d54503a524f4240544845474f504544414c2e434f4d00",
+   "39000003": 0,
+   "3A40000B": false,
+   "3A710003": 0,
+   "5FDE0003": 0,
+   "5FDF0003": 1,
+   "5FEB000A": {
+    "error": "8004010F"
+   },
+   "5FEF000A": {
+    "error": "8004010F"
+   },
+   "5FF2000A": {
+    "error": "8004010F"
+   },
+   "5FF5000A": {
+    "error": "8004010F"
+   },
+   "5FF6001F": "rob@thegopedal.com",
+   "5FF70102": "00000000812b1fa4bea310199d6e00dd010f54020000019072006f006200400074006800650067006f0070006500640061006c002e0063006f006d00000053004d0054005000000072006f006200400074006800650067006f0070006500640061006c002e0063006f006d000000",
+   "5FFD0003": 1,
+   "5FFF0003": 0
+  }
+ ],
+ "attachments": []
+}

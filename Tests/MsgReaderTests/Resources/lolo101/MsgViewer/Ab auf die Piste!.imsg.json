@@ -1,0 +1,94 @@
+{
+ "properties": {
+  "00170003": 1,
+  "001A001F": "IPM.Note",
+  "0037001F": "Ab auf die Piste!",
+  "00390040": 129354577380000000,
+  "003B0102": "534d54503a4d41494c494e475340474d584e45542e444500",
+  "003D001F": "",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000004d617274696e204f6265727a616c656b00534d5450006b696e676c656f40676d782e617400",
+  "0040001F": "Martin Oberzalek",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f54020000018047004d00580020004d006100670061007a0069006e00000053004d005400500000006d00610069006c0069006e0067007300400067006d0078006e00650074002e00640065000000",
+  "0042001F": "GMX Magazin",
+  "004F0102": "01000000740000006e00000000000000812b1fa4bea310199d6e00dd010f5402000001806d00610069006c0069006e0067007300400067006d0078006e00650074002e0064006500000053004d005400500000006d00610069006c0069006e0067007300400067006d0078006e00650074002e006400650000000000",
+  "0050001F": "mailings@gmxnet.de",
+  "00510102": "534d54503a4b494e474c454f40474d582e4154",
+  "0064001F": "SMTP",
+  "0065001F": "mailings@gmxnet.de",
+  "0070001F": "Ab auf die Piste!",
+  "00710102": "01cb8f4d82ceb5d0bc9e7f15483e84fffc1ca1e53b87",
+  "0075001F": "SMTP",
+  "0076001F": "kingleo@gmx.at",
+  "007D001F": "Return-Path: <mailings@gmxnet.de>\r\nDelivered-To: GMX delivery to #5211740@gmx.net\r\nReceived: (qmail invoked by alias); 28 Nov 2010 22:42:18 -0000\r\nReceived: from nlsender02.web.de (EHLO nlapp.dlan.cinetic.de) [217.72.207.14]\r\n  by mx0.gmx.net (mx035) with SMTP; 28 Nov 2010 23:42:18 +0100\r\nX-GMX-HTML: 1\r\nX-GMX-Bulk: Magazin\r\nX-BBExpires: 201001010059\r\nDate: Sun, 28 Nov 2010 23:42:18 +0100\r\nTo: Alle Mitglieder von GMX <members@gmx.net>\r\nFrom: GMX Magazin <mailings@gmxnet.de>\r\nReply-to: mailings@gmxnet.de\r\nSubject: Ab auf die Piste!\r\nMessage-ID: <E5-bad037e6-elaine5029/3/2852-f493@mailings.gmx.net>\r\nX-Priority: 3\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n\tboundary=\"b1_ac2491f28c7823dd42bd6cdb9949ee56\"\r\nX-GMX-Antivirus: 0 (no virus found)\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f54020000018047004d00580020004d006100670061007a0069006e00000053004d005400500000006d00610069006c0069006e0067007300400067006d0078006e00650074002e00640065000000",
+  "0C1A001F": "GMX Magazin",
+  "0C1D0102": "534d54503a4d41494c494e475340474d584e45542e444500",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "mailings@gmxnet.de",
+  "0E02001F": "",
+  "0E03001F": "",
+  "0E04001F": "Alle Mitglieder von GMX",
+  "0E060040": 129354577380000000,
+  "0E070003": 2,
+  "0E1D001F": "Ab auf die Piste!",
+  "0E1F000B": true,
+  "0E28001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0E29001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": " <https://mailings.gmx.net/action/view/2852/8426440> \r\nGMX Magazin <https://mailings.gmx.net/go/bad037e6/d17l784c> \t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-blau-inhalt-\r\n145.gif> \t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/p.gif> \t\t\r\n\tAusgabe: 47/2010 \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \tGMX Mail App\r\nMit dem Postfach auf die Piste\r\n\t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \tZwergenslalom:\r\nSo fahren Kids auf Skiurlaub ab\r\n\t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \tMobile Downloads:\r\nLiebesratgeber\r\n\t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \tSCHLUSSSTRICH\t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n\t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n <https://mailings.gmx.net/go/bad037e6/2yrpmri4> \t\r\n\t\r\nGünstig abheben! <https://mailings.gmx.net/go/bad037e6/44v4csqm>  \t\r\nEntdecken Sie die Metropolen der Welt, z.B. Boston mehr\r\n<https://mailings.gmx.net/go/bad037e6/osrb2ev8> \t \r\n\t\r\np.P. ab € 478,00 <https://mailings.gmx.net/go/bad037e6/z3t0cdnz>\r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n <https://mailings.gmx.net/go/bad037e6/jbqmpy59> \t\r\n\t\r\nDie große Harry Potter Box!\r\n<https://mailings.gmx.net/go/bad037e6/1gk3s5qe>  \t\r\nAlle Bände! Ein absolutes Muss für alle Fans und Neueinsteiger! mehr\r\n<https://mailings.gmx.net/go/bad037e6/lpjih6bw> \t \r\n\t\r\n € 69,90 <https://mailings.gmx.net/go/bad037e6/wyvhw4p6> \t \r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n <https://mailings.gmx.net/go/bad037e6/94aq2l5d> \t\r\n\t\r\nSchneegarantie <https://mailings.gmx.net/go/bad037e6/n6htnwf5>  \t\r\nTirol: 4*-Hotel mitten im Skigebiet. mehr\r\n<https://mailings.gmx.net/go/bad037e6/838fi289> \t \r\n\t\r\nab € 482,00 <https://mailings.gmx.net/go/bad037e6/1cki6yd7> \t \r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n <https://mailings.gmx.net/go/bad037e6/5uyzdimj> \t\r\n\t\r\nDeutschland trifft Österreich\r\n<https://mailings.gmx.net/go/bad037e6/6s6i52ql>  \t\r\nIn Oberstdorf-Klein- walsertal Ferienglück genießen. mehr\r\n<https://mailings.gmx.net/go/bad037e6/ltkma468> \t \r\n\t\r\n  <https://mailings.gmx.net/go/bad037e6/chxec60g> \t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n <https://mailings.gmx.net/go/bad037e6/qau5aza9> \t\r\n\t\r\nTannengirlande <https://mailings.gmx.net/go/bad037e6/y0o6zuz5>  \t\r\nMit Deko-Kugeln und festlichem Licht! 5m lang! mehr\r\n<https://mailings.gmx.net/go/bad037e6/8axn2lmr> \t \r\n\t\r\nnur € 19,99 <https://mailings.gmx.net/go/bad037e6/t4et23ev> \t \r\n\t\r\n \r\nSuch-Tipps<https://img.ui-portal.de/newsletterversand/test/img/balken-bl\r\nau-suchtipps145.gif> \t\r\n\t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t1.\r\n<https://img.ui-portal.de/p.gif> \tKreuzfahrt\r\n<https://mailings.gmx.net/go/bad037e6/vfncieuv> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t2.\r\n<https://img.ui-portal.de/p.gif> \tSilvester Reise\r\n<https://mailings.gmx.net/go/bad037e6/mlyoqr8d> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t3.\r\n<https://img.ui-portal.de/p.gif> \tSkitrends\r\n<https://mailings.gmx.net/go/bad037e6/k3a5dxlu> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t4.\r\n<https://img.ui-portal.de/p.gif> \tEishotel\r\n<https://mailings.gmx.net/go/bad037e6/6tck9uaw> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t5.\r\n<https://img.ui-portal.de/p.gif> \tSkihelme Test\r\n<https://mailings.gmx.net/go/bad037e6/l5srh3pf> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t6.\r\n<https://img.ui-portal.de/p.gif> \tSkipass\r\n<https://mailings.gmx.net/go/bad037e6/2wvmkyo3> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t7.\r\n<https://img.ui-portal.de/p.gif> \tBoardwear\r\n<https://mailings.gmx.net/go/bad037e6/m30jx1mf> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t8.\r\n<https://img.ui-portal.de/p.gif> \tSkiurlaub\r\n<https://mailings.gmx.net/go/bad037e6/e5d7xfpb> \t \r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n\t\r\n\t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-blau-145.gif\r\n> \t\r\n\t\r\nNotebookflat kostenlos! <https://mailings.gmx.net/go/bad037e6/pshdkr8r>\r\nJetzt als Startgeschenk mit der GMX DSL Doppelflat! mehr\r\n<https://mailings.gmx.net/go/bad037e6/wua56hqx> \t\r\n\t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-orange-145.g\r\nif> \t\r\n\t\r\nSind Sie urlaubsreif? <https://mailings.gmx.net/go/bad037e6/py5a338o> \t\r\nFinden Sie heraus, wie sehr Sie eine Auszeit nötig haben. mehr\r\n<https://mailings.gmx.net/go/bad037e6/6hz7gxhe> \t\r\n\t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-gruen-145.gi\r\nf> \t\r\n\t\r\nNichts wie ab auf die Piste!\r\n<https://mailings.gmx.net/go/bad037e6/5u716urp> \t\r\nHier finden Sie einmalige Angebote für Ihren Winterurlaub. mehr\r\n<https://mailings.gmx.net/go/bad037e6/jfwlzdbk> \t\r\n\t\r\nLieber Herr Oberzalek,\r\n\r\nder Winter hat durchaus einige Nachteile, vom Bibbern an\r\nBushaltestellen, triefenden Nasen und heimtückischem Glatteis bis hin zu\r\nden exorbitanten Heizkosten. Aber ändert es was, wenn wir das andauernd\r\nbejammern? Kein bisschen. Trösten wir uns also mit dem Gedanken, dass es\r\nirgendwann auch wieder wärmer werden wird. Und bis dahin genießen wir\r\ndie angenehmen Seiten des Winters. Worauf warten Sie noch? Ab auf die\r\nPiste!\r\n\r\nIhr GMX Team\t \r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-blau-460.gif\r\n> \t\r\n\t\r\n <https://mailings.gmx.net/go/bad037e6/xyfid780>\r\n<https://img.ui-portal.de/p.gif> \t\r\nGMX Mail App: Jetzt geht Ihr Postfach mit Ihnen auf die Piste!\r\n<https://mailings.gmx.net/go/bad037e6/ndnorlrk> \r\n\r\nOb auf der Skihütte oder unter Palmen - auch im Urlaub haben Sie Ihr GMX\r\nPostfach inklusive persönlichem Adressbuch immer dabei. Und das ganz\r\nohne Internetcafé oder unhandlichem Notebook im Gepäck. Alles, was Sie\r\nbrauchen, ist Ihr Smartphone - und die clevere GMX Mail App! Mit der GMX\r\nMail App können Sie jetzt auch mit Ihrem Android Handy oder SmartPhone\r\nkomfortabel, schnell und sicher auf Ihre E-Mails und Ihr Adressbuch bei\r\nGMX zugreifen.\r\n\r\nDie kostenlose Mail App informiert Sie über neue E-Mails, die Sie dann\r\nsofort lesen und beantworten können. Egal wo Sie gerade sind - Ihr\r\nPostfach ist dabei! Jetzt informieren und kostenlos sichern! mehr\r\n<https://mailings.gmx.net/go/bad037e6/390pnfy4>  \r\n\t\r\nmehr zum Thema:\t\r\n\t\r\nKostenlos: Komfortabler Zugriff auf Ihre E-Mails und Adressbuch ...\r\n<https://mailings.gmx.net/go/bad037e6/ar3q3vub> \r\nSofort loslegen: Einfache Handhabung und automatische Konfiguration ...\r\n<https://mailings.gmx.net/go/bad037e6/wxrpmc1j> \r\nKein Smartphone? Dann einfach m.gmx.de ansurfen!\r\n<https://mailings.gmx.net/go/bad037e6/haccc9oh> \r\n\t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-orange-460.g\r\nif> \t\r\n\t\r\n <https://mailings.gmx.net/go/bad037e6/qjvhhq17>\r\n<https://img.ui-portal.de/p.gif> \t\r\nZwergenslalom und Ponylift: So fahren Kids auf Skiurlaub ab\r\n<https://mailings.gmx.net/go/bad037e6/2j0jjz4w> \r\n\r\nAuf die Pisten, fertig, los! Mit Karacho die schwarze Piste hinab oder\r\nim eleganten Schwung durch den Tiefschnee wedeln - darauf freuen sich\r\nSkifahrer das ganze Jahr. Familienväter und -mütter haben dabei nur ein\r\nProblem:\r\n\r\nWohin mit dem Nachwuchs, während sie sich auf der Abfahrt austoben, die\r\nfür die Kinder noch zu schwierig ist? Viele Skiregionen bieten deshalb\r\nmittlerweile Betreuungsmöglichkeiten an. Wir verraten Ihnen, wo Ihr\r\nNachwuchs am liebsten \"auf die Piste gehen\" würde. mehr\r\n<https://mailings.gmx.net/go/bad037e6/bvhofz53>  \r\n\t\r\nmehr zum Thema:\t\r\n\t\r\nPreisvergleich: Wo Ihr Skiurlaub am günstigsten ist ...\r\n<https://mailings.gmx.net/go/bad037e6/ju2pajv5> \r\nGetestet: Reiserücktrittsversicherungen haben oft einen Haken ...\r\n<https://mailings.gmx.net/go/bad037e6/63mbx5ac> \r\nDer Kälte entfliehen: Die schönsten Urlaubsziele für Schneehasser ...\r\n<https://mailings.gmx.net/go/bad037e6/dfq2onsg> \r\n\t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-orange-460.g\r\nif> \t\r\n\t\r\n <https://mailings.gmx.net/go/bad037e6/q0r2ol3a>\r\n<https://img.ui-portal.de/p.gif> \t\r\nEin entzückender Liebesratgeber, verfügbar auf deinem Handy.\r\n<https://mailings.gmx.net/go/bad037e6/qy7oiadd> \r\n\r\nKannst du dich nicht zwischen Thomas und Ludovic ent- scheiden? Mit dem\r\nLove test auf deinem Handy findest du schnell heraus, ob ihr in Sachen\r\nLiebe zueinander passt. Im Love Test wird mithilfe deines Namens ein\r\nErgebnis ermittelt.\r\n\r\nOder bring deine Freunde zum Ausflippen mit der gruseligen ghost FX\r\ncamera: Nachdem du Fotos mit ihr gemacht hast, fügt diese App deinen\r\nBildern eine \"übernatürliche Erscheinung\" hinzu. Trainiere dein Gehirn\r\nmit Dr. Kawashima oder entdecke all die anderen genialen Apps,\r\nKlingeltöne, Spiele und Logos für dein Handy! mehr\r\n<https://mailings.gmx.net/go/bad037e6/9pq7ruow>  \r\n\t\r\nmehr zum Thema:\t \r\n\t\r\nJobbörse: Finden Sie Ihren Traumjob - von regional bis weltweit!\r\nJemand wartet auf dich: Jetzt anmelden und Partner finden!\r\n<https://mailings.gmx.net/go/bad037e6/55lgpjxk> \r\nSingletreff: 10 Millionen Singles warten - flirten und verlieben!\r\n<https://mailings.gmx.net/go/bad037e6/7pfyns98> \r\n\t\r\n\t\r\n \r\n<https://img.ui-portal.de/newsletterversand/test/img/balken-blau-schluss\r\n-460.gif> \t\r\n\t\r\nAch ja, die Skisaison - das hat schon sehr viel Schönes. Auch für\r\ndiejenigen, die die Aussicht auf drei Stunden Stau in Richtung\r\nWintersport-Gefilde, Hüttenzauber-Ballermann mit überteuertem Jagertee\r\nund Holzmichel-Gesinge (\"Jaaa, er lebt noch!\") und mehrfach gesplitterte\r\nKnochenbrüche nicht so recht begeistern mag. Denn man kann ja auch aus\r\nder Ferne gut daran teilhaben. Wir zum Beispiel freuen uns vor allem\r\nschon wieder auf die unzähligen Fernsehberichte über Promi-Sichtungen im\r\nSchnee.\r\n\r\nWer da nicht alles mehr oder weniger geschickt durch die Alpen rutscht -\r\nvom Adels-Sprössling bis zu Hansi Hinterseer, also für Jeden was dabei.\r\nViel Freude bringt es auch, vom Wintersport besessene Kollegen im Laufe\r\nder Saison bei ihrer Verwandlung in negativ belichtete Waschbären mit\r\nhellen Skibrillen-Ringen um die Augen zu beobachten. Oder gegebenenfalls\r\nihre Gipsbeine mit liebevollen Illustrationen zu verzieren. Und dabei\r\nleise aber vernehmlich zu summen: \"Jaaa, er lebt noch...!\"\t \r\n\t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/p.gif>\r\n<https://img.ui-portal.de/p.gif> \t\r\n\tDieser Newsletter ist ein Service von GMX und erscheint\r\nwöchentlich.\t \t\r\n\tWenn Sie Fragen oder Anregungen haben, erreichen Sie uns über\r\nunser Kontaktformular <https://mailings.gmx.net/go/bad037e6/hyiao9hi> .\r\nImpressum <https://mailings.gmx.net/go/bad037e6/4lbax33z> \t \t\r\n\t\r\n <https://img.ui-portal.de/p.gif> \t\r\n <https://img.ui-portal.de/p.gif> \t\r\n",
+  "10090102": {
+   "bytes": 26400,
+   "sha256": "3bac6f01ed72d9ac2650ef9c9d2f91547f2415b0c7787dca820d77199898902d"
+  },
+  "1035001F": "<E5-bad037e6-elaine5029/3/2852-f493@mailings.gmx.net>",
+  "1046001F": "mailings@gmxnet.de",
+  "30070040": 129356262534860000,
+  "30080040": 129356262534860000,
+  "300B0102": "295e69288b011f48b424f58c09643a98",
+  "340D0003": 265849,
+  "3FDE0003": 65001,
+  "80000003": 16384,
+  "8001001F": "pop.gmx.at",
+  "8002001F": "00000002\u0001kingleo@gmx.at",
+  "80030102": "50004f0050003a002f002f0070006f0070002e0067006d0078002e00610074002f0030004d00300043003900510024003200640031004f005a00500039006a0033006e0038006e002400320064003000300075006100500076000000",
+  "8004001F": "0 (no virus found)",
+  "8005001F": "201001010059",
+  "8006001F": "Magazin",
+  "8007001F": "1"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000000c6",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f54020000018041006c006c00650020004d006900740067006c0069006500640065007200200076006f006e00200047004d005800000053004d005400500000006d0065006d006200650072007300400067006d0078002e006e00650074000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "Alle Mitglieder von GMX",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "members@gmx.net",
+   "300B0102": "534d54503a4d454d4245525340474d582e4e455400"
+  }
+ ],
+ "attachments": []
+}

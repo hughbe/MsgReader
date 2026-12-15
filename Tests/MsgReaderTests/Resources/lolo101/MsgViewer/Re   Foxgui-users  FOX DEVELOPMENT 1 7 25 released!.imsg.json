@@ -1,0 +1,132 @@
+{
+ "properties": {
+  "001A001F": "IPM.Note",
+  "0037001F": "Re: [Foxgui-users] FOX DEVELOPMENT 1.7.25 released!",
+  "00390040": 129355187400000000,
+  "003B0102": "534d54503a41464240414c474f4e45542e534500",
+  "003D001F": "Re: ",
+  "003F0102": "00000000812b1fa4bea310199d6e00dd010f5402000000004d617274696e204f6265727a616c656b00534d5450006b696e676c656f40676d782e617400",
+  "0040001F": "Martin Oberzalek",
+  "00410102": "00000000812b1fa4bea310199d6e00dd010f54020000018041006e00640065007200730020004600200042006a00f60072006b006c0075006e006400000053004d00540050000000610066006200400061006c0067006f006e00650074002e00730065000000",
+  "0042001F": "Anders F Björklund",
+  "00510102": "534d54503a4b494e474c454f40474d582e4154",
+  "0064001F": "SMTP",
+  "0065001F": "afb@algonet.se",
+  "0070001F": "[Foxgui-users] FOX DEVELOPMENT 1.7.25 released!",
+  "00710102": "01cb8fdc3e3d8ceb5a29e79d42f5be8aec888b678f13",
+  "0075001F": "SMTP",
+  "0076001F": "kingleo@gmx.at",
+  "007D001F": "Return-Path: <foxgui-users-bounces@lists.sourceforge.net>\r\nDelivered-To: GMX delivery to kingleo@gmx.at\r\nReceived: (qmail invoked by alias); 29 Nov 2010 15:44:01 -0000\r\nReceived: from lists.sourceforge.net (EHLO lists.sourceforge.net) [216.34.181.88]\r\n  by mx0.gmx.net (mx014) with SMTP; 29 Nov 2010 16:44:01 +0100\r\nReceived: from localhost ([127.0.0.1] helo=sfs-ml-4.v29.ch3.sourceforge.com)\r\n\tby sfs-ml-4.v29.ch3.sourceforge.com with esmtp (Exim 4.69)\r\n\t(envelope-from <foxgui-users-bounces@lists.sourceforge.net>)\r\n\tid 1PN5pH-0003Tf-LE; Mon, 29 Nov 2010 15:39:35 +0000\r\nReceived: from sog-mx-4.v43.ch3.sourceforge.com ([172.29.43.194]\r\n\thelo=mx.sourceforge.net)\r\n\tby sfs-ml-4.v29.ch3.sourceforge.com with esmtp (Exim 4.69)\r\n\t(envelope-from <afb@algonet.se>) id 1PN5pG-0003Ta-9D\r\n\tfor foxgui-users@lists.sourceforge.net; Mon, 29 Nov 2010 15:39:34 +0000\r\nReceived: from ch-smtp01.sth.basefarm.net ([80.76.149.212])\r\n\tby sog-mx-4.v43.ch3.sourceforge.com with esmtps (TLSv1:AES256-SHA:256)\r\n\t(Exim 4.69) id 1PN5pE-0008Ok-0N\r\n\tfor foxgui-users@lists.sourceforge.net; Mon, 29 Nov 2010 15:39:34 +0000\r\nReceived: from c83-248-163-52.bredband.comhem.se ([83.248.163.52]:60271\r\n\thelo=[10.0.1.108])\r\n\tby ch-smtp01.sth.basefarm.net with esmtps (TLSv1:AES128-SHA:128)\r\n\t(Exim 4.71) (envelope-from <afb@algonet.se>)\r\n\tid 1PN5oi-0000zI-69; Mon, 29 Nov 2010 16:39:02 +0100\r\nMime-Version: 1.0 (Apple Message framework v1082)\r\nFrom: =?iso-8859-1?Q?Anders_F_Bj=F6rklund?= <afb@algonet.se>\r\nIn-Reply-To: <20101129033246.4149370f@fox-toolkit.com>\r\nDate: Mon, 29 Nov 2010 16:39:00 +0100\r\nMessage-Id: <9C0C1E67-B24C-4F98-AF49-543327B0FE36@algonet.se>\r\nReferences: <20101124001216.2f619dac@fox-toolkit.com>\r\n\t<C9F2FAC1-9184-47DB-9CA2-44A8BC576F3C@algonet.se>\r\n\t<20101129033246.4149370f@fox-toolkit.com>\r\nTo: JVZ <jeroen@fox-toolkit.com>\r\nX-Mailer: Apple Mail (2.1082)\r\nX-Originating-IP: 83.248.163.52\r\nX-Scan-Result: No virus found in message 1PN5oi-0000zI-69.\r\nX-Scan-Signature: ch-smtp01.sth.basefarm.net 1PN5oi-0000zI-69\r\n\t8f85e14b80d58396788722d955ac4d1b\r\nX-Spam-Score: -0.3 (/)\r\nX-Spam-Report: Spam Filtering performed by mx.sourceforge.net.\r\n\tSee http://spamassassin.org/tag/ for more details.\r\n\t-0.3 AWL AWL: From: address is in the auto white-list\r\nX-Headers-End: 1PN5pE-0008Ok-0N\r\nCc: FOX Users <foxgui-users@lists.sourceforge.net>\r\nSubject: Re: [Foxgui-users] FOX DEVELOPMENT 1.7.25 released!\r\nX-BeenThere: foxgui-users@lists.sourceforge.net\r\nX-Mailman-Version: 2.1.9\r\nPrecedence: list\r\nList-Id: \"This list is for discussion about the FOX library,\r\n\tand other FOX related issues.\" <foxgui-users.lists.sourceforge.net>\r\nList-Unsubscribe: <https://lists.sourceforge.net/lists/listinfo/foxgui-users>, \r\n\t<mailto:foxgui-users-request@lists.sourceforge.net?subject=unsubscribe>\r\nList-Archive: <http://sourceforge.net/mailarchive/forum.php?forum_name=foxgui-users>\r\nList-Post: <mailto:foxgui-users@lists.sourceforge.net>\r\nList-Help: <mailto:foxgui-users-request@lists.sourceforge.net?subject=help>\r\nList-Subscribe: <https://lists.sourceforge.net/lists/listinfo/foxgui-users>,\r\n\t<mailto:foxgui-users-request@lists.sourceforge.net?subject=subscribe>\r\nContent-Type: text/plain; charset=\"us-ascii\"\r\nContent-Transfer-Encoding: 7bit\r\nErrors-To: foxgui-users-bounces@lists.sourceforge.net\r\nX-GMX-Antivirus: 0 (no virus found)\r\nX-GMX-Antispam: 0 (Mail was not recognized as spam);\r\n Detail=5D7Q89H36p5mOUCHqrP9iL/6eeEA7/vGXc8Az2zQ5lkNsVrprUw5ljr293uKsrVdFBp1i\r\n k5eF2TKdovp4qtfEvYkwJlTyCJPnhg0xAPWnM7rhY/+LZUrte1UAr5224vU33NgWA8bmceIWcEOY\r\n UsgKg==V1;\r\n\r\n",
+  "0C190102": "00000000812b1fa4bea310199d6e00dd010f54020000018041006e00640065007200730020004600200042006a00f60072006b006c0075006e006400000053004d00540050000000610066006200400061006c0067006f006e00650074002e00730065000000",
+  "0C1A001F": "Anders F Björklund",
+  "0C1D0102": "534d54503a41464240414c474f4e45542e534500",
+  "0C1E001F": "SMTP",
+  "0C1F001F": "afb@algonet.se",
+  "0E02001F": "",
+  "0E03001F": "FOX Users",
+  "0E04001F": "JVZ",
+  "0E060040": 129355190410000000,
+  "0E070003": 2,
+  "0E1D001F": "[Foxgui-users] FOX DEVELOPMENT 1.7.25 released!",
+  "0E1F000B": true,
+  "0E28001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0E29001F": "00000002\u0001kingleo@gmx.at\u0001pop.gmx.at",
+  "0FF40003": 2,
+  "0FF70003": 0,
+  "1000001F": "JVZ wrote:\r\n\r\n>> Building on Mac OS X, I get an assertion like:\r\n>> FXThread.cpp:753: FXASSERT(sizeof(FXThreadStorageKey)==sizeof(pthread_key_t)) failed.\r\n>> \r\n>> Seems like it was expecting to be an uint,\r\n>> while it is an ulong on the Darwin platform.\r\n> \r\n> It should be FXuval, not FXulong, because on 32-bit MacOSX its a 32-bit value.\r\n\r\nI just copied the header definition:\r\n\r\n/usr/include/sys/types.h:typedef __darwin_pthread_key_t\t\tpthread_key_t;\r\n\r\n/usr/include/sys/_types.h:typedef unsigned long\t__darwin_pthread_key_t;\t/* [???] Used for pthreads */\r\n\r\nBut missed that FXlong was long long.\r\n\r\n--anders\r\n\r\n\r\n------------------------------------------------------------------------------\r\nIncrease Visibility of Your 3D Game App & Earn a Chance To Win $500!\r\nTap into the largest installed PC base & get more eyes on your game by\r\noptimizing for Intel(R) Graphics Technology. Get started today with the\r\nIntel(R) Software Partner Program. Five $500 cash prizes are up for grabs.\r\nhttp://p.sf.net/sfu/intelisp-dev2dev\r\n_______________________________________________\r\nFoxgui-users mailing list\r\nFoxgui-users@lists.sourceforge.net\r\nhttps://lists.sourceforge.net/lists/listinfo/foxgui-users",
+  "10090102": "e20300003c0600004c5a46753cdfab5203000a0072637067313235e23203437465780541010301f7ff0a8002a403e4071302800ff3005004563f085507b211250e51030102006368e10ac073657432060006c31125f633044613b730122c113308ef09f7b63b181f0e303511220c60630050330b090164333616500ba6204ab0565a207703600eb03a0aa2830a840a803e3e204275031072640b806720022005d000d020024f05f0582c2049206735142020039161041004907469311f116c696b1d761e514658445468182061642e0df070203a3735333a21e1415320534552542800907a65486f662821f6537405b0618120004b6579293d3d23a50b053022235f2130795f7429a82920660b706c09802e1df7331df70660656d042021122069d50540772070200ec070059020c0f31ee124a0206228f003911e900230f22c1df7776826f1290204002a73ef17b01ee425e028f0440ac003f003a0f70b51003005b06d273627c61fd005403c736808601eb02a4221f07576fb07401fc06e1d5030122c921fc02a501863617514101f0233322dee6229111f411f805829012c313216df30510a5027351d941fe06a31b00540fd05a07008902fd02d122d20225012815f01010b80291020d11d8b2f31b0721a2f0b80630a4001002f737910732f747929a0732e68863a39020101205f5f642d63fe5f25db0c8203303b7225db1930374f9738592680391d750081676e35a11f2c923b633a0f3c853b722f2a20c45b3f42e05d205514102fd0e72e013bf604202a2f1d9a1e800540fe6d040135a32de021e12c9329422c93b32c92342b2d2d00700481731d9aff47e649ff4b0f4c1f4d2f4db634953850eb223131c1560400693250211039001b1f0039e059086132104420470e61078010c0229020262045bf0ac02051122013e0385028f0542a3082572d9124353030211d947c546151802ac12a302d120b60723f200035310b803530074027012050fe432a404f7251a02002046018202970567907911f117950a267512262de791d94357020c045707a1ed24382a34f200eb06c285226b04724c0aa702ba06304205405906830a0f117b067792e5100201155310020fb35a2047061504003f025e02d024ec6b559955323e074294056b1505bb17b401005c050036009c051205b30467c697628f05312355020705ca070ef051023c02c3156b175518043825f21366239401d9468024022a02f2fa0702e73662e40107438b09c6675383159910400702d0100fc763264211d9440e0650f661f66d9a11d94466f78671e902d31b17f1400456026e11ed263d13b5067ff40fb6992394073086152702e0120006302fd61f87362916b0f63036d336d230b805d02102f021068681d947d70b0",
+  "1035001F": "<9C0C1E67-B24C-4F98-AF49-543327B0FE36@algonet.se>",
+  "1039001F": "<20101124001216.2f619dac@fox-toolkit.com><C9F2FAC1-9184-47DB-9CA2-44A8BC576F3C@algonet.se><20101129033246.4149370f@fox-toolkit.com>",
+  "1042001F": "<20101129033246.4149370f@fox-toolkit.com>",
+  "1043001F": "<mailto:foxgui-users-request@lists.sourceforge.net?subject=help>",
+  "1044001F": "<https://lists.sourceforge.net/lists/listinfo/foxgui-users>,<mailto:foxgui-users-request@lists.sourceforge.net?subject=subscribe>",
+  "1045001F": "<https://lists.sourceforge.net/lists/listinfo/foxgui-users>, <mailto:foxgui-users-request@lists.sourceforge.net?subject=unsubscribe>",
+  "1046001F": "foxgui-users-bounces@lists.sourceforge.net",
+  "30070040": 129356262811760000,
+  "30080040": 129356262811760000,
+  "300B0102": "26d16fb9bb99ea4b9fe4bdc006b539cf",
+  "340D0003": 265849,
+  "3FDE0003": 20127,
+  "80000003": 16384,
+  "8001001F": "pop.gmx.at",
+  "8002001F": "00000002\u0001kingleo@gmx.at",
+  "80030102": "50004f0050003a002f002f0070006f0070002e0067006d0078002e00610074002f0030004d00300054003000370024003200640031004f005900700070004a003400390071006f002400320064003000300075007200620057000000",
+  "8004001F": "0 (Mail was not recognized as spam); Detail=5D7Q89H36p5mOUCHqrP9iL/6eeEA7/vGXc8Az2zQ5lkNsVrprUw5ljr293uKsrVdFBp1i k5eF2TKdovp4qtfEvYkwJlTyCJPnhg0xAPWnM7rhY/+LZUrte1UAr5224vU33NgWA8bmceIWcEOY UsgKg==V1;",
+  "8005001F": "0 (no virus found)",
+  "8006001F": "Apple Mail (2.1082)",
+  "8007001F": "2.1.9",
+  "8008001F": "foxgui-users@lists.sourceforge.net",
+  "8009001F": "1PN5pE-0008Ok-0N",
+  "800A001F": "Spam Filtering performed by mx.sourceforge.net.See http://spamassassin.org/tag/ for more details.-0.3 AWL AWL: From: address is in the auto white-list",
+  "800B001F": "-0.3 (/)",
+  "800C0102": "4a565a2077726f74653a0d0a0d0a3e3e204275696c64696e67206f6e204d6163204f5320582c20492067657420616e20617373657274696f6e206c696b653a0d0a3e3e2046585468726561642e6370703a3735333a2046584153534552542873697a656f6628465854687265616453746f726167654b6579293d3d73697a656f6628707468726561645f6b65795f742929206661696c65642e0d0a3e3e200d0a3e3e205365656d73206c696b652069742077617320657870656374696e6720746f20626520616e2075696e742c0d0a3e3e207768696c6520697420697320616e20756c6f6e67206f6e207468652044617277696e20706c6174666f726d2e0d0a3e200d0a3e2049742073686f756c642062652046587576616c2c206e6f74204658756c6f6e672c2062656361757365206f6e2033322d626974204d61634f53582069747320612033322d6269742076616c75652e0d0a0d0a49206a75737420636f70696564207468652068656164657220646566696e6974696f6e3a0d0a0d0a2f7573722f696e636c7564652f7379732f74797065732e683a74797065646566205f5f64617277696e5f707468726561645f6b65795f740909707468726561645f6b65795f743b0d0a0d0a2f7573722f696e636c7564652f7379732f5f74797065732e683a7479706564656620756e7369676e6564206c6f6e67095f5f64617277696e5f707468726561645f6b65795f743b092f2a205b3f3f3f5d205573656420666f72207074687265616473202a2f0d0a0d0a427574206d697373656420746861742046586c6f6e6720776173206c6f6e67206c6f6e672e0d0a0d0a2d2d616e646572730d0a0d0a0d0a2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d0d0a496e637265617365205669736962696c697479206f6620596f75722033442047616d65204170702026204561726e2061204368616e636520546f2057696e2024353030210d0a54617020696e746f20746865206c61726765737420696e7374616c6c65642050432062617365202620676574206d6f72652065796573206f6e20796f75722067616d652062790d0a6f7074696d697a696e6720666f7220496e74656c28522920477261706869637320546563686e6f6c6f67792e20476574207374617274656420746f6461792077697468207468650d0a496e74656c28522920536f66747761726520506172746e65722050726f6772616d2e204669766520243530302063617368207072697a65732061726520757020666f722067726162732e0d0a687474703a2f2f702e73662e6e65742f7366752f696e74656c6973702d646576326465760d0a5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f0d0a466f786775692d7573657273206d61696c696e67206c6973740d0a466f786775692d7573657273406c697374732e736f75726365666f7267652e6e65740d0a68747470733a2f2f6c697374732e736f75726365666f7267652e6e65742f6c697374732f6c697374696e666f2f666f786775692d7573657273",
+  "800D001F": "ch-smtp01.sth.basefarm.net 1PN5oi-0000zI-698f85e14b80d58396788722d955ac4d1b",
+  "800E001F": "No virus found in message 1PN5oi-0000zI-69.",
+  "800F001F": "83.248.163.52"
+ },
+ "recipients": [
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 1,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000000e8",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f5402000001804a0056005a00000053004d005400500000006a00650072006f0065006e00400066006f0078002d0074006f006f006c006b00690074002e0063006f006d000000",
+   "30000003": 0,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "JVZ",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "jeroen@fox-toolkit.com",
+   "300B0102": "534d54503a4a45524f454e40464f582d544f4f4c4b49542e434f4d00"
+  },
+  {
+   "0039000A": {
+    "error": "8004010F"
+   },
+   "0C150003": 2,
+   "0C19000A": {
+    "error": "8004010F"
+   },
+   "0C1A000A": {
+    "error": "8004010F"
+   },
+   "0E0F000A": {
+    "error": "8004010F"
+   },
+   "0FF60102": "000000eb",
+   "0FFF0102": "00000000812b1fa4bea310199d6e00dd010f54020000018046004f005800200055007300650072007300000053004d0054005000000066006f0078006700750069002d007500730065007200730040006c0069007300740073002e0073006f00750072006300650066006f007200670065002e006e00650074000000",
+   "30000003": 1,
+   "3001000A": {
+    "error": "8004010F"
+   },
+   "3001001F": "FOX Users",
+   "3002000A": {
+    "error": "8004010F"
+   },
+   "3002001F": "SMTP",
+   "3003000A": {
+    "error": "8004010F"
+   },
+   "3003001F": "foxgui-users@lists.sourceforge.net",
+   "300B0102": "534d54503a464f584755492d5553455253404c495354532e534f55524345464f5247452e4e455400"
+  }
+ ],
+ "attachments": []
+}
