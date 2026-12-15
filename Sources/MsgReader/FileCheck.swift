@@ -240,7 +240,7 @@ public struct FileCheck: Sendable {
     }
 
     /// A stream or storage name with its control characters shown, such as the 0x05 that starts "\u{05}SummaryInformation".
-    fileprivate static func shown(_ name: String) -> String {
+    static func shown(_ name: String) -> String {
         var result = ""
         for scalar in name.unicodeScalars {
             if scalar.value < 0x20 || scalar.value == 0x7F {
@@ -257,6 +257,83 @@ public extension MsgFile {
     /// Checks the whole file: see `FileCheck`.
     func check() -> FileCheck {
         return FileCheck(storage: propertyStream.storage)
+    }
+}
+
+extension FileCheck.Kind: CustomStringConvertible {
+    /// What's wrong, in words: "the value is 7 bytes, but its entry says 13".
+    public var description: String {
+        func hex(_ value: UInt64, digits: Int) -> String {
+            let text = String(value, radix: 16, uppercase: true)
+            return "0x" + String(repeating: "0", count: max(0, digits - text.count)) + text
+        }
+
+        switch self {
+        case let .compoundFile(warning):
+            return warning.description
+        case let .unreadable(reason):
+            return "can't be read: \(reason)"
+        case let .missing(name):
+            return "\(FileCheck.shown(name)) is missing, or is a stream where it must be a storage or the reverse"
+        case let .unexpectedEntry(name):
+            return "\(FileCheck.shown(name)) isn't one [MS-OXMSG] defines here"
+        case let .unreferencedStream(name):
+            return "\(FileCheck.shown(name)) has no property entry: it may be left from a deleted or changed property"
+        case let .wrongStorageName(name, expected):
+            return "\(FileCheck.shown(name)) should be named \(FileCheck.shown(expected))"
+        case let .tooManyStorages(count):
+            return "\(count) recipient or attachment storages, more than the 2048 allowed"
+        case let .wrongHeaderValue(field, stored, expected):
+            return "the property stream header's \(field) is \(stored), not \(expected)"
+        case let .notZero(field, value):
+            return "\(field) should be 0 but is \(hex(value, digits: 1))"
+        case let .partialRecord(stream, size):
+            return "\(FileCheck.shown(stream)) is \(size) bytes, which isn't a whole number of its records"
+        case let .duplicateProperty(index):
+            return "entry \(index) repeats the ID of an earlier entry, which readers use instead"
+        case .unmappedNamedProperty:
+            return "a named property ID the named property mapping doesn't name"
+        case let .invalidPropertyType(type):
+            return "property type \(hex(UInt64(type), digits: 4)) isn't one [MS-OXCDATA] defines"
+        case let .wrongValueSize(expected, actual):
+            return "the value is \(actual) bytes, but its entry says \(expected)"
+        case .emptyString:
+            return "an empty string, which should be left out"
+        case let .unterminatedString(index):
+            return "value \(index) doesn't end with a NUL character"
+        case let .wrongPropertyType(expected, actual):
+            return "stored as type \(hex(UInt64(actual), digits: 4)), but the message's string type is \(hex(UInt64(expected), digits: 4))"
+        case let .wrongEntryValue(field, stored, expected):
+            return "the entry's \(field) is \(hex(UInt64(stored), digits: 8)), not \(hex(UInt64(expected), digits: 8))"
+        case let .namedPropertyMap(problem):
+            return problem.description
+        }
+    }
+}
+
+extension FileCheck.NamedPropertyProblem: CustomStringConvertible {
+    /// What's wrong with the named property mapping, in words.
+    public var description: String {
+        switch self {
+        case let .guidNotInStream(guidIndex):
+            return "refers to GUID \(guidIndex), which isn't in the GUID stream"
+        case let .stringNotInStream(offset):
+            return "refers to a name at offset \(offset), which isn't in the string stream"
+        case let .stringNotAligned(offset):
+            return "the name at offset \(offset) doesn't start on a 4-byte boundary"
+        case let .oddStringLength(offset, length):
+            return "the name at offset \(offset) is \(length) bytes, an odd length for UTF-16"
+        case let .partialRecord(stream, size):
+            return "\(FileCheck.shown(stream)) is \(size) bytes, which isn't a whole number of its records"
+        case let .propertyIndexNotPosition(propertyIndex):
+            return "property index \(propertyIndex) isn't the entry's position"
+        case let .duplicateName(id):
+            return "names the same property as 0x\(String(id, radix: 16, uppercase: true))"
+        case let .notInHashTable(bucket, foundIn):
+            return "isn't in name-to-ID bucket \(bucket)" + (foundIn.map { ", but in bucket \($0)" } ?? "")
+        case let .hashRecordWithoutEntry(bucket, _, _):
+            return "name-to-ID bucket \(bucket) has a record for a name with no entry"
+        }
     }
 }
 

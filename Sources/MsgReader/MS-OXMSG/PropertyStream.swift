@@ -27,7 +27,7 @@ internal final class PropertyStream: Sendable {
         case recipientOrAttachment
     }
 
-    internal static let name = "__properties_version1.0"
+    internal static let name = MsgFile.EntryNames.propertyStream
 
     /// The storage of the object the stream belongs to.
     internal let storage: CompoundFileStorage
