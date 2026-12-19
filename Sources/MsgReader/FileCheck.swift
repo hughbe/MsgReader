@@ -337,18 +337,6 @@ extension FileCheck.NamedPropertyProblem: CustomStringConvertible {
     }
 }
 
-extension NamedPropertyMapping {
-    static let guidStreamName = "__substg1.0_00020102"
-    static let entryStreamName = "__substg1.0_00030102"
-    static let stringStreamName = "__substg1.0_00040102"
-    static let idToNameStreams: Set<String> = [guidStreamName, entryStreamName, stringStreamName]
-
-    /// [MS-OXMSG] 2.2.3.2.3 The name of name-to-ID stream `bucket` (0 to 30): "__substg1.0_10000102" to "__substg1.0_101E0102".
-    static func nameToIdStreamName(bucket: Int) -> String {
-        return "__substg1.0_" + PropertyStream.hex(UInt32(0x1000 + bucket) << 16 | 0x0102)
-    }
-}
-
 private final class Checker {
     private let top: CompoundFileStorage
     private(set) var problems = [FileCheck.Problem]()
@@ -830,7 +818,7 @@ private final class Checker {
         }
 
         /// [MS-OXMSG] 2.2.3.2 Every name-to-ID record, by stream: its name identifier or CRC, and its Index and Kind Information.
-        let bucketCount = 0x1F
+        let bucketCount = NamedPropertyMapping.bucketCount
         var buckets = [[UInt64]](repeating: [], count: bucketCount)
         for bucket in 0..<bucketCount {
             let streamName = NamedPropertyMapping.nameToIdStreamName(bucket: bucket)
@@ -907,15 +895,7 @@ private final class Checker {
                 let string = String(decoding: units, as: UTF16.self)
                 nameKey = Name(guid: guid, lid: nil, string: string)
 
-                /// <1> If the string named property belongs to the PS_INTERNET_HEADERS property set, then Outlook will convert the
-                /// Unicode property name to lower case before computing the equivalent CRC-32 for it.
-                let hashedName = guid == CommonlyUsedPropertySet.internetHeaders.guid ? string.lowercased() : string
-                var utf16 = Data()
-                for unit in hashedName.utf16 {
-                    utf16.append(UInt8(unit & 0xFF))
-                    utf16.append(UInt8(unit >> 8))
-                }
-                hashed = Checker.crc32(utf16)
+                hashed = NamedPropertyMapping.crc32(stringName: string, guid: guid)
             } else {
                 nameKey = Name(guid: guid, lid: nameIdentifierOrOffset, string: nil)
                 hashed = nameIdentifierOrOffset
@@ -927,8 +907,7 @@ private final class Checker {
                 firstIDs[nameKey] = id
             }
 
-            /// [MS-OXMSG] 2.2.3.2.2.1 Stream ID = 0x1000 + ((ID XOR (GUID index << 1 | kind))) MOD 0x1F
-            let bucket = Int((hashed ^ (UInt32(guidIndex) << 1 | (isString ? 1 : 0))) % UInt32(bucketCount))
+            let bucket = NamedPropertyMapping.bucket(hashed: hashed, guidIndex: guidIndex, isString: isString)
             let record = UInt64(hashed) | UInt64(indexAndKind) << 32
             expectedRecords[bucket].insert(record)
             if !buckets[bucket].contains(record) {
@@ -947,23 +926,5 @@ private final class Checker {
         for child in storage.orderedChildren where !expectedStreams.contains(child.name) || !child.isStream {
             add(.unexpectedEntry(child.name), at: location)
         }
-    }
-
-    /// The CRC-32 of [MS-OXMSG] 2.2.3.2.2.1: the reflected polynomial 0xEDB88320, from 0 and without a final inversion, as
-    /// [MS-PST] 5.3 and [MS-OXRTFCP] compute it.
-    private static let crcTable: [UInt32] = (0..<256).map { byte in
-        var crc = UInt32(byte)
-        for _ in 0..<8 {
-            crc = (crc >> 1) ^ (crc & 1 != 0 ? 0xEDB8_8320 : 0)
-        }
-        return crc
-    }
-
-    static func crc32(_ data: Data) -> UInt32 {
-        var crc: UInt32 = 0
-        for byte in data {
-            crc = crcTable[Int((crc ^ UInt32(byte)) & 0xFF)] ^ (crc >> 8)
-        }
-        return crc
     }
 }
