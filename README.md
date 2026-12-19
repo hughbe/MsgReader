@@ -1,6 +1,6 @@
 # MsgReader
 
-A Swift reader for Outlook item files (.msg), as defined in [MS-OXMSG](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxmsg/): emails, appointments, contacts, tasks and their recipients, attachments and embedded messages.
+A Swift reader and writer for Outlook item files (.msg), as defined in [MS-OXMSG](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxmsg/): emails, appointments, contacts, tasks and their recipients, attachments and embedded messages.
 
 It is built for two kinds of user:
 
@@ -13,7 +13,7 @@ A damaged file is read as far as it can be. A recipient or attachment that canno
 
 Add the following line to your project's SwiftPM dependencies:
 ```swift
-.package(url: "https://github.com/hughbe/MsgReader", from: "2.0.0"),
+.package(url: "https://github.com/hughbe/MsgReader", from: "1.0.3"),
 ```
 
 ## Reading a message
@@ -161,6 +161,49 @@ for property in msg.properties {
 - `header` gives the counts and next IDs at the start of a message's property stream, as stored.
 - `namedPropertyMapping` gives the mapping's entries as stored, including their GUID indexes and string offsets, and the positions of any entries that cannot be read. `ids(of:)` lists every ID the mapping gives one name.
 - `attachment.readEmbeddedMessage()` throws where `embeddedMessage` returns nil, so you can see why an embedded message cannot be read.
+
+## Writing a message
+
+`MsgFileWriter` writes .msg files. Set a message's properties, recipients and attachments, then call `data()` or `write(to:)`:
+
+```swift
+var message = MsgFileWriter()
+message[.tagMessageClass] = .string("IPM.Note")
+message[.tagSubject] = .string("Lunch on Friday")
+message[NamedProperty(set: .publicStrings, name: "Keywords")] = .multipleString(["Team"])
+
+var recipient = MsgFileWriter.Properties()
+recipient[.tagDisplayName] = .string("Sam Lee")
+recipient[.tagRecipientType] = .integer32(1)
+message.recipients.append(recipient)
+
+var attachment = MsgFileWriter.Properties()
+attachment[.tagAttachMethod] = .integer32(1)
+attachment[.tagAttachLongFilename] = .string("menu.pdf")
+attachment[.tagAttachDataBinary] = .binary(pdf)
+message.attachments.append(attachment)
+
+try message.write(to: url)
+```
+
+An attachment that is a message holds another `MsgFileWriter`, as `.embeddedMessage(_:)`. `MsgFileWriter(copying:)` copies a message read with `MsgFile`, with its recipients, attachments and embedded messages, so it can be changed and written again:
+
+```swift
+var copy = try MsgFileWriter(copying: MsgFile(contentsOf: url))
+copy[.tagSubject] = .string("Re: Lunch on Friday")
+try copy.write(to: newURL)
+```
+
+The writer handles these parts of the file itself:
+
+- **Strings:** each message's strings are written as one kind, as MS-OXMSG 2.1.3 requires. A message with any PtypString value, or whose PidTagStoreSupportMask has STORE_UNICODE_OK, is written as Unicode: its PtypString8 values are decoded with their code page and written as PtypString, and STORE_UNICODE_OK is set. Other messages keep their PtypString8 values as they are.
+- **Named properties:** named properties are set by name. The writer numbers them from 0x8000 in the order of their names and writes the named property mapping.
+- **Storages and streams:** the property streams, value streams, and recipient and attachment storages are named and sized as MS-OXMSG says. An empty string is written as a single NUL character, because Outlook 2003 to 2010 won't open a file with an empty string stream.
+- **Same bytes:** properties are written in the order of their IDs, and the same message always gives the same bytes.
+
+Each property keeps the flags it's set with: `setValue(_:for:flags:)` sets them, and a property set without them is readable and writable. `.raw(type:data:)` writes a value from its bytes, for types `Value` has no case for.
+
+`WriterTests` copies each of the 160 sample files in `Resources`, checks the copy with `FileCheck`, and compares every property of the copy with the original's. The copies were also opened with Outlook 97's own MAPI (IMsg), with `Tools/imsg.py`: it opened the 158 copies of the files it can open, and read the same values from each copy as from its original.
 
 ## Checking a file
 

@@ -257,3 +257,48 @@ public struct NamedPropertyMapping: Sendable {
         return result
     }
 }
+
+extension NamedPropertyMapping {
+    static let guidStreamName = "__substg1.0_00020102"
+    static let entryStreamName = "__substg1.0_00030102"
+    static let stringStreamName = "__substg1.0_00040102"
+    static let idToNameStreams: Set<String> = [guidStreamName, entryStreamName, stringStreamName]
+
+    /// [MS-OXMSG] 2.2.3.2 The number of name-to-ID streams, which are hash buckets.
+    static let bucketCount = 0x1F
+
+    /// [MS-OXMSG] 2.2.3.2.3 The name of name-to-ID stream `bucket` (0 to 30): "__substg1.0_10000102" to "__substg1.0_101E0102".
+    static func nameToIdStreamName(bucket: Int) -> String {
+        return "__substg1.0_" + PropertyStream.hex(UInt32(0x1000 + bucket) << 16 | 0x0102)
+    }
+
+    /// [MS-OXMSG] 2.2.3.2.2.1 The name-to-ID stream a name's record is in: (ID XOR (GUID index << 1 | kind)) MOD 0x1F, where
+    /// ID is a numerical name's number or a string name's CRC-32.
+    static func bucket(hashed: UInt32, guidIndex: UInt16, isString: Bool) -> Int {
+        return Int((hashed ^ (UInt32(guidIndex) << 1 | (isString ? 1 : 0))) % UInt32(bucketCount))
+    }
+
+    /// [MS-OXMSG] 2.2.3.2.2.1 The CRC-32 a string name is hashed by, of its UTF-16LE characters.
+    ///
+    /// <1> If the string named property belongs to the PS_INTERNET_HEADERS property set, then Outlook will convert the
+    /// Unicode property name to lower case before computing the equivalent CRC-32 for it.
+    static func crc32(stringName: String, guid: GUID) -> UInt32 {
+        let name = guid == CommonlyUsedPropertySet.internetHeaders.guid ? stringName.lowercased() : stringName
+        var crc: UInt32 = 0
+        for unit in name.utf16 {
+            crc = crcTable[Int((crc ^ UInt32(unit & 0xFF)) & 0xFF)] ^ (crc >> 8)
+            crc = crcTable[Int((crc ^ UInt32(unit >> 8)) & 0xFF)] ^ (crc >> 8)
+        }
+        return crc
+    }
+
+    /// The CRC-32 of [MS-OXMSG] 2.2.3.2.2.1: the reflected polynomial 0xEDB88320, from 0 and without a final inversion, as
+    /// [MS-PST] 5.3 and [MS-OXRTFCP] compute it.
+    private static let crcTable: [UInt32] = (0..<256).map { byte in
+        var crc = UInt32(byte)
+        for _ in 0..<8 {
+            crc = (crc >> 1) ^ (crc & 1 != 0 ? 0xEDB8_8320 : 0)
+        }
+        return crc
+    }
+}
